@@ -48,8 +48,11 @@
       >
     </p>
 
-    <!-- eslint-disable-next-line vue/no-v-html -->
-    <div v-if="contact?.customHtml" v-html="contact.customHtml" />
+    <!-- 版权行 -->
+    <p v-if="contact?.copyright" class="text-text-muted text-xs m-0 opacity-80">
+      © {{ contact.copyright.year }}
+      <a :href="contact.copyright.url" class="text-inherit">{{ contact.copyright.owner }}</a>
+    </p>
   </footer>
 </template>
 

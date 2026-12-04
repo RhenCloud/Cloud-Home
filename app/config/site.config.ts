@@ -88,14 +88,20 @@ export const comments = {
 } satisfies CommentsConfig;
 
 export const header = {
-  customHtml:
-    '<script charset="UTF-8" id="MXA_COLLECT" src="//mxana.tacool.com/sdk.js"></script>\n<script>MXA.init({ id: "c2-sNzz1Cx4" })</script>',
+  scripts: [
+    { src: "//mxana.tacool.com/sdk.js", charset: "UTF-8", id: "MXA_COLLECT" },
+    { innerHTML: 'MXA.init({ id: "c2-sNzz1Cx4" })' },
+  ],
 } satisfies HeaderConfig;
 
 export const footer = {
   beian: "津ICP备2025039003号-1",
   beianLink: "https://beian.miit.gov.cn/",
-  customHtml: '<span style="opacity:.8">© 2025 <a href="https://rhen.cloud">RhenCloud</a></span>',
+  copyright: {
+    year: 2025,
+    owner: "RhenCloud",
+    url: "https://rhen.cloud",
+  },
   hitokoto: {
     enable: true,
     type: "a&b&c&d&j",

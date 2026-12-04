@@ -1,4 +1,5 @@
 import type { SiteConfig } from "~/types/site";
+import { assertSiteConfig } from "./schema";
 import { about, github, profile, skills, socialLinks } from "./profile";
 import { friends, projects, sites } from "./content";
 import {
@@ -30,6 +31,8 @@ export const siteConfig = {
   projects,
   friends,
 } satisfies SiteConfig;
+
+assertSiteConfig(siteConfig);
 
 export { about, github, profile, skills, socialLinks } from "./profile";
 export { friends, projects, sites } from "./content";

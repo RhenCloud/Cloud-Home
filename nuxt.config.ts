@@ -1,5 +1,6 @@
 import { defineNuxtConfig } from "nuxt/config";
 import { siteConfig } from "./app/config";
+import type { HeadScript } from "./app/types/site";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
@@ -73,6 +74,16 @@ export default defineNuxtConfig({
       viewport: "width=device-width,initial-scale=1,maximum-scale=5",
       title: siteConfig.siteMeta.title,
       titleTemplate: `%s - ${siteConfig.siteMeta.title}`,
+      script: siteConfig.header.scripts.map((s: HeadScript) => {
+        const entry: Record<string, string | boolean> = {};
+        if (s.src) entry["src"] = s.src;
+        if (s.innerHTML) entry["innerHTML"] = s.innerHTML;
+        if (s.charset) entry["charset"] = s.charset;
+        if (s.id) entry["id"] = s.id;
+        if (s.async) entry["async"] = true;
+        if (s.defer) entry["defer"] = true;
+        return entry;
+      }),
       meta: [
         { name: "author", content: siteConfig.siteMeta.author },
         { name: "language", content: "zh-CN" },

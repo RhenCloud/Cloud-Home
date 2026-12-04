@@ -108,14 +108,31 @@ export interface CommentsConfig {
   giscus: GiscusConfig;
 }
 
+/** head 脚本注入项：src 外链或 innerHTML 内联二选一。 */
+export interface HeadScript {
+  src?: string;
+  innerHTML?: string;
+  charset?: string;
+  async?: boolean;
+  defer?: boolean;
+  id?: string;
+}
+
 export interface HeaderConfig {
-  customHtml: string;
+  scripts: HeadScript[];
+}
+
+/** footer 版权行：结构化数据替代 HTML 字符串，废除 v-html。 */
+export interface FooterCopyright {
+  year: number;
+  owner: string;
+  url: string;
 }
 
 export interface FooterConfig {
   beian: string;
   beianLink: string;
-  customHtml: string;
+  copyright: FooterCopyright;
   hitokoto: {
     enable: boolean;
     type: string;
