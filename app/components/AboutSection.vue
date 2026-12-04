@@ -66,16 +66,14 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { AboutItem, ProfileConfig } from "~/types/site";
+import { siteConfig } from "~/config";
 
-const props = defineProps<{
-  items: AboutItem[];
-  profile: ProfileConfig;
-}>();
+const items = siteConfig.about;
+const profile = siteConfig.profile;
 
 const age = computed<number | null>(() => {
-  if (!props.profile?.birthday) return null;
-  const birthDate = new Date(props.profile.birthday);
+  if (!profile.birthday) return null;
+  const birthDate = new Date(profile.birthday);
   const today = new Date();
   let age = today.getFullYear() - birthDate.getFullYear();
   const m = today.getMonth() - birthDate.getMonth();

@@ -27,6 +27,7 @@ import { useRoute, useRouter } from "vue-router";
 interface NavPage {
   name: string;
   label: string;
+  order: number;
 }
 
 const router = useRouter();
@@ -48,14 +49,21 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updateScrollY);
 });
 
-const pages: NavPage[] = [
-  { name: "index", label: "首页" },
-  { name: "about", label: "关于" },
-  { name: "sites", label: "网站" },
-  { name: "projects", label: "项目" },
-  { name: "friends", label: "友链" },
-  // { name: "comments", label: "留言" },
-];
+/**
+ * 导航派生自路由表的 definePageMeta({ order, label })，单一真相源。
+ * 新增页面只需在页面内声明 meta，无需改动此组件。
+ */
+const pages = computed<NavPage[]>(() =>
+  router
+    .getRoutes()
+    .filter((r) => typeof r.meta.order === "number" && typeof r.meta.label === "string")
+    .map((r) => ({
+      name: String(r.name),
+      label: r.meta.label as string,
+      order: r.meta.order as number,
+    }))
+    .sort((a, b) => a.order - b.order)
+);
 
 const headerStyle = computed(() => {
   const maxOffset = 16;

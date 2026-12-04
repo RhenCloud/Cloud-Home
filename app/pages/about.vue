@@ -1,10 +1,10 @@
 <template>
   <main class="page">
-    <HeroSection :profile="profile" />
-    <SkillsSection :skills="skills" />
+    <HeroSection />
+    <SkillsSection />
     <Suspense>
       <template #default>
-        <StatsSection :github="github" :wakapi="wakapi" />
+        <StatsSection />
       </template>
       <template #fallback>
         <div class="card" style="text-align: center; padding: 40px">
@@ -16,29 +16,10 @@
 </template>
 
 <script setup lang="ts">
-import { definePageMeta, useFetch } from "#imports";
-import { computed } from "vue";
+import { definePageMeta } from "#imports";
 import HeroSection from "~/components/HeroSection.vue";
 import SkillsSection from "~/components/SkillsSection.vue";
 import StatsSection from "~/components/StatsSection.vue";
-import { siteConfig } from "~/config";
-import type { GithubLanguagesDTO, GithubStats } from "~/types/api";
-
-const profile = siteConfig.profile;
-const skills = siteConfig.skills;
-const wakapi = siteConfig.wakapi;
-
-const heatmapUrl = `https://ghchart.rshah.org/${siteConfig.github.username}`;
-
-const { data: githubMeta } = useFetch<GithubLanguagesDTO | null>("/api/github", {
-  default: () => null,
-});
-
-const github = computed<GithubStats>(() => ({
-  username: siteConfig.github.username,
-  heatmapUrl,
-  languages: githubMeta.value?.languages ?? [],
-}));
 
 definePageMeta({
   order: 1,

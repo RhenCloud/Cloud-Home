@@ -34,9 +34,9 @@
 </template>
 
 <script setup lang="ts">
-import type { SkillGroup } from "~/types/site";
+import { siteConfig } from "~/config";
 
-defineProps<{ skills: SkillGroup[] }>();
+const skills = siteConfig.skills;
 
 const iconSrc = (id: string): string =>
   `https://skillicons.dev/icons?i=${encodeURIComponent(id)}&theme=dark`;

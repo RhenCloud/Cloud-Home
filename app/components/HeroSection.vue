@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ProfileConfig } from "~/types/site";
+import { siteConfig } from "~/config";
 
-defineProps<{ profile: ProfileConfig }>();
+const profile = siteConfig.profile;
 </script>

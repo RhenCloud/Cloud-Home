@@ -1,46 +1,18 @@
 <template>
-  <div class="card panel flex flex-col gap-2.5">
-    <h2 class="panel-title">友情链接</h2>
-    <p class="panel-subtitle">欢迎互换友链 · Friends</p>
-    <div class="grid grid-cols-1 gap-4 w-full max-w-275 mx-auto sm:grid-cols-2">
-      <article
-        v-for="f in displayedFriends"
-        :key="f.url"
-        class="info-card friend-card hover:border-pink-400/50"
-      >
-        <div class="flex items-center justify-between mb-1.5">
-          <div class="flex items-center gap-2 min-w-0">
-            <NuxtImg
-              v-if="f.avatar"
-              :src="f.avatar"
-              :alt="f.name"
-              loading="lazy"
-              class="w-12 h-12 rounded-full object-cover border border-white/15"
-            />
-            <h3 class="m-0 font-semibold text-base whitespace-nowrap overflow-hidden text-ellipsis">
-              {{ f.name }}
-            </h3>
-          </div>
-          <span class="rounded-full px-2.5 py-1 text-xs bg-purple-400/15 text-purple-300"
-            >友链</span
-          >
-        </div>
-
-        <p class="text-sm text-white/60 flex-1 overflow-hidden truncate-lines-2 mb-2">
-          {{ f.desc || "一个有趣的站点" }}
-        </p>
-
-        <NuxtLink
-          :to="f.url"
-          class="inline-flex items-center gap-1.5 mt-auto shrink-0 font-semibold text-pink-300 hover:text-pink-400 transition-all duration-200 hover:gap-2"
-        >
-          访问 →
-        </NuxtLink>
-      </article>
-    </div>
-  </div>
+  <CardGridSection
+    title="友情链接"
+    subtitle="欢迎互换友链 · Friends"
+    :items="displayedFriends"
+    badge="友链"
+    badge-class="bg-purple-400/15 text-purple-300"
+    link-text="访问"
+    link-class="text-pink-300 hover:text-pink-400"
+    hover-class="hover:border-pink-400/50"
+    fallback-desc="一个有趣的站点"
+    :avatar-of="(f: FriendEntry) => f.avatar"
+  />
   <section class="card flex flex-col gap-2.5">
-    <div class="flex justify-center items-center align-center flex-wrap">
+    <div class="flex justify-center items-center flex-wrap">
       <button
         class="px-3 py-2 rounded-2xl border border-primary/50 bg-primary/12 text-text-primary cursor-pointer transition-all duration-200 hover:bg-primary/20 hover:border-primary/80 hover:shadow-lg hover:shadow-primary/25"
         @click="openForm"
@@ -193,13 +165,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
+import CardGridSection from "~/components/CardGridSection.vue";
 import { siteConfig } from "~/config";
 import type { FriendEntry } from "~/types/site";
 
 defineOptions({ inheritAttrs: false });
-
-const props = defineProps<{ friends: FriendEntry[] }>();
 
 interface FriendForm {
   name: string;
@@ -211,6 +182,8 @@ interface FriendForm {
   /** 蜜罐：对真人隐藏，机器人填充会被服务端静默拒绝 */
   website: string;
 }
+
+const friends = siteConfig.friends;
 
 const showFormModal = ref(false);
 const loading = ref(false);
@@ -227,7 +200,12 @@ const form = reactive<FriendForm>({
   message: "",
   website: "",
 });
-const displayedFriends = ref<FriendEntry[]>([]);
+
+/**
+ * SSR 首帧按配置顺序渲染，客户端挂载后洗牌。
+ * 洗牌只在 onMounted 进行，避免 hydration mismatch。
+ */
+const displayedFriends = ref<FriendEntry[]>([...friends]);
 
 const shuffle = <T,>(list: readonly T[]): T[] => {
   const arr = [...list];
@@ -241,16 +219,8 @@ const shuffle = <T,>(list: readonly T[]): T[] => {
   return arr;
 };
 
-watch(
-  () => props.friends,
-  (val: FriendEntry[]) => {
-    displayedFriends.value = val ? [...val] : [];
-  },
-  { immediate: true }
-);
-
 onMounted(() => {
-  displayedFriends.value = shuffle(props.friends || []);
+  displayedFriends.value = shuffle(friends);
 });
 
 const exampleJson = computed(() => {

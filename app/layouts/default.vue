@@ -41,24 +41,34 @@ import { siteConfig } from "~/config";
 const customHeaderHtml = siteConfig.header.customHtml;
 const contact = siteConfig.footer;
 const bg = siteConfig.appearance.background;
+
+/**
+ * 背景图属渐进增强：SSR 与客户端首帧均不渲染图片（mounted=false），
+ * 挂载后由 matchMedia 决定桌面/移动图，杜绝 hydration mismatch。
+ * matchMedia 监听替代 resize 轮询，仅跨断点时触发。
+ */
+const mounted = ref(false);
 const isMobile = ref(false);
 const hideComponents = ref(false);
 
-const checkIfMobile = () => {
-  isMobile.value = typeof window !== "undefined" && window.innerWidth <= 768;
+let mediaQuery: MediaQueryList | null = null;
+const onMediaChange = (e: MediaQueryListEvent) => {
+  isMobile.value = e.matches;
 };
 
 onMounted(() => {
-  checkIfMobile();
-  window.addEventListener("resize", checkIfMobile);
+  mediaQuery = window.matchMedia("(max-width: 768px)");
+  isMobile.value = mediaQuery.matches;
+  mediaQuery.addEventListener("change", onMediaChange);
+  mounted.value = true;
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener("resize", checkIfMobile);
+  mediaQuery?.removeEventListener("change", onMediaChange);
 });
 
 const getBackgroundImage = () => {
-  if (!bg.enable) return undefined;
+  if (!bg.enable || !mounted.value) return undefined;
   const image = isMobile.value && bg.mobileImage ? bg.mobileImage : bg.image;
   if (!image) return undefined;
   return image.startsWith("http") ? image : `/${image}`;
@@ -68,7 +78,7 @@ const backgroundStyle = computed(() => ({ backgroundColor: "#0f1629" }));
 
 const overlayStyle = computed(() => {
   const imageUrl = getBackgroundImage();
-  if (!bg.enable || !imageUrl) return {};
+  if (!imageUrl) return {};
   return {
     backgroundImage: `linear-gradient(${bg.overlay}, ${bg.overlay}), url('${imageUrl}')`,
     backgroundSize: "cover",

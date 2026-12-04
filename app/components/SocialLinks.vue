@@ -63,7 +63,7 @@ import { computed, ref } from "vue";
 import { siteConfig } from "~/config";
 import type { SocialLink } from "~/types/site";
 
-defineProps<{ links: SocialLink[] }>();
+const links = siteConfig.socialLinks;
 
 const copyFeedback = ref("");
 
