@@ -25,8 +25,10 @@
         <span class="sep">·</span>
         <a :href="footer.beianLink" target="_blank" rel="noopener">{{ footer.beian }}</a>
       </template>
-      <span class="sep">·</span><a href="/rss.xml">RSS</a> <span class="sep">·</span
-      ><a href="/sitemap.xml">站点地图</a>
+      <span class="sep">·</span>
+      <a href="/rss.xml">RSS</a>
+      <span class="sep">·</span>
+      <a href="/sitemap.xml">站点地图</a>
     </p>
   </footer>
 </template>

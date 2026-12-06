@@ -1,23 +1,19 @@
 <template>
-  <main class="page">
-    <HeroSection />
+  <PageColumns aside-label="侧栏">
+    <ProfileHeader />
     <RecentPosts />
     <FeaturedProjects />
-    <AboutSection />
-    <SocialLinks />
-  </main>
+    <template #aside>
+      <ClockCard class="rise" style="--i: 4" />
+      <SocialCard class="rise" style="--i: 5" />
+    </template>
+  </PageColumns>
 </template>
 
 <script setup lang="ts">
 import { definePageMeta } from "#imports";
-import HeroSection from "~/components/HeroSection.vue";
-import RecentPosts from "~/components/RecentPosts.vue";
-import FeaturedProjects from "~/components/FeaturedProjects.vue";
-import AboutSection from "~/components/AboutSection.vue";
-import SocialLinks from "~/components/SocialLinks.vue";
 
 definePageMeta({
-  order: 0,
-  label: "首页",
+  layout: "aside",
 });
 </script>

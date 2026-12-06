@@ -14,27 +14,34 @@ const posts = computed(() =>
     description: post.description,
     date: formatDate(post.date),
     tags: post.tags,
+    category: post.categories[0],
+    image: post.image,
   }))
 );
 </script>
 
 <template>
-  <section class="panel main-section">
-    <h2 class="panel-title">
-      <span>最近文章</span>
-      <NuxtLink to="/archive" class="panel-subtitle">全部文章</NuxtLink>
-    </h2>
-    <p v-if="error" class="muted" role="alert">文章暂时无法加载，请稍后刷新重试。</p>
-    <p v-else-if="!posts.length" class="muted">还没有发布的文章。</p>
-    <BlogPostCard
-      v-for="post in posts"
-      v-else
-      :key="post.path"
-      :title="post.title"
-      :description="post.description"
-      :date="post.date"
-      :path="post.path"
-      :tags="post.tags"
-    />
+  <section class="region rise" style="--i: 3" aria-labelledby="recent-posts-title">
+    <div class="section-title">
+      <h2 id="recent-posts-title">最近文章</h2>
+      <NuxtLink class="more" to="/archive">全部文章<Icon name="lucide:arrow-right" /></NuxtLink>
+    </div>
+    <p v-if="error" class="empty" role="alert">
+      <Icon name="lucide:cloud-off" />文章暂时无法加载，请稍后刷新重试。
+    </p>
+    <p v-else-if="!posts.length" class="empty"><Icon name="lucide:feather" />还没有发布的文章。</p>
+    <div v-else class="stack">
+      <BlogPostCard
+        v-for="post in posts"
+        :key="post.path"
+        :title="post.title"
+        :description="post.description"
+        :date="post.date"
+        :path="post.path"
+        :tags="post.tags"
+        :category="post.category"
+        :image="post.image"
+      />
+    </div>
   </section>
 </template>

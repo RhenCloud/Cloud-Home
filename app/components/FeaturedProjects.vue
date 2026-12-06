@@ -1,19 +1,31 @@
 <template>
-  <section v-if="projects.length" class="panel main-section">
-    <h2 class="panel-title">
-      <span>精选项目</span>
-      <NuxtLink to="/projects" class="text-sm font-normal text-primary">全部项目</NuxtLink>
-    </h2>
-    <div class="grid gap-6 sm:grid-cols-2 sm:gap-8 project-grid">
-      <article v-for="project in projects" :key="project.url" class="project-card">
-        <h3 class="m-0 text-lg font-semibold">
-          <NuxtLink :to="project.url" class="project-name">{{ project.name }}</NuxtLink>
-        </h3>
-        <p class="mt-2 mb-3 text-sm text-text-secondary leading-relaxed flex-1">
-          {{ project.desc }}
-        </p>
-        <NuxtLink :to="project.url" class="project-link">查看仓库</NuxtLink>
-      </article>
+  <section v-if="projects.length" class="region" aria-labelledby="featured-projects-title">
+    <div class="section-title">
+      <h2 id="featured-projects-title">精选项目</h2>
+      <NuxtLink class="more" to="/projects">全部项目<Icon name="lucide:arrow-right" /></NuxtLink>
+    </div>
+    <div class="card-grid card-grid--2">
+      <a
+        v-for="project in projects"
+        :key="project.url"
+        class="card item-card"
+        :href="project.url"
+        target="_blank"
+        rel="noopener"
+      >
+        <div>
+          <h3 class="card-title">
+            <span v-if="project.owner" class="owner">{{ project.owner }} /</span>
+            {{ project.name }}
+          </h3>
+          <p class="item-desc">{{ project.desc }}</p>
+        </div>
+        <div class="item-foot">
+          <span class="inline-flex items-center gap-1">
+            <Icon :name="project.hostIcon" />{{ project.host }}
+          </span>
+        </div>
+      </a>
     </div>
   </section>
 </template>
@@ -21,38 +33,28 @@
 <script setup lang="ts">
 import { siteConfig } from "~/config";
 
-// 首页先展示配置中的前两个项目，顺序由内容配置维护。
-const projects = siteConfig.projects.slice(0, 2);
+type FeaturedProject = {
+  name: string;
+  url: string;
+  desc: string;
+  owner: string | null;
+  host: string;
+  hostIcon: string;
+};
+
+/** 从仓库地址拆出 owner 与托管站点，非法 URL 时只保留原始名称。 */
+function describe(entry: { name: string; url: string; desc: string }): FeaturedProject {
+  try {
+    const url = new URL(entry.url);
+    const owner = url.pathname.split("/").filter(Boolean)[0] ?? null;
+    const host = url.hostname.replace(/^www\./, "");
+    const hostIcon = host === "github.com" ? "simple-icons:github" : "lucide:globe";
+    return { ...entry, owner, host, hostIcon };
+  } catch {
+    return { ...entry, owner: null, host: entry.url, hostIcon: "lucide:globe" };
+  }
+}
+
+// 首页展示配置中的前四个项目，顺序由内容配置维护。
+const projects = siteConfig.projects.slice(0, 4).map(describe);
 </script>
-
-<style scoped>
-.project-grid {
-  gap: 1.25rem;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  transition: border-color var(--motion-duration) var(--motion-ease);
-}
-
-.project-card:hover {
-  border-color: var(--color-primary);
-}
-
-.project-name:hover {
-  color: var(--color-primary);
-}
-
-.project-link {
-  color: var(--color-primary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-</style>

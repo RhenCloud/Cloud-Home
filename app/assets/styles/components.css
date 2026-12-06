@@ -203,4 +203,197 @@
   .chip--accent .icon {
     color: var(--accent);
   }
+
+  /* 文章卡 */
+  .post-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-4);
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+    line-height: 1.5;
+  }
+
+  .post-meta .sep {
+    opacity: 0.6;
+  }
+
+  .post-meta .pin {
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .post-card .card-title {
+    margin: 4px 0 2px;
+  }
+
+  .post-excerpt {
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: var(--sp-3);
+  }
+
+  .post-thumb {
+    width: 160px;
+    height: 108px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    align-self: center;
+  }
+
+  /* 通用卡片网格 */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--sp-4);
+  }
+
+  .card-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: var(--sp-3) var(--sp-4);
+    align-items: start;
+    padding: var(--sp-4);
+  }
+
+  .item-card:not(:has(.item-icon)) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--sp-4) var(--sp-5);
+  }
+
+  .item-card:not(:has(.item-icon)) .item-foot {
+    grid-column: 1;
+  }
+
+  .owner {
+    color: var(--text-3);
+    font-weight: 400;
+  }
+
+  .item-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+  }
+
+  .item-icon--round {
+    border-radius: var(--radius-full);
+  }
+
+  .item-card .card-title {
+    font-size: var(--fs-base);
+    line-height: 1.4;
+  }
+
+  .item-desc {
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+    line-height: 1.6;
+    margin-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .item-foot {
+    grid-column: 2;
+    display: flex;
+    gap: var(--sp-3);
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+    align-items: center;
+  }
+
+  .lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* 页头 */
+  .page-head {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-6);
+  }
+
+  .page-head h1 {
+    font-size: var(--fs-2xl);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .page-head p {
+    color: var(--text-2);
+    margin-top: var(--sp-1);
+  }
+
+  .page-head .end {
+    margin-left: auto;
+    display: flex;
+    gap: var(--sp-2);
+    align-items: center;
+  }
+
+  /* 小屏补充 */
+  @media (max-width: 899px) {
+    .card {
+      padding: var(--sp-4);
+    }
+
+    .card--flush {
+      padding: 0;
+    }
+
+    .post-card {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--sp-4);
+    }
+
+    .post-card .post-thumb {
+      order: -1;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .card-grid--2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-head .end {
+      margin-left: 0;
+    }
+  }
 }

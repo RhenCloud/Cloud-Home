@@ -98,6 +98,23 @@
     scrollbar-color: var(--line) transparent;
   }
 
+  .mono-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 首屏浮现（§5）：用 --i 控制 60ms 阶梯 */
+  .rise {
+    animation: rise 320ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
   @media (prefers-reduced-transparency: reduce) {
     body::before {
       content: none;

@@ -4,10 +4,22 @@ export interface PgpConfig {
   keyUrl: string;
 }
 
+export interface ProfileChip {
+  label: string;
+  /** iconify 图标名，如 lucide:map-pin */
+  icon: string;
+  /** 强调色样式（至多一枚） */
+  accent?: boolean;
+}
+
 export interface ProfileConfig {
   name: string;
   title: string;
   avatar: string;
+  /** 首页资料头横幅，public/ 下路径 */
+  banner: string;
+  /** 首页资料头标签 */
+  chips: ProfileChip[];
   bio: string;
   email: string;
   pgp: PgpConfig;

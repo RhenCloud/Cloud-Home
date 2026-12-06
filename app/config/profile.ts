@@ -4,6 +4,14 @@ export const profile = {
   name: "RhenCloud",
   title: "I'm RhenCloud.",
   avatar: "/avatar-1.webp", // public/avatar.webp
+  banner: "/banner.webp",
+  chips: [
+    { label: "天津", icon: "lucide:map-pin" },
+    { label: "后端 & 云原生", icon: "lucide:server" },
+    { label: "NixOS", icon: "lucide:snowflake" },
+    { label: "Night Owl", icon: "lucide:moon-star", accent: true },
+    { label: "二次元", icon: "lucide:sparkles" },
+  ],
   bio: "趁世界还未重启之前 约一次爱恋",
   email: "i@rhen.cloud",
   pgp: {
