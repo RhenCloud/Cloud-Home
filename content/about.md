@@ -1,14 +1,65 @@
 ---
 title: 关于
-description: 关于 RhenCloud
+description: 关于 RhenCloud / 泠云
 ---
 
-<!-- 关于页正文：随便改，支持文章里能用的所有 Markdown 语法。初稿由站点配置里的信息拼成。 -->
+<!-- 关于页正文：改编自 SiiWay 成员页（SiiWay/homepage/src/zh/members/RhenCloud.md），去掉了项目与联系方式（另有页面和侧栏）。 -->
 
-你好，我是 **RhenCloud**，住在天津。
+> RhenCloud / 泠云
+>
+> 趁世界还未重启之前 约一次爱恋
 
-平时主要折腾后端和云原生，喜欢把重复的事情交给自动化，也喜欢让服务稳稳地跑着。日常系统是 NixOS，配置都写成代码，坏了就回滚。
+高中生，开源软件爱好者，现居中国天津。
 
-灵感通常在深夜降临，所以经常熬夜。也是二次元爱好者，享受故事与想象力。
+[Elysola](https://elysola.org) 联合创始人。
 
-这个站点是我在互联网上的小角落：写点[博客](/archive)，放些[项目](/projects)，认识一些[朋友](/friends)。想找我的话，右边有各种联系方式。
+偏向后端开发 ~~（勉勉强强能算是全栈）~~ ~~（CSS 好难写啊）~~，最近很着迷于 Nuxt.js 框架。
+
+爱好非常广泛，软路由、NAS、安卓刷机和 root 全都玩过 ~~实际上远不止这些（~~
+
+真的真的很不擅长和陌生人社交，但是在熟人面前还挺元气的（
+
+Minecraft 生电玩家。
+
+[![Tokens Stats](https://tokens.ci/api/embed/RhenCloud/svg?template=vitals&today=1&rank=percent&tokens=full&cost=full){.badge}](https://tokens.ci/u/RhenCloud)
+
+## Interesting facts
+
+请使用「她」来称呼我。
+
+我使用一款很小众的双拼——星空键道。
+
+~~从 5 岁时就开始玩电脑了。~~
+
+~~i use NixOS btw.~~
+
+英文网名的 Rhen 来自第 75 号元素 Rhenium（铼）。
+
+中文网名的「泠」来自「妄想症Paranoia」系列的女主角的名字泠珞。
+
+至于 Cloud 和「云」只是为了让域名短一点选的好听后缀（
+
+## Skills
+
+学过很多东西 ~~但是都没坚持下去~~。
+
+~~好像什么都会一点但是都会的不深~~
+
+~~总之就是 fw 一个~~
+
+### 算是掌握的语言
+
+- Python
+- Java
+- C++
+- TypeScript
+- HTML
+
+### 还在学习中的语言
+
+- Rust
+- CSS
+- Golang
+- Nix
+- Flutter
+- Japanese ~~（也是语言对吧）~~
