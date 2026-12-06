@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineNuxtConfig } from "nuxt/config";
 import { siteConfig } from "./app/config";
 import type { HeadScript } from "./app/types/site";
@@ -88,6 +90,26 @@ export default defineNuxtConfig({
   vue: {
     compilerOptions: {
       isCustomElement: (tag) => tag.startsWith("ion-"),
+    },
+  },
+
+  // @nuxt/ui 会注册一套带 Tailwind 类的 Prose 组件，覆盖 @nuxtjs/mdc 的朴素版本。
+  // 正文排版统一由 prose.css 与 components/content/Prose*.vue 负责：同名组件在此之前已被去重，
+  // 所以把 UI 版本改指回 mdc 的同名文件；mdc 没有的（Callout、Tabs 等）保持原样。
+  hooks: {
+    "components:extend"(components) {
+      const uiProse = /[\\/]@nuxt[\\/]ui[\\/].*[\\/]components[\\/]prose[\\/]/;
+      const mdcDir = fileURLToPath(
+        new URL("./node_modules/@nuxtjs/mdc/dist/runtime/components/prose/", import.meta.url)
+      );
+      for (const c of components) {
+        if (!uiProse.test(c.filePath)) continue;
+        const mdcFile = `${mdcDir}${c.pascalName}.vue`;
+        if (existsSync(mdcFile)) {
+          c.filePath = mdcFile;
+          c.shortPath = mdcFile;
+        }
+      }
     },
   },
 

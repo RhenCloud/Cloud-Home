@@ -42,34 +42,38 @@ const iconName = computed(
 
 <style scoped>
 .content-alert {
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
-  border-left: 3px solid var(--color-primary);
+  --tone: var(--primary);
+  margin: 1.5em 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 3px solid var(--tone);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--color-primary-soft);
+  background: color-mix(in oklch, var(--tone) 12%, transparent);
 }
 
 .content-alert[data-type="warning"] {
-  border-color: #d97706;
-  background: rgb(217 119 6 / 0.1);
+  --tone: var(--warn);
 }
 
 .content-alert[data-type="error"] {
-  border-color: #dc2626;
-  background: rgb(220 38 38 / 0.08);
+  --tone: var(--danger);
 }
 
 .content-alert-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-sm);
   font-weight: 700;
-  font-size: var(--text-sm);
-  margin-bottom: 0.5rem;
+}
+
+.content-alert-title :deep(svg),
+.content-alert-title .iconify {
+  color: var(--tone);
 }
 
 .content-alert-body {
-  font-size: var(--text-sm);
+  font-size: var(--fs-sm);
   line-height: 1.8;
 }
 

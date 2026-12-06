@@ -53,38 +53,45 @@ if (import.meta.client) {
 <style scoped>
 .github-card {
   display: block;
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-border);
+  margin: 1.5em 0;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  color: var(--color-text);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
 }
 
-.github-card:hover {
-  border-color: var(--color-primary);
-  color: var(--color-text);
+a.github-card:hover {
+  border-color: var(--primary);
 }
 
 .github-card-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  font-size: var(--text-sm);
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.github-card-head strong {
+  font-weight: 500;
 }
 
 .github-card-head span {
-  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
 }
 
 .github-card p {
-  margin: 0.5rem 0 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
 }
 
 .github-card-muted {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--fs-sm);
+  color: var(--text-3);
 }
 </style>

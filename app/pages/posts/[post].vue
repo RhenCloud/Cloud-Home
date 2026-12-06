@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { createError, useAsyncData, useHead, useRoute, queryCollection } from "#imports";
+import {
+  createError,
+  definePageMeta,
+  queryCollection,
+  useAsyncData,
+  useHead,
+  useRoute,
+} from "#imports";
 import { siteConfig } from "~/config";
 import { formatDate } from "~/utils/format";
+import { flattenToc, readingStats } from "~/utils/post";
+
+definePageMeta({ layout: "aside", navKey: "/archive" });
 
 const route = useRoute();
 const { data: post, error } = await useAsyncData(`post-${route.path}`, () =>
@@ -13,10 +23,34 @@ if (error.value || !post.value) {
   throw createError({ statusCode: 404, statusMessage: "文章不存在", fatal: true });
 }
 
+// 上一篇 / 下一篇按发布日期排，旧 → 新
+const { data: siblings } = await useAsyncData(`post-siblings-${route.path}`, () =>
+  queryCollection("content")
+    .where("published", "=", true)
+    .order("date", "ASC")
+    .select("path", "title")
+    .all()
+);
+
+const pager = computed(() => {
+  const list = siblings.value ?? [];
+  const i = list.findIndex((p) => p.path === route.path);
+  return i < 0 ? { prev: undefined, next: undefined } : { prev: list[i - 1], next: list[i + 1] };
+});
+
 const title = computed(() => post.value?.title ?? "");
 const description = computed(() => post.value?.description ?? "");
 const tags = computed(() => post.value?.tags ?? []);
-const toc = computed(() => post.value?.body?.toc?.links ?? []);
+const category = computed(() => post.value?.categories?.[0]);
+const date = computed(() => formatDate(post.value?.date));
+const updated = computed(() => {
+  const d = formatDate(post.value?.updatedDate);
+  return d && d !== date.value ? d : "";
+});
+const stats = computed(() => readingStats(post.value?.body));
+const toc = computed(() => flattenToc(post.value?.body?.toc?.links ?? []));
+const permalink = computed(() => `${siteConfig.siteMeta.url}${route.path}`);
+const wordsText = computed(() => stats.value.words.toLocaleString("en-US"));
 
 useHead({
   title,
@@ -24,146 +58,103 @@ useHead({
     { name: "description", content: description },
     { name: "author", content: siteConfig.siteMeta.author },
   ],
-  link: [{ rel: "canonical", href: `${siteConfig.siteMeta.url}${route.path}` }],
+  link: [{ rel: "canonical", href: permalink }],
 });
 </script>
 
 <template>
-  <main class="page">
-    <article class="panel main-section post">
-      <header class="post-header">
-        <time class="post-date" :datetime="post?.date ? formatDate(post.date) : undefined">
-          {{ formatDate(post?.date) }}
-        </time>
-        <h1 class="post-title">{{ title }}</h1>
-        <p class="post-desc">{{ description }}</p>
-        <div v-if="tags.length" class="post-tags">
-          <NuxtLink v-for="tag in tags" :key="tag" :to="`/tags/${tag.toLowerCase()}`" class="badge">
-            {{ tag }}
-          </NuxtLink>
-        </div>
-      </header>
+  <PageColumns class="post-columns" aside-label="文章目录">
+    <article class="card article">
+      <nav class="crumbs" aria-label="面包屑">
+        <NuxtLink to="/archive">博客</NuxtLink>
+        <template v-if="category">
+          <span aria-hidden="true">/</span>
+          <NuxtLink :to="`/categories/${category.toLowerCase()}`">{{ category }}</NuxtLink>
+        </template>
+      </nav>
 
-      <div class="post-layout">
-        <div class="post-body">
-          <ContentRenderer v-if="post" :value="post" />
-        </div>
+      <h1 class="article-title">{{ title }}</h1>
 
-        <aside v-if="toc.length" class="post-toc">
-          <nav aria-label="目录">
-            <h2 class="post-toc-title">目录</h2>
-            <ul>
-              <li v-for="link in toc" :key="link.id">
-                <NuxtLink :to="`#${link.id}`">{{ link.text }}</NuxtLink>
-              </li>
-            </ul>
-          </nav>
-        </aside>
+      <div class="post-meta">
+        <span
+          ><Icon name="lucide:calendar" class="icon" aria-hidden="true" /><time
+            class="mono-num"
+            :datetime="date"
+            >{{ date }}</time
+          ></span
+        >
+        <template v-if="updated">
+          <span class="sep" aria-hidden="true">·</span>
+          <span
+            >更新于 <time class="mono-num" :datetime="updated">{{ updated }}</time></span
+          >
+        </template>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="mono-num">{{ wordsText }} 字</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>约 {{ stats.minutes }} 分钟</span>
       </div>
 
-      <footer class="post-footer">
-        <NuxtLink to="/archive">返回博客</NuxtLink>
-        <a href="/rss.xml">RSS 订阅</a>
-      </footer>
+      <div v-if="tags.length" class="tags">
+        <NuxtLink v-for="tag in tags" :key="tag" class="tag" :to="`/tags/${tag.toLowerCase()}`">{{
+          tag
+        }}</NuxtLink>
+      </div>
+
+      <p v-if="description" class="lede">{{ description }}</p>
+
+      <img
+        v-if="post?.image"
+        class="cover"
+        :src="post.image"
+        :alt="post.alt ?? ''"
+        fetchpriority="high"
+      />
+
+      <details v-if="toc.length" class="toc-mobile card--quiet">
+        <summary><Icon name="lucide:list" class="icon" aria-hidden="true" />目录</summary>
+        <ol>
+          <li v-for="item in toc" :key="item.id" :class="{ sub: item.sub }">
+            <a :href="`#${item.id}`">{{ item.text }}</a>
+          </li>
+        </ol>
+      </details>
+
+      <ContentRenderer v-if="post" class="prose" :value="post" />
+
+      <section class="card--quiet copyright" aria-label="版权声明">
+        <strong>{{ title }}</strong
+        ><br />
+        <a class="muted" :href="route.path">{{ permalink }}</a
+        ><br />
+        <span class="faint">
+          本文采用
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license"
+            >CC BY-NC-SA 4.0</a
+          >
+          许可，转载请注明出处。
+        </span>
+      </section>
+
+      <nav
+        v-if="pager.prev || pager.next"
+        class="card-grid card-grid--2 pager"
+        aria-label="上一篇与下一篇"
+      >
+        <NuxtLink v-if="pager.prev" class="card" :to="pager.prev.path">
+          <span class="dir"><Icon name="lucide:chevron-left" aria-hidden="true" />上一篇</span>
+          <span class="card-title">{{ pager.prev.title }}</span>
+        </NuxtLink>
+        <span v-else aria-hidden="true" />
+        <NuxtLink v-if="pager.next" class="card next" :to="pager.next.path">
+          <span class="dir">下一篇<Icon name="lucide:chevron-right" aria-hidden="true" /></span>
+          <span class="card-title">{{ pager.next.title }}</span>
+        </NuxtLink>
+      </nav>
     </article>
-  </main>
+
+    <template v-if="toc.length" #aside>
+      <BlogPostToc :items="toc" />
+    </template>
+  </PageColumns>
 </template>
-
-<style scoped>
-.post {
-  max-width: var(--main-max-width);
-}
-
-.post-header {
-  padding-bottom: 1.5rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.post-date {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.post-title {
-  font-size: var(--text-2xl);
-  line-height: 1.3;
-  margin-top: 0.5rem;
-  overflow-wrap: anywhere;
-}
-
-.post-desc {
-  margin-top: 0.75rem;
-  color: var(--color-text-secondary);
-}
-
-.post-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1rem;
-}
-
-.post-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-}
-
-/* 目录在宽屏贴右侧，窄屏隐藏，避免挤压正文 */
-@media (min-width: 1024px) {
-  .post-layout {
-    grid-template-columns: minmax(0, 1fr) 180px;
-    gap: 3rem;
-  }
-
-  .post-toc {
-    position: sticky;
-    top: 5rem;
-    align-self: start;
-  }
-}
-
-@media (max-width: 1023px) {
-  .post-toc {
-    display: none;
-  }
-}
-
-.post-toc-title {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--color-text-muted);
-  margin-bottom: 0.75rem;
-}
-
-.post-toc ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.post-toc a {
-  display: block;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  line-height: 1.5;
-}
-
-.post-toc a:hover {
-  color: var(--color-primary);
-}
-
-.post-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-</style>

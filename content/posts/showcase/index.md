@@ -31,7 +31,8 @@ categories: ["Development"]
 
 下面使用新增的 `GithubCard` 组件来渲染一个公开仓库的信息（服务器端获取 GitHub API）：
 
-<GithubCard repo="RhenCloud/Cloud-Home" />
+::github-card{repo="RhenCloud/Cloud-Home"}
+::
 
 你也可以把它嵌入到任意文章中：`<GithubCard repo="owner/repo" />`。
 
