@@ -1,0 +1,23 @@
+/* giscus 自定义主题（暗色 · sky）：同 light.css，换成暗色 token。 */
+@import url("https://giscus.app/themes/dark.css");
+@import url("../../fonts/maple/400/result.css");
+@import url("../../fonts/maple/700/result.css");
+@import url("./common.css");
+
+main {
+  --h-primary: 232;
+  --h-accent: 352;
+
+  --surface: oklch(0.225 0.04 262);
+  --surface-2: oklch(0.265 0.042 262);
+  --line: oklch(0.33 0.04 262);
+  --text: oklch(0.94 0.012 240);
+  --text-2: oklch(0.77 0.02 245);
+  --text-3: oklch(0.62 0.025 250);
+  --primary: oklch(0.8 0.11 var(--h-primary));
+  --primary-soft: oklch(0.3 0.07 var(--h-primary));
+  --on-primary: oklch(0.2 0.04 262);
+  --ok: oklch(0.78 0.13 155);
+  --danger: oklch(0.72 0.15 25);
+  --primary-hover: color-mix(in oklch, var(--primary) 88%, white);
+}

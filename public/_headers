@@ -1,2 +1,8 @@
 /fonts/maple/*
   Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+# giscus 评论 iframe（giscus.app）跨域加载自定义主题及其中引用的字体
+/css/giscus/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

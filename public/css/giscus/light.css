@@ -1,0 +1,27 @@
+/*
+ * giscus 自定义主题（亮色 · sky）：在 giscus 内置 light 主题之上，用站点 token（app/assets/styles/theme.css）
+ * 覆盖 Primer 颜色变量，并加载 Maple Mono。iframe 跨域加载本文件与字体，需要 CORS 头（见 public/_headers）。
+ * sakura 版本只交换色相，见 light-sakura.css。
+ */
+@import url("https://giscus.app/themes/light.css");
+@import url("../../fonts/maple/400/result.css");
+@import url("../../fonts/maple/700/result.css");
+@import url("./common.css");
+
+main {
+  --h-primary: 232;
+  --h-accent: 352;
+
+  --surface: oklch(0.995 0.003 240);
+  --surface-2: oklch(0.955 0.012 240);
+  --line: oklch(0.9 0.015 240);
+  --text: oklch(0.27 0.03 255);
+  --text-2: oklch(0.45 0.025 255);
+  --text-3: oklch(0.58 0.02 255);
+  --primary: oklch(0.55 0.15 var(--h-primary));
+  --primary-soft: oklch(0.94 0.035 var(--h-primary));
+  --on-primary: oklch(0.99 0 0);
+  --ok: oklch(0.62 0.14 155);
+  --danger: oklch(0.58 0.18 25);
+  --primary-hover: color-mix(in oklch, var(--primary) 88%, black);
+}

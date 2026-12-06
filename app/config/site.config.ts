@@ -56,8 +56,12 @@ export const wakapi = {
   username: "RhenCloud",
 } satisfies WakapiConfig;
 
+/**
+ * 评论（giscus，基于 GitHub Discussions）。留言页与每篇文章底部共用；mapping=pathname 即一个路径一条讨论。
+ * 主题不在这里配：CommentSection 按站点亮暗 / 配色加载 public/css/giscus/*.css。
+ */
 export const comments = {
-  enable: false,
+  enable: true,
   // twikoo: {
   //     url: "https://twikoo.rhen.cloud",
   // },
@@ -70,7 +74,6 @@ export const comments = {
     reactionsEnabled: "1",
     emitMetadata: "0",
     inputPosition: "bottom",
-    theme: "preferred_color_scheme",
   },
 } satisfies CommentsConfig;
 

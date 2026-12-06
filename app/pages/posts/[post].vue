@@ -8,6 +8,7 @@ import {
   useHead,
   useRoute,
 } from "#imports";
+import CommentSection from "~/components/CommentSection.vue";
 import { siteConfig } from "~/config";
 import { formatDate } from "~/utils/format";
 import { flattenToc, readingStats } from "~/utils/post";
@@ -152,6 +153,9 @@ useHead({
         </NuxtLink>
       </nav>
     </article>
+
+    <!-- 按路径重新挂载：giscus 的 pathname 映射只在加载时读取一次 -->
+    <CommentSection :key="route.path" />
 
     <template v-if="toc.length" #aside>
       <BlogPostToc :items="toc" />

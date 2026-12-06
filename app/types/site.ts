@@ -100,16 +100,16 @@ export interface WakapiConfig {
   username: string;
 }
 
+/** 字段与 @giscus/vue 的 GiscusProps 对齐，可直接透传。 */
 export interface GiscusConfig {
-  repo: string;
+  repo: `${string}/${string}`;
   repoId: string;
   category: string;
   categoryId: string;
-  mapping: string;
-  reactionsEnabled: string;
-  emitMetadata: string;
-  inputPosition: string;
-  theme: string;
+  mapping: "url" | "title" | "og:title" | "specific" | "number" | "pathname";
+  reactionsEnabled: "0" | "1";
+  emitMetadata: "0" | "1";
+  inputPosition: "top" | "bottom";
 }
 
 export interface CommentsConfig {

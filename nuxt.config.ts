@@ -143,6 +143,9 @@ export default defineNuxtConfig({
     "/tags/**": { prerender: true },
     "/categories/**": { prerender: true },
     "/rss.xml": { prerender: true },
+    // giscus iframe 跨域加载自定义主题与字体；线上静态资源由 public/_headers 负责，这里管 dev / node 预设
+    "/css/giscus/**": { headers: { "access-control-allow-origin": "*" } },
+    "/fonts/maple/**": { headers: { "access-control-allow-origin": "*" } },
   },
 
   robots: { groups: [{ userAgent: ["GPTBot", "ChatGPT-User"], disallow: ["/"] }] },

@@ -1,65 +1,94 @@
 <template>
-  <PageColumns>
-    <section class="panel main-section flex flex-col mx-auto">
-      <p v-if="!giscus || !giscus.repo" class="text-sm text-red-500 mb-4">Giscus 未配置。</p>
-      <ClientOnly>
-        <h2 class="panel-title">
-          <span>留言板</span>
-          <span class="panel-subtitle">在这里留下想说的话吧 · Comments</span>
+  <PageColumns aside-label="留言须知">
+    <header class="page-head">
+      <div>
+        <h1>留言</h1>
+        <p>想说什么都可以：打个招呼、提个建议，或者报个 bug。</p>
+      </div>
+    </header>
+
+    <CommentSection v-if="comments.enable" title="留言板" />
+    <p v-else class="card empty">
+      <Icon name="lucide:message-circle-off" class="icon" aria-hidden="true" />
+      留言板暂时关闭了，有事可以发邮件给我。
+    </p>
+
+    <template #aside>
+      <section class="card" aria-labelledby="comment-rules">
+        <h2 id="comment-rules" class="card-head">
+          <Icon name="lucide:scroll-text" class="icon" aria-hidden="true" />留言须知
         </h2>
-        <div class="giscus-wrapper">
-          <component
-            :is="GiscusComponent"
-            v-if="GiscusComponent"
-            :repo="giscus.repo"
-            :repo-id="giscus.repoId"
-            :category="giscus.category"
-            :category-id="giscus.categoryId"
-            :mapping="giscus.mapping"
-            :reactions-enabled="giscus.reactionsEnabled"
-            :emit-metadata="giscus.emitMetadata"
-            :input-position="giscus.inputPosition"
-            :theme="'/css/giscus.css'"
-            lang="zh-CN"
-            class="giscus"
-          />
-          <div v-else id="giscus-container" class="giscus" />
-        </div>
-      </ClientOnly>
-    </section>
+        <ul class="rules">
+          <li>
+            <Icon name="simple-icons:github" aria-hidden="true" />
+            <span>评论基于 GitHub Discussions，需要用 GitHub 账号登录。</span>
+          </li>
+          <li>
+            <Icon name="lucide:file-text" aria-hidden="true" />
+            <span>支持 Markdown，代码记得用代码块包起来。</span>
+          </li>
+          <li>
+            <Icon name="lucide:heart" aria-hidden="true" />
+            <span>友善交流；广告和攻击性内容会被删除。</span>
+          </li>
+          <li>
+            <Icon name="lucide:link" aria-hidden="true" />
+            <span>想交换友链请去<NuxtLink to="/friends">友链页</NuxtLink>申请。</span>
+          </li>
+          <li>
+            <Icon name="lucide:mail" aria-hidden="true" />
+            <span
+              >私事请发邮件：<a :href="`mailto:${email}`">{{ email }}</a></span
+            >
+          </li>
+        </ul>
+      </section>
+    </template>
   </PageColumns>
 </template>
 
 <script setup lang="ts">
-import { definePageMeta } from "#imports";
-import { onMounted, shallowRef, markRaw } from "vue";
-import type { Component } from "vue";
+import { definePageMeta, useHead } from "#imports";
+import CommentSection from "~/components/CommentSection.vue";
 import { siteConfig } from "~/config";
 
-const giscus = siteConfig.comments.giscus || {};
-const GiscusComponent = shallowRef<Component | null>(null);
-
-async function tryUseOfficialComponent() {
-  try {
-    const mod = await import("@giscus/vue");
-    const comp = mod.default ?? mod;
-    if (comp) GiscusComponent.value = markRaw(comp);
-    return !!comp;
-  } catch (e) {
-    console.error("Failed to import Giscus component:", e);
-    return false;
-  }
-}
-
-onMounted(async () => {
-  // 如果没有配置 giscus，显示提示（由模板处理）
-  if (!siteConfig.comments.enable) return;
-  if (!giscus || !giscus.repo) return;
-  const ok = await tryUseOfficialComponent();
-  if (!ok) {
-    console.error("Failed to load Giscus component.");
-  }
+definePageMeta({ layout: "aside" });
+useHead({
+  title: "留言",
+  meta: [{ name: "description", content: "给 RhenCloud 留言：打个招呼、提建议或报 bug。" }],
 });
 
-definePageMeta({ layout: "aside" });
+const { comments } = siteConfig;
+const email = siteConfig.profile.email;
 </script>
+
+<style scoped>
+.rules {
+  display: grid;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.rules li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: start;
+  line-height: 1.6;
+}
+
+.rules li > :first-child {
+  margin-top: 4px;
+  color: var(--text-3);
+}
+
+.rules a {
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.rules a:hover {
+  text-decoration: underline;
+}
+</style>

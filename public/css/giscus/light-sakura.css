@@ -1,0 +1,7 @@
+/* giscus 自定义主题（亮色 · sakura）：只交换主色与强调色的色相。 */
+@import url("./light.css");
+
+main {
+  --h-primary: 352;
+  --h-accent: 232;
+}
