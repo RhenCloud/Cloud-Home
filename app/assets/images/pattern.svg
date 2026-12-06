@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#000" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 大云 -->
+  <path d="M30 70h46a12 12 0 0 0 0-24 18 18 0 0 0-34-6 13 13 0 0 0-12 30z"/>
+  <!-- 小云 -->
+  <path d="M150 182h30a8 8 0 0 0 0-16 12 12 0 0 0-22-4 9 9 0 0 0-8 20z"/>
+  <!-- λ -->
+  <path d="M176 44l9 0 17 40M193 64l-12 20"/>
+  <!-- λ 小 -->
+  <path d="M56 160l6 0 11 26M67 173l-7 13"/>
+</svg>

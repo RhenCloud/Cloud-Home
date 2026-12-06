@@ -16,3 +16,6 @@ pnpm-lock.yaml
 
 # ignore generated images
 public/images/generated/
+
+# cn-font-split 生成的字体分片样式
+public/fonts/

@@ -1,0 +1,262 @@
+/* 控件层 —— 按钮、开关、表单、分段、状态点、数据状态（DESIGN.md §8.4–8.5 / §10） */
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 var(--sp-4);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      transform 80ms var(--ease);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn .icon {
+    font-size: 16px;
+  }
+
+  .btn--primary {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .btn--primary:hover {
+    background: color-mix(in oklch, var(--primary) 88%, var(--text));
+  }
+
+  .btn--secondary {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--text);
+  }
+
+  .btn--secondary:hover {
+    background: var(--surface-2);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--text-2);
+  }
+
+  .btn--ghost:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .btn--icon {
+    width: 36px;
+    padding: 0;
+  }
+
+  .btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 899px) {
+    .btn {
+      height: 40px;
+    }
+
+    .btn--icon {
+      width: 40px;
+    }
+  }
+
+  /* 开关（亮暗 / 配色） */
+  .switch {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+
+  .switch:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .switch .icon {
+    font-size: 18px;
+  }
+
+  .palette-glyph {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(
+      180deg,
+      oklch(0.68 0.14 var(--h-primary)) 0 50%,
+      oklch(0.72 0.13 var(--h-accent)) 50% 100%
+    );
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 3px var(--line);
+  }
+
+  /* 表单 */
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+
+  .input {
+    height: 40px;
+    padding: 0 var(--sp-3);
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition:
+      background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  textarea.input {
+    height: auto;
+    min-height: 96px;
+    padding: var(--sp-2) var(--sp-3);
+    resize: vertical;
+    line-height: 1.7;
+  }
+
+  .input::placeholder {
+    color: var(--text-3);
+  }
+
+  .input:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .input.is-error {
+    border-color: var(--danger);
+  }
+
+  .help {
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+
+  .help.is-error {
+    color: var(--danger);
+  }
+
+  /* 分段切换 */
+  .segmented {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+  }
+
+  .segmented button {
+    height: 28px;
+    padding: 0 var(--sp-3);
+    border: 0;
+    background: none;
+    font-size: var(--fs-xs);
+    color: var(--text-2);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .segmented button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  /* 状态点：必须配文字或 aria-label（§11） */
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--muted);
+    flex: none;
+    display: inline-block;
+  }
+
+  .dot--ok {
+    background: var(--ok);
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  .dot--warn {
+    background: var(--warn);
+  }
+
+  .dot--danger {
+    background: var(--danger);
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  /* 数据状态（§10） */
+  .skeleton {
+    background: var(--surface-2);
+    border-radius: var(--radius-xs);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-5) 0;
+    color: var(--text-3);
+    font-size: var(--fs-sm);
+    text-align: center;
+  }
+
+  .empty .icon {
+    font-size: 28px;
+  }
+}

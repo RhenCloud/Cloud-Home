@@ -3,6 +3,23 @@ import { siteConfig } from "./app/config";
 import type { HeadScript } from "./app/types/site";
 import tailwindcss from "@tailwindcss/vite";
 
+// cn-font-split 产物：每个字重一份 result.css + 若干 ≤100KB 的 woff2 分片。
+// 拉丁分片文件名随字体内容哈希变化，重新切片后需同步更新。
+const MAPLE_LATIN_400 = "8b4e135b0d2edb4c318e162b565508b1c3d605854c5a53b3358a199b4a5d18a6";
+const mapleFontLinks = [
+  {
+    rel: "preload" as const,
+    as: "font" as const,
+    type: "font/woff2",
+    crossorigin: "anonymous" as const,
+    href: `/fonts/maple/400/${MAPLE_LATIN_400}.woff2`,
+  },
+  ...[400, 500, 700].map((w) => ({
+    rel: "stylesheet" as const,
+    href: `/fonts/maple/${w}/result.css`,
+  })),
+];
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-12-12",
   srcDir: "app",
@@ -54,27 +71,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      // OG 图需要可下载的 CJK 字体：系统字体名（PingFang/YaHei）在 Linux 构建环境不存在，
-      // 不配置会导致 OG 图中文渲染为豆腐块。Noto Sans SC 同时补进 CSS 字体链改善跨平台一致性。
-      // OG 图需要可下载的 CJK 字体：系统字体名在 Linux 构建环境不存在，
-      // 不配置会导致 OG 图中文渲染为豆腐块。
-      { name: "Noto Sans SC", provider: "google", weights: [400, 500, 600, 700], global: true },
-      // 二次元正文字体：霞鹜文楷自托管（Google Fonts 无此家族名，无法在线拉取）
-      {
-        name: "LXGW WenKai",
-        provider: "none",
-        src: "/fonts/LXGWWenKai-Regular.woff2",
-        weight: 400,
-        global: true,
-      },
-      {
-        name: "LXGW WenKai",
-        provider: "none",
-        src: "/fonts/LXGWWenKai-Medium.woff2",
-        weight: 500,
-        global: true,
-      },
-      { name: "JetBrains Mono", provider: "google", weights: [400, 500], global: true },
+      // 仅供 OG 图：系统字体名在 Linux 构建环境不存在，不配置会导致 OG 图中文渲染为豆腐块。
+      // 站点正文字体 Maple Mono CN 自托管于 public/fonts/maple（见 app.head.link）。
+      { name: "Noto Sans SC", provider: "google", weights: [400, 700], global: true },
     ],
   },
 
@@ -137,10 +136,10 @@ export default defineNuxtConfig({
       title: siteConfig.siteMeta.title,
       titleTemplate: `%s - ${siteConfig.siteMeta.title}`,
       script: [
-        // 主题防闪烁：首帧渲染前同步 data-theme（必须最先执行）
+        // 防闪烁：首帧渲染前同步 data-theme / data-palette（必须最先执行）
         {
           innerHTML:
-            'try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}',
+            'var d=document.documentElement;try{d.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.palette=localStorage.getItem("palette")==="sakura"?"sakura":"sky"}catch(e){d.dataset.theme="light";d.dataset.palette="sky"}',
         },
         ...siteConfig.header.scripts.map((s: HeadScript) => {
           const entry: Record<string, string | boolean> = {};
@@ -159,6 +158,8 @@ export default defineNuxtConfig({
         { name: "description", content: siteConfig.siteMeta.description },
       ],
       link: [
+        // Maple Mono CN 分片字体：拉丁子集预载，其余按 unicode-range 按需加载
+        ...mapleFontLinks,
         { rel: "icon", href: siteConfig.siteMeta.favicon, type: "image/svg+xml" },
         { rel: "canonical", href: siteConfig.siteMeta.url },
         { rel: "alternate", hreflang: siteConfig.siteMeta.lang, href: siteConfig.siteMeta.url },
@@ -170,7 +171,6 @@ export default defineNuxtConfig({
         },
         { rel: "dns-prefetch", href: siteConfig.siteMeta.url },
         { rel: "preconnect", href: siteConfig.siteMeta.url },
-        { rel: "icon", href: siteConfig.siteMeta.favicon },
       ],
     },
     pageTransition: { name: "page", mode: "out-in" },

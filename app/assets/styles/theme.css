@@ -1,240 +1,170 @@
 /*
- * Token 三层体系：
- *   1. primitives —— @theme 静态色阶，组件不直接消费
- *   2. semantic   —— :root / [data-theme] 双主题语义变量，组件唯一消费层
- *   3. 排版阶梯   —— 字号 6 档、圆角 2 档，禁止随意值
+ * 设计规范 v2「云上」tokens —— 对应 design/DESIGN.md §1–§3。
  *
- * 视觉方向：二次元双主题。亮色是白天的樱粉，暗色是夜晚的深紫星空。
+ * 两个维度：亮暗 html[data-theme] × 配色模式 html[data-palette]（sky 默认 / sakura）。
+ * 配色模式只交换主色与强调色的色相，中性色不变。组件只消费本文件的语义变量。
+ * 字体 @font-face 由 public/fonts/maple/<weight>/result.css 提供（cn-font-split 分片）。
  */
 
-@theme {
-  /* ---------- 原始色阶（primitives，勿在组件直接使用） ---------- */
-  --pink-50: #fff7fa;
-  --pink-100: #ffe4ef;
-  --pink-200: #ffc6dc;
-  --pink-300: #f9a5c5;
-  --pink-400: #f06aa0;
-  --pink-500: #e0448a;
-  --pink-600: #c2366c;
+:root {
+  --h-primary: 232;
+  --h-accent: 352;
 
-  --violet-300: #c4b5fd;
-  --violet-400: #a78bfa;
-  --violet-500: #8b5cf6;
+  --font: "Maple Mono CN", "Maple Mono NF CN", ui-monospace, "Noto Sans Mono CJK SC", monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13.5px;
+  --fs-base: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --fs-hero: clamp(36px, 5vw, 52px);
 
-  --mint-500: #2e8c7a;
-  --star-400: #f4c95d;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
 
-  /* 中性色带一点紫调，避免纯灰的冷硬感 */
-  --neutral-50: #fffafc;
-  --neutral-100: #f7f1f6;
-  --neutral-200: #eadde6;
-  --neutral-300: #cdbfc9;
-  --neutral-400: #8a7a88;
-  --neutral-500: #746576;
-  --neutral-600: #6b5a68;
-  --neutral-700: #4a3d48;
-  --neutral-800: #2e2433;
-  --neutral-900: #241c40;
-  --neutral-950: #17122b;
-
-  /* ---------- 排版 ---------- */
-  --font-sans:
-    "LXGW WenKai", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    "LXGW WenKai", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-
-  /* 字号阶梯（6 档）：12/14/16/20/24/32 */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-
-  /* 圆角（2 档），二次元风格用更柔和的大圆角 */
+  --radius-xs: 6px;
   --radius-sm: 10px;
   --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
 
-  /* 动效（统一 150ms ease，禁位移/光晕） */
-  --motion-duration: 150ms;
-  --motion-ease: ease;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 150ms;
+
+  --rail-w: 84px;
 }
 
-/* ---------- 语义令牌（semantic） ---------- */
-/* 暗色为默认主题 */
+:root[data-palette="sakura"] {
+  --h-primary: 352;
+  --h-accent: 232;
+}
+
+/* ---------- 亮色 ---------- */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --color-surface: var(--neutral-950);
-  --color-surface-raised: var(--neutral-900);
-  --color-surface-overlay: #2d2548;
-
-  --color-border: #352b52;
-  --color-border-strong: #5a4a80;
-
-  --color-text: #ede9f7;
-  --color-text-secondary: #b8aed6;
-  --color-text-muted: #9a8fbf;
-
-  --color-primary: var(--violet-400);
-  --color-primary-hover: var(--violet-300);
-  --color-primary-emphasis: var(--violet-500);
-  --color-primary-soft: rgb(167 139 250 / 0.16);
-
-  --color-accent: var(--star-400);
-  --color-accent-soft: rgb(244 201 93 / 0.14);
-
-  /* 夜空：深紫底上两团低浓度紫雾 */
-  --glow-hero:
-    radial-gradient(60rem 22rem at 15% -8rem, rgb(139 92 246 / 0.22), transparent 60%),
-    radial-gradient(50rem 18rem at 85% -10rem, rgb(244 201 93 / 0.08), transparent 60%);
-
-  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
-  --color-backdrop: rgb(23 18 43 / 0.7);
-}
-
-[data-theme="light"] {
+:root[data-theme="light"] {
   color-scheme: light;
+  --bg: oklch(0.975 0.008 240);
+  --surface: oklch(0.995 0.003 240);
+  --surface-2: oklch(0.955 0.012 240);
+  --line: oklch(0.9 0.015 240);
+  --text: oklch(0.27 0.03 255);
+  --text-2: oklch(0.45 0.025 255);
+  --text-3: oklch(0.58 0.02 255);
 
-  --color-surface: var(--pink-50);
-  --color-surface-raised: #ffffff;
-  --color-surface-overlay: var(--pink-100);
+  --primary: oklch(0.55 0.15 var(--h-primary));
+  --primary-soft: oklch(0.94 0.035 var(--h-primary));
+  --on-primary: oklch(0.99 0 0);
+  --accent: oklch(0.66 0.15 var(--h-accent));
+  --accent-soft: oklch(0.95 0.03 var(--h-accent));
 
-  --color-border: var(--neutral-200);
-  --color-border-strong: var(--neutral-300);
+  --ok: oklch(0.62 0.14 155);
+  --warn: oklch(0.7 0.14 75);
+  --danger: oklch(0.58 0.18 25);
+  --muted: var(--text-3);
 
-  --color-text: #3d2e3a;
-  /* 弱化色 4.79，仅用于非关键辅助文字 */
-  --color-text-secondary: #6b5a68;
-  --color-text-muted: #7a6a78;
-
-  /* 粉色在亮底对比度有限，主色取较深的 #c2366c 保证可读 */
-  --color-primary: #c2366c;
-  --color-primary-hover: #a62c5c;
-  --color-primary-emphasis: #c2366c;
-  --color-primary-soft: rgb(194 54 108 / 0.1);
-
-  --color-accent: var(--mint-500);
-  --color-accent-soft: rgb(46 140 122 / 0.12);
-
-  --glow-hero:
-    radial-gradient(60rem 22rem at 15% -8rem, rgb(240 106 160 / 0.18), transparent 60%),
-    radial-gradient(50rem 18rem at 85% -10rem, rgb(167 139 250 / 0.12), transparent 60%);
-
-  --shadow-overlay: 0 8px 24px rgb(61 46 58 / 0.14);
-  --color-backdrop: rgb(61 46 58 / 0.4);
+  --pattern-opacity: 0.05;
+  --banner-veil: transparent;
+  --scrim: oklch(0.27 0.03 255 / 0.4);
+  --shadow-float: 0 12px 32px -12px oklch(0.3 0.05 250 / 0.25), 0 0 0 1px var(--line);
 }
 
-/* Tailwind v4 需要颜色在 @theme 内才能生成工具类（bg-surface 等）。 */
+/* ---------- 暗色（藏青夜空） ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.185 0.035 262);
+  --surface: oklch(0.225 0.04 262);
+  --surface-2: oklch(0.265 0.042 262);
+  --line: oklch(0.33 0.04 262);
+  --text: oklch(0.94 0.012 240);
+  --text-2: oklch(0.77 0.02 245);
+  --text-3: oklch(0.62 0.025 250);
+
+  --primary: oklch(0.8 0.11 var(--h-primary));
+  --primary-soft: oklch(0.3 0.07 var(--h-primary));
+  --on-primary: oklch(0.2 0.04 262);
+  --accent: oklch(0.78 0.12 var(--h-accent));
+  --accent-soft: oklch(0.3 0.06 var(--h-accent));
+
+  --ok: oklch(0.78 0.13 155);
+  --warn: oklch(0.82 0.12 80);
+  --danger: oklch(0.72 0.15 25);
+
+  --pattern-opacity: 0.06;
+  --banner-veil: oklch(0.2 0.05 262 / 0.15);
+  --scrim: oklch(0.1 0.03 262 / 0.6);
+  --shadow-float: 0 16px 40px -12px oklch(0.05 0.02 262 / 0.6), 0 0 0 1px var(--line);
+}
+
+/*
+ * Tailwind v4 工具类映射：只映射语义变量（bg-surface / text-text-2 / border-line …）。
+ * 「旧名」一节让尚未迁移的页面继续可用，迁移完成后删除。
+ */
 @theme inline {
-  --color-surface: var(--color-surface);
-  --color-surface-raised: var(--color-surface-raised);
-  --color-surface-overlay: var(--color-surface-overlay);
-  --color-border: var(--color-border);
-  --color-border-strong: var(--color-border-strong);
-  --color-text: var(--color-text);
-  --color-text-secondary: var(--color-text-secondary);
-  --color-text-muted: var(--color-text-muted);
-  --color-primary: var(--color-primary);
-  --color-primary-hover: var(--color-primary-hover);
-  --color-primary-emphasis: var(--color-primary-emphasis);
-  --color-primary-soft: var(--color-primary-soft);
-  --color-accent: var(--color-accent);
-  --color-accent-soft: var(--color-accent-soft);
+  --font-sans: var(--font);
+  --font-mono: var(--font);
+
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  /* 旧名（迁移期兼容） */
+  --color-surface-raised: var(--surface);
+  --color-surface-overlay: var(--surface-2);
+  --color-border: var(--line);
+  --color-border-strong: var(--text-3);
+  --color-text-secondary: var(--text-2);
+  --color-text-muted: var(--text-3);
+  --color-primary-hover: var(--primary);
+  --color-primary-emphasis: var(--primary);
 }
 
-@layer base {
-  html {
-    height: 100%;
-    scroll-behavior: smooth;
-  }
-
-  :root {
-    --site-content-max-width: 920px;
-    --main-max-width: 920px;
-  }
-
-  body {
-    margin: 0;
-    min-height: 100%;
-    background-color: var(--color-surface);
-    background-image: var(--glow-hero);
-    background-repeat: no-repeat;
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color var(--motion-duration) var(--motion-ease);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.3;
-    color: var(--color-text);
-  }
-
-  body {
-    /* CJK 长文行高放宽 */
-    line-height: 1.8;
-  }
-
-  p {
-    margin-top: 0.375rem;
-    margin-bottom: 0.375rem;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    transition: color var(--motion-duration) var(--motion-ease);
-  }
-
-  a:hover {
-    color: var(--color-primary);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    background: var(--color-primary-soft);
-    color: var(--color-text);
-  }
-
-  /* 浏览器表面：滚动条从调色板取色，不再用系统默认 */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-border-strong) transparent;
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-border-strong);
-    border-radius: 999px;
-    border: 2px solid var(--color-surface);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary);
-  }
+:root {
+  /* 旧名（迁移期兼容），组件内 var() 直接引用 */
+  --motion-duration: var(--dur);
+  --motion-ease: var(--ease);
+  --shadow-overlay: var(--shadow-float);
+  --color-backdrop: var(--scrim);
+  --color-surface: var(--bg);
+  --color-surface-raised: var(--surface);
+  --color-surface-overlay: var(--surface-2);
+  --color-border: var(--line);
+  --color-border-strong: var(--text-3);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-2);
+  --color-text-muted: var(--text-3);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-emphasis: var(--primary);
+  --color-accent: var(--accent);
+  --font-display: var(--font);
 }
