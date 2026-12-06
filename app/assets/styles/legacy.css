@@ -4,36 +4,12 @@
  */
 
 @layer components {
-  .app-shell {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .content-stack {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    padding-top: 4rem;
-  }
-
-  .app-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .site-footer {
-    border-top: 1px solid var(--line);
-    padding: var(--sp-5) var(--sp-4) var(--sp-6);
-  }
-
+  /* 未声明 layout 的旧页面（default layout） */
   .page {
     width: 100%;
-    max-width: 1120px;
+    max-width: calc(1120px + 2 * var(--sp-6));
     margin: 0 auto;
-    padding: var(--sp-6) var(--sp-4) var(--sp-7);
+    padding: var(--sp-6) var(--sp-6) 0;
     display: flex;
     flex-direction: column;
     gap: var(--sp-7);

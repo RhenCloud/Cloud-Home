@@ -28,7 +28,7 @@ export const music = {
   // 歌曲ID：仅在嵌入模式下使用
   songId: undefined, // 例如: "554242291"
   // 播放器位置（浮动模式）: "bottom-left" | "bottom-right" | "top-left" | "top-right"
-  position: "bottom-left",
+  position: "bottom-right",
   // 是否显示歌词
   lyric: true,
   // 主题: "light" | "dark" | "auto"

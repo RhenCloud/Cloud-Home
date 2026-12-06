@@ -1,5 +1,5 @@
 <template>
   <NuxtLayout>
-    <NuxtPage class="w-full" />
+    <NuxtPage />
   </NuxtLayout>
 </template>

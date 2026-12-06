@@ -19,7 +19,27 @@ const headScriptSchema = z
     message: "HeadScript 必须且只能提供 src 或 innerHTML 之一",
   });
 
+const navLinkSchema = z
+  .object({
+    label: z.string().min(1),
+    icon: z.string().min(1),
+    to: z.string().startsWith("/", "nav.to 必须以 / 开头").optional(),
+    href: z.string().startsWith("https://", "nav.href 必须是 https://").optional(),
+  })
+  .refine((l) => Boolean(l.to) !== Boolean(l.href), {
+    message: "NavLink 必须且只能提供 to 或 href 之一",
+  });
+
+const navGroupSchema = z.object({
+  label: z.string().min(1),
+  icon: z.string().min(1),
+  children: z.array(navLinkSchema).min(1, "导航分组不能为空"),
+});
+
 export const siteConfigSchema = z.object({
+  nav: z.object({
+    items: z.array(z.union([navGroupSchema, navLinkSchema])).min(1),
+  }),
   profile: z.object({
     name: z.string().min(1),
     email: z.string().email(),

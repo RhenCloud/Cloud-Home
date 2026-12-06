@@ -148,7 +148,28 @@ export interface FriendEntry {
   avatar: string;
 }
 
+/** 导航链接：站内 `to` 与站外 `href` 二选一（DESIGN §7.1）。 */
+export type NavLink = {
+  label: string;
+  /** Iconify 名，如 "lucide:house" */
+  icon: string;
+} & ({ to: string; href?: never } | { href: string; to?: never });
+
+/** 导航分组：只有一层子项，不能再嵌套。 */
+export type NavGroup = {
+  label: string;
+  icon: string;
+  children: NavLink[];
+};
+
+export type NavItem = NavLink | NavGroup;
+
+export interface NavConfig {
+  items: NavItem[];
+}
+
 export interface SiteConfig {
+  nav: NavConfig;
   profile: ProfileConfig;
   socialLinks: SocialLink[];
   about: AboutItem[];
