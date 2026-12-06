@@ -1,0 +1,122 @@
+/* 归档 / 分类 / 标签 —— DESIGN §9.5 */
+
+@layer components {
+  .card-head h2 {
+    font: inherit;
+  }
+
+  /* ---------- 归档 ---------- */
+  .year-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-3);
+    font-size: var(--fs-xl);
+    line-height: 1.3;
+  }
+
+  .year-head .faint {
+    font-size: var(--fs-sm);
+    font-weight: 400;
+  }
+
+  .archive-list {
+    padding: var(--sp-2);
+  }
+
+  .archive-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: var(--sp-3);
+    align-items: baseline;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .archive-row:hover {
+    background: var(--surface-2);
+  }
+
+  .archive-row time {
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+
+  .archive-row .title {
+    overflow-wrap: anywhere;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .archive-row:hover .title {
+    color: var(--primary);
+  }
+
+  .archive-row .cat {
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+
+  /* ---------- 分类 / 标签 ---------- */
+  .term-list {
+    display: grid;
+    gap: 2px;
+    margin: 0 calc(-1 * var(--sp-2));
+  }
+
+  .term-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: 6px var(--sp-2);
+    border-radius: var(--radius-xs);
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+    transition:
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+
+  .term-list a:hover,
+  .term-list a[aria-current="page"] {
+    background: var(--surface-2);
+    color: var(--primary);
+  }
+
+  .tag-count {
+    margin-left: 6px;
+    color: var(--text-3);
+  }
+
+  a.tag[aria-current="page"] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  a.tag[aria-current="page"]::before,
+  a.tag[aria-current="page"] .tag-count {
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .term-filter .tag {
+    height: 28px;
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+
+  .term-prefix {
+    margin-right: 2px;
+    color: var(--accent);
+  }
+
+  @media (max-width: 599px) {
+    .archive-row {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .archive-row .cat {
+      display: none;
+    }
+  }
+}

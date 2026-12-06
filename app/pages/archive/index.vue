@@ -1,77 +1,72 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { definePageMeta, useAsyncData, useHead, queryCollection } from "#imports";
-import { formatDate } from "~/utils/format";
+import { definePageMeta, useHead } from "#imports";
+import BlogAside from "~/components/blog/BlogAside.vue";
+import { useBlogPosts, type PostSummary } from "~/composables/use-blog-posts";
 
 definePageMeta({ layout: "aside" });
 useHead({
   title: "博客",
-  meta: [{ name: "description", content: "所有已发布的文章。" }],
+  meta: [{ name: "description", content: "所有已发布的文章，按年份归档。" }],
 });
 
-const { data, error } = await useAsyncData("archive-posts", () =>
-  queryCollection("content").where("published", "=", true).order("date", "DESC").all()
-);
+const { posts, error } = await useBlogPosts();
 
-const posts = computed(() =>
-  (data.value ?? []).map((post) => ({
-    path: post.path,
-    title: post.title,
-    description: post.description,
-    date: formatDate(post.date),
-    tags: post.tags,
-  }))
-);
-
-// 按年份分组，便于回看
+// 按年份分组（DESIGN §9.5）：每年一张卡片，内为 MM-DD + 标题的紧凑行
 const groups = computed(() => {
-  const map = new Map<string, typeof posts.value>();
+  const map = new Map<string, PostSummary[]>();
   for (const post of posts.value) {
     const year = post.date.slice(0, 4) || "未知";
-    const list = map.get(year) ?? [];
-    list.push(post);
-    map.set(year, list);
+    map.set(year, [...(map.get(year) ?? []), post]);
   }
   return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]));
 });
 </script>
 
 <template>
-  <PageColumns>
-    <section class="panel main-section">
-      <h2 class="panel-title">
-        <span>博客</span>
-        <a href="/rss.xml" class="panel-subtitle">RSS 订阅</a>
-      </h2>
-
-      <p v-if="error" class="muted" role="alert">文章暂时无法加载，请稍后刷新重试。</p>
-      <p v-else-if="!posts.length" class="muted">还没有发布的文章。</p>
-
-      <div v-for="[year, list] in groups" v-else :key="year" class="archive-group">
-        <h3 class="archive-year">{{ year }}</h3>
-        <BlogPostCard
-          v-for="post in list"
-          :key="post.path"
-          :title="post.title"
-          :description="post.description"
-          :date="post.date"
-          :path="post.path"
-          :tags="post.tags"
-        />
+  <PageColumns aside-label="分类与标签">
+    <header class="page-head">
+      <div>
+        <h1>博客</h1>
+        <p>
+          共 <span class="mono-num">{{ posts.length }}</span> 篇文章，按时间倒序。
+        </p>
       </div>
+      <div class="end">
+        <a class="btn btn--secondary" href="/rss.xml"><Icon name="lucide:rss" />RSS 订阅</a>
+      </div>
+    </header>
+
+    <p v-if="error" class="card empty" role="alert">
+      <Icon name="lucide:cloud-off" class="icon" />文章暂时无法加载，请稍后刷新重试。
+    </p>
+    <p v-else-if="!posts.length" class="card empty">
+      <Icon name="lucide:feather" class="icon" />还没有发布的文章。
+    </p>
+    <section
+      v-for="[year, list] in groups"
+      v-else
+      :key="year"
+      class="region archive-year"
+      :aria-labelledby="`year-${year}`"
+    >
+      <h2 :id="`year-${year}`" class="year-head">
+        <span class="mono-num">{{ year }}</span>
+        <span class="faint">{{ list.length }} 篇</span>
+      </h2>
+      <ol class="card archive-list">
+        <li v-for="post in list" :key="post.path">
+          <NuxtLink :to="post.path" class="archive-row">
+            <time class="mono-num" :datetime="post.date">{{ post.date.slice(5) }}</time>
+            <span class="title">{{ post.title }}</span>
+            <span v-if="post.categories[0]" class="cat">{{ post.categories[0] }}</span>
+          </NuxtLink>
+        </li>
+      </ol>
     </section>
+
+    <template #aside>
+      <BlogAside :posts="posts" />
+    </template>
   </PageColumns>
 </template>
-
-<style scoped>
-.archive-group {
-  margin-top: 1.5rem;
-}
-
-.archive-year {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text-muted);
-  margin-bottom: 0.25rem;
-}
-</style>
