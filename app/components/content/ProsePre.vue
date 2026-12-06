@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed } from "vue";
+import { useCopy } from "~/composables/use-copy";
 
 // 覆盖 @nuxtjs/mdc 的 ProsePre：顶部 32px 语言栏 + 复制按钮（DESIGN §2.3）
 const props = withDefaults(
@@ -15,21 +16,7 @@ const props = withDefaults(
 );
 
 const label = computed(() => props.filename || props.language || "text");
-const state = ref<"idle" | "done" | "fail">("idle");
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-async function copy(): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(props.code);
-    state.value = "done";
-  } catch {
-    state.value = "fail";
-  }
-  clearTimeout(timer);
-  timer = setTimeout(() => (state.value = "idle"), 2000);
-}
-
-onBeforeUnmount(() => clearTimeout(timer));
+const { state, copy } = useCopy();
 </script>
 
 <template>
@@ -43,7 +30,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         type="button"
         class="btn btn--ghost btn--icon"
         :aria-label="`复制代码：${label}`"
-        @click="copy"
+        @click="copy(props.code)"
       >
         <Icon :name="state === 'done' ? 'lucide:check' : 'lucide:copy'" aria-hidden="true" />
       </button>

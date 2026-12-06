@@ -131,6 +131,7 @@
   }
 
   .input {
+    min-width: 0;
     height: 40px;
     padding: 0 var(--sp-3);
     font: inherit;
@@ -258,5 +259,96 @@
 
   .empty .icon {
     font-size: 28px;
+  }
+
+  /* 对话框：原生 <dialog> + showModal，浮层才用阴影（§3.3） */
+  .dialog {
+    width: min(560px, calc(100vw - 2 * var(--sp-4)));
+    max-height: calc(100dvh - 2 * var(--sp-6));
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-float);
+  }
+
+  .dialog::backdrop {
+    background: var(--scrim);
+  }
+
+  .dialog[open] {
+    animation: dialog-in 200ms var(--ease);
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  .dialog-panel {
+    padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 calc(-1 * var(--sp-2)) var(--sp-4) 0;
+  }
+
+  .dialog-head h2 {
+    font-size: var(--fs-lg);
+  }
+
+  .dialog-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3) var(--sp-4);
+  }
+
+  .dialog-form .span-2 {
+    grid-column: 1 / -1;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+
+  .dialog-actions .help {
+    margin-right: auto;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 599px) {
+    .dialog-panel {
+      padding: var(--sp-4);
+    }
+
+    .dialog-form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dialog-actions {
+      flex-wrap: wrap;
+    }
+
+    .dialog-actions .help {
+      flex-basis: 100%;
+    }
   }
 }

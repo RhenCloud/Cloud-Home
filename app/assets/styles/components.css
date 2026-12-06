@@ -270,6 +270,8 @@
   .item-card {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
+    /* 同一行卡片等高时，底部元信息贴底对齐 */
+    grid-template-rows: minmax(0, 1fr) auto;
     gap: var(--sp-3) var(--sp-4);
     align-items: start;
     padding: var(--sp-4);
