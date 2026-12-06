@@ -1,5 +1,5 @@
 <template>
-  <main class="page">
+  <PageColumns>
     <section class="panel main-section flex flex-col mx-auto">
       <p v-if="!giscus || !giscus.repo" class="text-sm text-red-500 mb-4">Giscus 未配置。</p>
       <ClientOnly>
@@ -27,7 +27,7 @@
         </div>
       </ClientOnly>
     </section>
-  </main>
+  </PageColumns>
 </template>
 
 <script setup lang="ts">
@@ -61,8 +61,5 @@ onMounted(async () => {
   }
 });
 
-definePageMeta({
-  order: 6,
-  label: "留言",
-});
+definePageMeta({ layout: "aside" });
 </script>

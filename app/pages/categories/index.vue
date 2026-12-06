@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { definePageMeta, useAsyncData, useHead, queryCollection } from "#imports";
-definePageMeta({ label: "分类" });
+definePageMeta({ layout: "aside" });
 useHead({ title: "分类" });
 
 const { data } = await useAsyncData("all-categories", () =>
@@ -21,7 +21,7 @@ const categories = computed(() => {
 </script>
 
 <template>
-  <main class="page">
+  <PageColumns>
     <section class="panel main-section">
       <h2 class="panel-title"><span>分类</span></h2>
       <p v-if="!categories.length" class="muted">暂无分类。</p>
@@ -36,5 +36,5 @@ const categories = computed(() => {
         </NuxtLink>
       </div>
     </section>
-  </main>
+  </PageColumns>
 </template>

@@ -1,15 +1,12 @@
 <template>
-  <main class="page">
+  <div class="stack">
     <FriendsSection />
-  </main>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { definePageMeta } from "#imports";
 import FriendsSection from "~/components/FriendsSection.vue";
 
-definePageMeta({
-  order: 5,
-  label: "友链",
-});
+definePageMeta({ layout: "wide" });
 </script>

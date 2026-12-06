@@ -1,5 +1,5 @@
 <template>
-  <main class="page">
+  <PageColumns>
     <HeroSection />
     <AboutSection />
     <SkillsSection />
@@ -14,7 +14,7 @@
       </template>
     </Suspense>
     <ThanksSection />
-  </main>
+  </PageColumns>
 </template>
 
 <script setup lang="ts">
@@ -25,8 +25,5 @@ import SkillsSection from "~/components/SkillsSection.vue";
 import StatsSection from "~/components/StatsSection.vue";
 import ThanksSection from "~/components/ThanksSection.vue";
 
-definePageMeta({
-  order: 2,
-  label: "关于",
-});
+definePageMeta({ layout: "aside" });
 </script>

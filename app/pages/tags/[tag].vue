@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useAsyncData, useHead, useRoute, queryCollection } from "#imports";
+import { definePageMeta, useAsyncData, useHead, useRoute, queryCollection } from "#imports";
 import { formatDate } from "~/utils/format";
+
+definePageMeta({ layout: "aside" });
 
 const route = useRoute();
 const tag = computed(() => String(route.params.tag ?? "").toLowerCase());
@@ -25,7 +27,7 @@ const posts = computed(() =>
 </script>
 
 <template>
-  <main class="page">
+  <PageColumns>
     <section class="panel main-section">
       <h2 class="panel-title">
         <span>{{ tag }}</span>
@@ -41,5 +43,5 @@ const posts = computed(() =>
         :path="post.path"
       />
     </section>
-  </main>
+  </PageColumns>
 </template>

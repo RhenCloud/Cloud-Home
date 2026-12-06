@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { definePageMeta, useAsyncData, useHead, queryCollection } from "#imports";
-definePageMeta({ label: "标签" });
+definePageMeta({ layout: "aside" });
 useHead({ title: "标签" });
 
 const { data } = await useAsyncData("all-tags", () =>
@@ -22,7 +22,7 @@ const tags = computed(() => {
 </script>
 
 <template>
-  <main class="page">
+  <PageColumns>
     <section class="panel main-section">
       <h2 class="panel-title"><span>标签</span></h2>
       <p v-if="!tags.length" class="muted">暂无标签。</p>
@@ -32,5 +32,5 @@ const tags = computed(() => {
         </NuxtLink>
       </div>
     </section>
-  </main>
+  </PageColumns>
 </template>

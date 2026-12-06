@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { definePageMeta, useAsyncData, useHead, queryCollection } from "#imports";
 import { formatDate } from "~/utils/format";
 
-definePageMeta({ order: 1, label: "博客" });
+definePageMeta({ layout: "aside" });
 useHead({
   title: "博客",
   meta: [{ name: "description", content: "所有已发布的文章。" }],
@@ -37,7 +37,7 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <main class="page">
+  <PageColumns>
     <section class="panel main-section">
       <h2 class="panel-title">
         <span>博客</span>
@@ -60,7 +60,7 @@ const groups = computed(() => {
         />
       </div>
     </section>
-  </main>
+  </PageColumns>
 </template>
 
 <style scoped>
