@@ -483,7 +483,8 @@
     }
 
     .dash-grid > * {
-      grid-column: span min(12, calc(var(--span, 12) * 2));
+      /* 状态模块在中屏都太挤，统一占满一行（与效果稿一致） */
+      grid-column: span 12;
     }
   }
 

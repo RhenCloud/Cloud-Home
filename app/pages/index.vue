@@ -4,14 +4,16 @@
     <RecentPosts />
     <FeaturedProjects />
     <template #aside>
-      <ClockCard class="rise" style="--i: 4" />
-      <SocialCard class="rise" style="--i: 5" />
+      <StatusMini class="rise" style="--i: 4" />
+      <ClockCard class="rise" style="--i: 5" />
+      <SocialCard class="rise" style="--i: 6" />
     </template>
   </PageColumns>
 </template>
 
 <script setup lang="ts">
 import { definePageMeta } from "#imports";
+import StatusMini from "~/components/status/StatusMini.vue";
 
 definePageMeta({
   layout: "aside",

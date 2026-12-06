@@ -141,6 +141,24 @@ export interface FooterConfig {
   };
 }
 
+/** 状态页模块（DESIGN §8.10 / §9.4）；顺序即显示顺序，span 为 12 栏中的宽度。 */
+export type StatusModuleId = "sleepy" | "discord" | "listening" | "coding";
+
+export type StatusModule = {
+  id: StatusModuleId;
+  span: number;
+  enabled: boolean;
+};
+
+export type StatusConfig = {
+  sleepy: { url: string };
+  /** Lanyard 需要 Discord 用户 ID；留空则不显示 Discord 模块 */
+  discord: { userId: string };
+  listenbrainz: { user: string };
+  hackatime: { user: string };
+  modules: StatusModule[];
+};
+
 export interface SiteEntry {
   name: string;
   desc: string;
@@ -197,4 +215,5 @@ export interface SiteConfig {
   sites: SiteEntry[];
   projects: ProjectEntry[];
   friends: FriendEntry[];
+  status: StatusConfig;
 }

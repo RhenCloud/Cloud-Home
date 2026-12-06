@@ -3,6 +3,7 @@ import { assertSiteConfig } from "./schema";
 import { about, github, profile, skills, socialLinks } from "./profile";
 import { friends, projects, sites } from "./content";
 import { nav } from "./nav";
+import { status } from "./status";
 import { comments, footer, header, music, siteMeta, umami, wakapi } from "./site.config";
 
 export const siteConfig = {
@@ -22,6 +23,7 @@ export const siteConfig = {
   sites,
   projects,
   friends,
+  status,
 } satisfies SiteConfig;
 
 assertSiteConfig(siteConfig);
@@ -29,6 +31,7 @@ assertSiteConfig(siteConfig);
 export { about, github, profile, skills, socialLinks } from "./profile";
 export { friends, projects, sites } from "./content";
 export { nav } from "./nav";
+export { status } from "./status";
 export { comments, footer, header, music, siteMeta, umami, wakapi } from "./site.config";
 export type * from "~/types/site";
 

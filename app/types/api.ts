@@ -43,6 +43,71 @@ export interface WakatimeResponse {
   allTime: WakaStatsDTO | null;
 }
 
+/* ---------------- /api/status/*（状态页，DESIGN §8.10） ----------------
+ * 上游失败时端点返回 null（前端显示失败态）；空数组表示「无数据」。 */
+
+export type StatusTone = "ok" | "warn" | "danger" | "muted";
+
+export type SleepyDevice = { id: string; name: string; app: string | null; using: boolean };
+
+export type SleepyStatus = {
+  name: string;
+  desc: string;
+  tone: StatusTone;
+  devices: SleepyDevice[];
+  /** 上游最后一次上报，毫秒时间戳 */
+  updatedAt: number | null;
+};
+
+export type DiscordActivity = {
+  name: string;
+  details: string | null;
+  state: string | null;
+  /** 开始时间（毫秒），用于「已持续」 */
+  start: number | null;
+  image: string | null;
+  kind: "game" | "listening" | "watching" | "other";
+};
+
+export type DiscordStatus = {
+  name: string;
+  username: string;
+  avatar: string | null;
+  presence: "online" | "idle" | "dnd" | "offline";
+  custom: string | null;
+  activities: DiscordActivity[];
+};
+
+export type ListenTrack = {
+  title: string;
+  artist: string;
+  album: string | null;
+  cover: string | null;
+  /** 收听时间（毫秒）；正在播放时为 null */
+  at: number | null;
+};
+
+export type ListeningStatus = {
+  now: (ListenTrack & { playing: boolean }) | null;
+  recent: ListenTrack[];
+  profileUrl: string;
+};
+
+export type CodingLanguage = {
+  name: string;
+  seconds: number;
+  percent: number;
+  color: string | null;
+};
+
+export type CodingStatus = {
+  range: "7d" | "all";
+  totalSeconds: number;
+  dailyAverage: number;
+  /** 最多 6 项按时长降序，"Other" 固定排最后 */
+  languages: CodingLanguage[];
+};
+
 /* ---------------- /api/stats（Umami 代理） ---------------- */
 
 export interface UmamiStatsDTO {
