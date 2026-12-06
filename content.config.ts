@@ -28,5 +28,11 @@ export default defineContentConfig({
         schemaOrg: defineSchemaOrgSchema(),
       }),
     }),
+    // 关于页正文：content/about.md，像写文章一样维护
+    about: defineCollection({
+      type: "page",
+      source: "about.md",
+      schema: z.object({}),
+    }),
   },
 });

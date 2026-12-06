@@ -43,10 +43,16 @@ export interface AboutItem {
   icon: string;
 }
 
+/** 技术栈条目：icon 用 Iconify 名（simple-icons 单色图标，跟随主题色）。 */
+export type SkillItem = { name: string; icon: string };
+
 export interface SkillGroup {
   title: string;
-  items: string[];
+  items: SkillItem[];
 }
+
+/** 关于页「致谢」。 */
+export type ThanksEntry = { name: string; url: string; desc: string };
 
 export interface GithubConfig {
   username: string;
@@ -225,6 +231,7 @@ export interface SiteConfig {
   socialLinks: SocialLink[];
   about: AboutItem[];
   skills: SkillGroup[];
+  thanks: ThanksEntry[];
   github: GithubConfig;
   siteMeta: SiteMetaConfig;
   music: MusicConfig;

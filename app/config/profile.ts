@@ -1,4 +1,11 @@
-import type { AboutItem, GithubConfig, ProfileConfig, SkillGroup, SocialLink } from "~/types/site";
+import type {
+  AboutItem,
+  GithubConfig,
+  ProfileConfig,
+  SkillGroup,
+  SocialLink,
+  ThanksEntry,
+} from "~/types/site";
 
 export const profile = {
   name: "RhenCloud",
@@ -65,15 +72,70 @@ export const about = [
   { title: "Just For Fun", desc: "我喜欢尝试新鲜事物，折腾小众技术", icon: "lucide:rocket" },
 ] satisfies AboutItem[];
 
+const si = (name: string, slug: string): { name: string; icon: string } => ({
+  name,
+  icon: `simple-icons:${slug}`,
+});
+
 export const skills = [
-  { title: "前端", items: ["css", "html", "javascript", "typescript", "vue"] },
+  {
+    title: "前端",
+    items: [
+      si("HTML", "html5"),
+      si("CSS", "css3"),
+      si("JavaScript", "javascript"),
+      si("TypeScript", "typescript"),
+      si("Vue", "vuedotjs"),
+    ],
+  },
   {
     title: "后端 / 云",
-    items: ["cpp", "cloudflare", "docker", "java", "mysql", "nodejs", "python", "vercel"],
+    items: [
+      si("C++", "cplusplus"),
+      si("Java", "openjdk"),
+      si("Python", "python"),
+      si("Node.js", "nodedotjs"),
+      si("MySQL", "mysql"),
+      si("Docker", "docker"),
+      si("Cloudflare", "cloudflare"),
+      si("Vercel", "vercel"),
+    ],
   },
-  { title: "工具", items: ["ae", "au", "git", "github", "md", "ps", "pr", "vscode"] },
-  { title: "操作系统", items: ["arch", "linux", "windows"] },
+  {
+    title: "工具",
+    items: [
+      si("Git", "git"),
+      si("GitHub", "github"),
+      si("VS Code", "visualstudiocode"),
+      si("Markdown", "markdown"),
+      si("Photoshop", "adobephotoshop"),
+      si("Premiere", "adobepremierepro"),
+      si("After Effects", "adobeaftereffects"),
+      si("Audition", "adobeaudition"),
+    ],
+  },
+  {
+    title: "操作系统",
+    items: [
+      si("NixOS", "nixos"),
+      si("Arch Linux", "archlinux"),
+      si("Linux", "linux"),
+      si("Windows", "windows"),
+    ],
+  },
 ] satisfies SkillGroup[];
+
+/** 致谢名单沿用旧博客，排名不分先后。 */
+export const thanks = [
+  { name: "Vue.js", url: "https://vuejs.org", desc: "前端框架" },
+  { name: "Nuxt", url: "https://nuxt.com", desc: "全站框架" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com", desc: "样式体系" },
+  { name: "Nuxt Content", url: "https://content.nuxt.com", desc: "Markdown 内容管理" },
+  { name: "Twikoo", url: "https://twikoo.js.org", desc: "旧博客的评论系统" },
+  { name: "Fuwari", url: "https://github.com/saicaca/fuwari", desc: "博客排版灵感来源" },
+  { name: "Mizuki", url: "https://github.com/matsuzaka-yuki/Mizuki", desc: "博客排版灵感来源" },
+  { name: "Clarity", url: "https://github.com/L33Z22L11/blog-v3", desc: "博客排版灵感来源" },
+] satisfies ThanksEntry[];
 
 export const github = {
   username: "RhenCloud",
