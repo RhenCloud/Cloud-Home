@@ -1,3 +1,4 @@
+import type { GalleryConfig } from "./gallery";
 export interface PgpConfig {
   fingerprint: string;
   publicKey: string;
@@ -159,6 +160,26 @@ export type StatusConfig = {
   modules: StatusModule[];
 };
 
+/** 赞助渠道（DESIGN §8.11，沿用 IACSPMM 的 payment.ts）；只展示 enabled 的项。 */
+export type SponsorChannel = {
+  id: string;
+  label: string;
+  icon: string;
+  note?: string;
+  enabled: boolean;
+} & (
+  | { type: "qrcode"; image?: string; qrcodeUrl?: string }
+  | { type: "link"; url: string }
+  | { type: "crypto"; symbol: string; address: string; network?: string; uriScheme?: string }
+);
+
+export type SponsorConfig = {
+  intro: string;
+  /** 打赏榜（IACSPMM） */
+  leaderboardUrl: string;
+  channels: SponsorChannel[];
+};
+
 export interface SiteEntry {
   name: string;
   desc: string;
@@ -216,4 +237,6 @@ export interface SiteConfig {
   projects: ProjectEntry[];
   friends: FriendEntry[];
   status: StatusConfig;
+  sponsor: SponsorConfig;
+  gallery: GalleryConfig;
 }

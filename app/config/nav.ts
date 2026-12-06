@@ -3,7 +3,6 @@ import type { NavConfig } from "~/types/site";
 /**
  * 导航唯一来源（DESIGN §7.1）：rail、手机标签栏、「更多」面板都读这里。
  * 最多两层；未写入的页面不出现在菜单但仍可访问。
- * 相册 / 赞助页随重设计逐步上线，届时再加入「更多」分组。
  */
 export const nav = {
   items: [
@@ -18,8 +17,9 @@ export const nav = {
       children: [
         { label: "状态", icon: "lucide:activity", to: "/status" },
         { label: "网站", icon: "lucide:globe", to: "/sites" },
+        { label: "相册", icon: "lucide:images", to: "/album" },
         { label: "留言", icon: "lucide:message-circle", to: "/comments" },
-        { label: "打赏榜", icon: "lucide:trophy", href: "https://pay.rhen.cloud" },
+        { label: "赞助", icon: "lucide:heart-handshake", to: "/sponsor" },
       ],
     },
   ],
