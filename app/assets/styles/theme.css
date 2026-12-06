@@ -1,20 +1,149 @@
+/*
+ * Token 三层体系：
+ *   1. primitives —— @theme 静态色阶，组件不直接消费
+ *   2. semantic   —— :root / [data-theme] 双主题语义变量，组件唯一消费层
+ *   3. 排版阶梯   —— 字号 6 档、圆角 2 档，禁止随意值
+ *
+ * 视觉方向：二次元双主题。亮色是白天的樱粉，暗色是夜晚的深紫星空。
+ */
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* ---------- 原始色阶（primitives，勿在组件直接使用） ---------- */
+  --pink-50: #fff7fa;
+  --pink-100: #ffe4ef;
+  --pink-200: #ffc6dc;
+  --pink-300: #f9a5c5;
+  --pink-400: #f06aa0;
+  --pink-500: #e0448a;
+  --pink-600: #c2366c;
 
-  /* 品牌与文字颜色 */
-  --color-primary: rgb(124, 193, 255);
-  --color-primary-hover: rgb(168, 213, 255);
-  --color-accent: rgb(124, 193, 255);
-  --color-text-primary: rgb(232, 238, 252);
-  --color-text-secondary: rgb(198, 209, 228);
-  --color-text-muted: rgb(160, 175, 199);
-  --color-text-dim: rgb(168, 179, 207);
+  --violet-300: #c4b5fd;
+  --violet-400: #a78bfa;
+  --violet-500: #8b5cf6;
 
-  /* 深色阴影 */
-  --shadow-sm-dark: 0 4px 12px rgba(0, 0, 0, 0.15);
-  --shadow-md-dark: 0 8px 24px rgba(0, 0, 0, 0.18);
-  --shadow-lg-dark: 0 12px 32px rgba(0, 0, 0, 0.22);
-  --shadow-xl-dark: 0 16px 48px rgba(0, 0, 0, 0.25);
+  --mint-500: #2e8c7a;
+  --star-400: #f4c95d;
+
+  /* 中性色带一点紫调，避免纯灰的冷硬感 */
+  --neutral-50: #fffafc;
+  --neutral-100: #f7f1f6;
+  --neutral-200: #eadde6;
+  --neutral-300: #cdbfc9;
+  --neutral-400: #8a7a88;
+  --neutral-500: #746576;
+  --neutral-600: #6b5a68;
+  --neutral-700: #4a3d48;
+  --neutral-800: #2e2433;
+  --neutral-900: #241c40;
+  --neutral-950: #17122b;
+
+  /* ---------- 排版 ---------- */
+  --font-sans:
+    "LXGW WenKai", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "LXGW WenKai", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* 字号阶梯（6 档）：12/14/16/20/24/32 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  /* 圆角（2 档），二次元风格用更柔和的大圆角 */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+
+  /* 动效（统一 150ms ease，禁位移/光晕） */
+  --motion-duration: 150ms;
+  --motion-ease: ease;
+}
+
+/* ---------- 语义令牌（semantic） ---------- */
+/* 暗色为默认主题 */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: var(--neutral-950);
+  --color-surface-raised: var(--neutral-900);
+  --color-surface-overlay: #2d2548;
+
+  --color-border: #352b52;
+  --color-border-strong: #5a4a80;
+
+  --color-text: #ede9f7;
+  --color-text-secondary: #b8aed6;
+  --color-text-muted: #9a8fbf;
+
+  --color-primary: var(--violet-400);
+  --color-primary-hover: var(--violet-300);
+  --color-primary-emphasis: var(--violet-500);
+  --color-primary-soft: rgb(167 139 250 / 0.16);
+
+  --color-accent: var(--star-400);
+  --color-accent-soft: rgb(244 201 93 / 0.14);
+
+  /* 夜空：深紫底上两团低浓度紫雾 */
+  --glow-hero:
+    radial-gradient(60rem 22rem at 15% -8rem, rgb(139 92 246 / 0.22), transparent 60%),
+    radial-gradient(50rem 18rem at 85% -10rem, rgb(244 201 93 / 0.08), transparent 60%);
+
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+  --color-backdrop: rgb(23 18 43 / 0.7);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-surface: var(--pink-50);
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: var(--pink-100);
+
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+
+  --color-text: #3d2e3a;
+  /* 弱化色 4.79，仅用于非关键辅助文字 */
+  --color-text-secondary: #6b5a68;
+  --color-text-muted: #7a6a78;
+
+  /* 粉色在亮底对比度有限，主色取较深的 #c2366c 保证可读 */
+  --color-primary: #c2366c;
+  --color-primary-hover: #a62c5c;
+  --color-primary-emphasis: #c2366c;
+  --color-primary-soft: rgb(194 54 108 / 0.1);
+
+  --color-accent: var(--mint-500);
+  --color-accent-soft: rgb(46 140 122 / 0.12);
+
+  --glow-hero:
+    radial-gradient(60rem 22rem at 15% -8rem, rgb(240 106 160 / 0.18), transparent 60%),
+    radial-gradient(50rem 18rem at 85% -10rem, rgb(167 139 250 / 0.12), transparent 60%);
+
+  --shadow-overlay: 0 8px 24px rgb(61 46 58 / 0.14);
+  --color-backdrop: rgb(61 46 58 / 0.4);
+}
+
+/* Tailwind v4 需要颜色在 @theme 内才能生成工具类（bg-surface 等）。 */
+@theme inline {
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-overlay: var(--color-surface-overlay);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-emphasis: var(--color-primary-emphasis);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
 }
 
 @layer base {
@@ -24,29 +153,39 @@
   }
 
   :root {
-    color-scheme: light dark;
-    background: #0f1629;
-    color: var(--color-text-primary);
-    --site-content-max-width: 960px;
-    --main-max-width: 890px;
-    --main-min-width: 85%;
+    --site-content-max-width: 920px;
+    --main-max-width: 920px;
   }
 
   body {
     margin: 0;
     min-height: 100%;
-    background: radial-gradient(circle at 20% 20%, #1b2b4b, #0f1629);
+    background-color: var(--color-surface);
+    background-image: var(--glow-hero);
+    background-repeat: no-repeat;
+    color: var(--color-text);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--motion-duration) var(--motion-ease);
   }
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     margin: 0;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  body {
+    /* CJK 长文行高放宽 */
+    line-height: 1.8;
   }
 
   p {
@@ -55,12 +194,47 @@
   }
 
   a {
-    color: var(--color-primary);
+    color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--motion-duration) var(--motion-ease);
   }
 
   a:hover {
-    color: var(--color-primary-hover);
+    color: var(--color-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+  }
+
+  /* 浏览器表面：滚动条从调色板取色，不再用系统默认 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+    border: 2px solid var(--color-surface);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
   }
 }

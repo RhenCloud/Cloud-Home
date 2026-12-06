@@ -51,10 +51,10 @@ export const socialLinks = [
 
 export const about = [
   // { title: "Pro-LGBT", desc: "我相信性别多样性是人们应有的自由和权利。", icon: "🧠" },
-  { title: "Night Owl", desc: "灵感通常在深夜降临。", icon: "🌙" },
-  { title: "Developer", desc: "专注后端 / 云原生，热爱自动化与高可用。", icon: "🛠️" },
-  { title: "Anime Fan", desc: "二次元爱好者，享受故事与想象力。", icon: "🎬" },
-  { title: "Just For Fun", desc: "我喜欢尝试新鲜事物，折腾小众技术", icon: "🎮" },
+  { title: "Night Owl", desc: "灵感通常在深夜降临。", icon: "lucide:moon-star" },
+  { title: "Developer", desc: "专注后端 / 云原生，热爱自动化与高可用。", icon: "lucide:code-xml" },
+  { title: "Anime Fan", desc: "二次元爱好者，享受故事与想象力。", icon: "lucide:clapperboard" },
+  { title: "Just For Fun", desc: "我喜欢尝试新鲜事物，折腾小众技术", icon: "lucide:rocket" },
 ] satisfies AboutItem[];
 
 export const skills = [

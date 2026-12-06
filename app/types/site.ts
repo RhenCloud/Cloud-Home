@@ -50,16 +50,6 @@ export interface SiteMetaConfig {
   lang: string;
 }
 
-export interface AppearanceConfig {
-  background: {
-    enable: boolean;
-    image: string;
-    mobileImage: string;
-    blur: number;
-    overlay: string;
-  };
-}
-
 export type MusicMode = "floating" | "embed";
 export type PlayerPosition = "bottom-left" | "bottom-right" | "top-left" | "top-right";
 export type PlayerTheme = "light" | "dark" | "auto";
@@ -165,7 +155,6 @@ export interface SiteConfig {
   skills: SkillGroup[];
   github: GithubConfig;
   siteMeta: SiteMetaConfig;
-  appearance: AppearanceConfig;
   music: MusicConfig;
   umami: UmamiConfig;
   wakapi: WakapiConfig;

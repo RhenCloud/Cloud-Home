@@ -1,33 +1,37 @@
 <template>
-  <section class="card relative main-section flex flex-col gap-2.5">
-    <h2 class="panel-title">社交链接</h2>
-    <p class="panel-subtitle">社交账号 · Links</p>
+  <section class="panel relative main-section flex flex-col">
+    <h2 class="panel-title">
+      <span>社交链接</span>
+      <span class="panel-subtitle">社交账号</span>
+    </h2>
     <div class="relative">
       <div class="relative flex flex-wrap gap-2.5">
         <template v-for="link in links" :key="link.url">
           <NuxtLink
             :to="link.url"
-            class="social-link-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover:-translate-y-1"
+            class="social-link-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium"
           >
             <span
               v-if="iconFor(link)"
               class="inline-flex items-center justify-center w-5 h-5 shrink-0"
             >
-              <Icon :name="iconFor(link).name" width="20" height="20" />
+              <Icon
+                :name="iconFor(link).name"
+                :color="iconFor(link).color"
+                width="20"
+                height="20"
+              />
             </span>
             <span class="whitespace-nowrap">{{ link.name }}</span>
           </NuxtLink>
         </template>
       </div>
 
-      <div
-        v-if="pgpInfo.publicKey"
-        class="mt-4 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3">
+      <details v-if="pgpInfo.publicKey" class="mt-5">
+        <summary class="w-fit cursor-pointer text-sm text-text-secondary">PGP 公钥</summary>
+        <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0">
-            <p class="m-0 text-sm font-semibold text-white">PGP 公钥</p>
-            <p class="m-0 mt-1 break-all text-xs text-text-muted">
+            <p class="m-0 mt-1 break-all text-xs text-text-muted font-mono">
               指纹：{{ formatFingerprint(pgpInfo.fingerprint) || "未提供指纹" }}
             </p>
           </div>
@@ -38,28 +42,26 @@
               :href="pgpInfo.keyUrl"
               target="_blank"
               rel="noreferrer"
-              class="social-link-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium"
+              class="btn-ghost text-xs px-2.5 py-1"
             >
               查看公钥
             </a>
-            <button
-              type="button"
-              class="social-link-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium"
-              @click="copyPgpPublicKey"
-            >
+            <button type="button" class="btn-ghost text-xs px-2.5 py-1" @click="copyPgpPublicKey">
               复制公钥
             </button>
           </div>
         </div>
 
-        <p v-if="copyFeedback" class="m-0 mt-2 text-xs text-text-muted">{{ copyFeedback }}</p>
-      </div>
+        <p role="status" aria-live="polite" class="m-0 mt-2 text-xs text-text-muted">
+          {{ copyFeedback }}
+        </p>
+      </details>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import { siteConfig } from "~/config";
 import type { SocialLink } from "~/types/site";
 
@@ -99,9 +101,31 @@ const iconMap: Record<string, string> = {
   matrix: "simple-icons:matrix",
 };
 
-const iconFor = (link: SocialLink): { name: string } | null => {
+/* 品牌色：彩色图标是去"性冷淡"的关键点缀，文字保持中性 */
+const brandColors: Record<string, string> = {
+  bilibili: "#00a1d6",
+  github: "var(--color-text)",
+  blog: "#f59e0b",
+  email: "#4f9dff",
+  mail: "#4f9dff",
+  telegram: "#2aabee",
+  twitter: "#1d9bf0",
+  x: "var(--color-text)",
+  discord: "#5865f2",
+  matrix: "#34d399",
+  youtube: "#ff0000",
+  instagram: "#e1306c",
+  reddit: "#ff4500",
+  weibo: "#e6162d",
+  zhihu: "#0066ff",
+  wechat: "#07c160",
+  weixin: "#07c160",
+  qq: "#12b7f5",
+};
+
+const iconFor = (link: SocialLink): { name: string; color?: string } | null => {
   const key = (link.name || "").toLowerCase();
-  if (iconMap[key]) return { name: iconMap[key] };
+  if (iconMap[key]) return { name: iconMap[key], color: brandColors[key] };
   if (link.icon) return { name: link.icon };
   return null;
 };
@@ -111,34 +135,39 @@ const formatFingerprint = (fingerprint: string): string => {
   return fingerprint.match(/.{1,4}/g)?.join(" ") || fingerprint;
 };
 
-async function copyPgpPublicKey() {
-  if (!pgpInfo.value.publicKey || !navigator.clipboard) return;
-  await navigator.clipboard.writeText(pgpInfo.value.publicKey);
-  copyFeedback.value = "已复制公钥";
-  window.setTimeout(() => {
-    copyFeedback.value = "";
-  }, 1600);
+let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
+
+onBeforeUnmount(() => clearTimeout(feedbackTimer));
+
+async function copyPgpPublicKey(): Promise<void> {
+  clearTimeout(feedbackTimer);
+  if (!pgpInfo.value.publicKey) return;
+  try {
+    if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(pgpInfo.value.publicKey);
+    copyFeedback.value = "已复制公钥";
+    feedbackTimer = setTimeout(() => {
+      copyFeedback.value = "";
+    }, 3000);
+  } catch {
+    copyFeedback.value = "复制失败，请通过「查看公钥」手动复制。";
+  }
 }
 </script>
 
 <style scoped>
 .social-link-chip {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(124, 193, 255, 0.12));
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: rgba(250, 253, 255, 0.98);
-  text-shadow: 0 1px 2px rgba(15, 22, 41, 0.4);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 10px 28px rgba(8, 14, 28, 0.16);
-  backdrop-filter: blur(12px) saturate(160%);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    color var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
 }
 
 .social-link-chip:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(124, 193, 255, 0.2));
-  border-color: rgba(124, 193, 255, 0.58);
-  color: #f6fbff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 14px 30px rgba(124, 193, 255, 0.18);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 </style>

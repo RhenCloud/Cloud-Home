@@ -2,12 +2,12 @@
   <div>
     <div class="heatmap">
       <h3>提交热力图</h3>
-      <p class="muted">我的提交热力图 · Activity Heatmap</p>
+      <p class="muted">过去一年的提交活动</p>
       <NuxtImg :src="heatmapUrl" alt="GitHub Heatmap" loading="lazy" />
     </div>
     <div class="lang-wrap">
       <h3>常用语言</h3>
-      <p class="muted">我常用的语言 · Languages</p>
+      <p class="muted">按字节数统计</p>
       <div class="lang-chart">
         <ul class="list lang-list">
           <li v-for="lang in topLanguages" :key="lang.name" class="lang-row">
@@ -52,37 +52,38 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
 .lang-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .lang-row {
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 10px;
-  padding: 8px 10px;
+  padding: 10px 0;
+}
+
+.lang-row + .lang-row {
+  border-top: 1px solid var(--color-border);
 }
 
 .lang-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .lang-name {
-  color: var(--color-text-primary);
+  color: var(--color-text);
 }
 
 .lang-percent {
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
 .lang-bar {
-  margin-top: 6px;
-  height: 8px;
+  margin-top: 8px;
+  height: 6px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.05);
+  background: var(--color-surface-overlay);
   overflow: hidden;
 }
 
@@ -109,6 +110,12 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
   width: 100%;
   display: block;
   border-radius: 12px;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid var(--color-border);
+}
+
+/* ghchart 仅输出浅色位图：暗色主题下反相处理 */
+[data-theme="dark"] .heatmap img {
+  filter: invert(0.92) hue-rotate(180deg);
+  border-color: transparent;
 }
 </style>

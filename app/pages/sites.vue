@@ -9,7 +9,7 @@ import { definePageMeta } from "#imports";
 import SitesSection from "~/components/SitesSection.vue";
 
 definePageMeta({
-  order: 2,
+  order: 4,
   label: "网站",
 });
 </script>

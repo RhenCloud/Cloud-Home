@@ -1,69 +1,3 @@
-<template>
-  <section class="card main-section flex flex-col gap-2.5">
-    <h2 class="panel-title">个人简介</h2>
-    <p class="panel-subtitle">关于我 · About Me</p>
-
-    <div class="flex flex-wrap justify-center gap-2 sm:gap-3.5">
-      <article
-        v-if="age"
-        class="stat-chip duration-300 hover:-translate-y-1 hover:bg-linear-to-br hover:from-primary/6"
-      >
-        <div class="flex items-center gap-2">
-          <span class="text-lg sm:text-xl leading-none">🎂</span>
-          <h3 class="m-0 text-xs sm:text-sm font-semibold text-white/90">年龄</h3>
-        </div>
-        <p class="text-xs m-0 text-right whitespace-nowrap font-medium text-text-secondary">
-          {{ age }} 岁
-        </p>
-      </article>
-
-      <article v-if="profile?.gender" class="stat-chip">
-        <div class="flex items-center gap-2">
-          <span class="text-lg sm:text-xl leading-none">⚧️</span>
-          <h3 class="m-0 text-xs sm:text-sm font-semibold text-white/90">性别</h3>
-        </div>
-        <p class="text-xs m-0 text-right whitespace-nowrap font-medium text-text-secondary">
-          {{ profile.gender }}
-        </p>
-      </article>
-
-      <article v-if="profile?.pronouns" class="stat-chip">
-        <div class="flex items-center gap-2">
-          <span class="text-lg sm:text-xl leading-none">🗣️</span>
-          <h3 class="m-0 text-xs sm:text-sm font-semibold text-white/90">代词</h3>
-        </div>
-        <p class="text-xs m-0 text-right whitespace-nowrap font-medium text-text-secondary">
-          {{ profile.pronouns }}
-        </p>
-      </article>
-
-      <article v-if="profile?.location" class="stat-chip">
-        <div class="flex items-center gap-2">
-          <span class="text-lg sm:text-xl leading-none">📍</span>
-          <h3 class="m-0 text-xs sm:text-sm font-semibold text-white/90">地区</h3>
-        </div>
-        <p class="text-xs m-0 text-right whitespace-nowrap font-medium text-text-secondary">
-          {{ profile.location }}
-        </p>
-      </article>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-2.5">
-      <article
-        v-for="item in items"
-        :key="item.title"
-        class="bg-linear-to-br from-white/5 to-white/2 border border-white/10 rounded-2xl p-3 shadow-md-dark transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg-dark"
-      >
-        <div class="flex items-center gap-2 mb-1.5">
-          <span class="text-2xl leading-none">{{ item.icon }}</span>
-          <h3 class="m-0 text-base font-semibold">{{ item.title }}</h3>
-        </div>
-        <p class="text-text-muted text-sm m-0">{{ item.desc }}</p>
-      </article>
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 import { computed } from "vue";
 import { siteConfig } from "~/config";
@@ -75,11 +9,46 @@ const age = computed<number | null>(() => {
   if (!profile.birthday) return null;
   const birthDate = new Date(profile.birthday);
   const today = new Date();
-  let age = today.getFullYear() - birthDate.getFullYear();
+  let value = today.getFullYear() - birthDate.getFullYear();
   const m = today.getMonth() - birthDate.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-    age--;
+    value--;
   }
-  return age;
+  return value;
 });
 </script>
+
+<template>
+  <section class="panel main-section flex flex-col">
+    <h2 class="panel-title"><span>个人简介</span></h2>
+    <dl class="m-0 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
+      <div v-if="age !== null" class="flex gap-2">
+        <dt class="text-text-muted">年龄</dt>
+        <dd class="m-0">{{ age }} 岁</dd>
+      </div>
+      <div v-if="profile.gender" class="flex gap-2">
+        <dt class="text-text-muted">性别</dt>
+        <dd class="m-0">{{ profile.gender }}</dd>
+      </div>
+      <div v-if="profile.pronouns" class="flex gap-2">
+        <dt class="text-text-muted">代词</dt>
+        <dd class="m-0">{{ profile.pronouns }}</dd>
+      </div>
+      <div v-if="profile.location" class="flex gap-2">
+        <dt class="text-text-muted">地区</dt>
+        <dd class="m-0">{{ profile.location }}</dd>
+      </div>
+    </dl>
+
+    <!-- 兴趣空间：原先独立的内容并入这里，不再单独成页 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 mt-6">
+      <article v-for="item in items" :key="item.title">
+        <div class="flex items-center gap-2 mb-2">
+          <Icon :name="item.icon" class="text-primary shrink-0" aria-hidden="true" />
+          <h3 class="m-0 text-sm font-semibold">{{ item.title }}</h3>
+        </div>
+        <p class="text-text-secondary text-sm m-0 leading-relaxed">{{ item.desc }}</p>
+      </article>
+    </div>
+  </section>
+</template>

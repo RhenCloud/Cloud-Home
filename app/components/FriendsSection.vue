@@ -1,44 +1,28 @@
 <template>
   <CardGridSection
     title="友情链接"
-    subtitle="欢迎互换友链 · Friends"
+    subtitle="欢迎互换友链"
     :items="displayedFriends"
     badge="友链"
-    badge-class="bg-purple-400/15 text-purple-300"
     link-text="访问"
-    link-class="text-pink-300 hover:text-pink-400"
-    hover-class="hover:border-pink-400/50"
     fallback-desc="一个有趣的站点"
     :avatar-of="(f: FriendEntry) => f.avatar"
-  />
-  <section class="card flex flex-col gap-2.5">
-    <div class="flex justify-center items-center flex-wrap">
-      <button
-        class="px-3 py-2 rounded-2xl border border-primary/50 bg-primary/12 text-text-primary cursor-pointer transition-all duration-200 hover:bg-primary/20 hover:border-primary/80 hover:shadow-lg hover:shadow-primary/25"
-        @click="openForm"
-      >
-        申请友链
-      </button>
-    </div>
-  </section>
+  >
+    <template #actions>
+      <button class="btn-primary" @click="openForm">申请友链</button>
+    </template>
+  </CardGridSection>
   <Teleport to="body">
     <div
       v-if="showDialog"
-      class="fixed inset-0 bg-black/45 backdrop-blur-sm flex items-center justify-center z-50"
+      class="modal-backdrop fixed inset-0 flex items-center justify-center z-50"
       @click.self="closeDialog"
     >
-      <div
-        class="min-w-70 max-w-105 bg-linear-to-br from-pink-500/12 to-white/8 border border-white/15 rounded-2xl p-4 shadow-xl"
-      >
+      <div class="modal-panel min-w-70 max-w-105 p-4">
         <h3 class="m-0 mb-2">{{ dialogTitle }}</h3>
         <p class="text-text-muted text-sm mb-4">{{ dialogText }}</p>
         <div class="flex justify-end">
-          <button
-            class="px-3 py-2 rounded-2xl border border-primary/50 bg-primary/12 text-text-primary cursor-pointer hover:bg-primary/20 transition-all"
-            @click="closeDialog"
-          >
-            好的
-          </button>
+          <button class="btn-primary" @click="closeDialog">好的</button>
         </div>
       </div>
     </div>
@@ -48,81 +32,70 @@
   <Teleport to="body">
     <div
       v-if="showFormModal"
-      class="fixed inset-0 bg-black/45 backdrop-blur-sm flex items-center justify-center z-50"
+      class="modal-backdrop fixed inset-0 flex items-center justify-center z-50"
       @click.self="showFormModal = false"
     >
-      <div
-        class="w-[92%] max-w-135 bg-linear-to-br from-white/8 to-primary/6 border border-white/15 rounded-2xl p-6 shadow-xl"
-      >
+      <div class="modal-panel w-[92%] max-w-135 p-6">
         <h3 class="m-0 mb-4 text-center">申请友链</h3>
 
-        <div class="mb-4 text-sm text-text-primary">
+        <div class="mb-4 text-sm text-text">
           <div class="mb-2 font-semibold">请在申请前在你站点添加本站信息：</div>
           <pre
-            class="bg-white/6 border border-white/10 rounded-lg p-3 text-xs overflow-auto"
+            class="border border-border rounded-lg p-3 text-xs overflow-auto bg-surface"
           ><code class="font-mono whitespace-pre">{{ exampleJson }}</code></pre>
         </div>
 
         <form class="grid grid-cols-1 sm:grid-cols-2 gap-3" @submit.prevent="submitForm">
-          <label class="flex flex-col gap-1 text-sm text-text-primary font-semibold sm:col-span-2">
+          <label class="flex flex-col gap-1 text-sm text-text font-semibold sm:col-span-2">
             网站名称 *
-            <input
-              v-model="form.name"
-              required
-              placeholder="网站名称"
-              class="px-2.5 py-2 rounded-xl border border-white/20 bg-white/8 text-text-primary focus:outline-none"
-            />
+            <input v-model="form.name" required placeholder="网站名称" class="input-field" />
           </label>
 
           <!-- URL 与 Email 同行 -->
-          <label class="flex flex-col gap-1 text-sm text-text-primary font-semibold">
+          <label class="flex flex-col gap-1 text-sm text-text font-semibold">
             网站链接 *
             <input
               v-model="form.url"
               type="url"
               required
               placeholder="https://example.com"
-              class="px-2.5 py-2 rounded-xl border border-white/20 bg-white/8 text-text-primary focus:outline-none"
+              class="input-field"
             />
           </label>
-          <label class="flex flex-col gap-1 text-sm text-text-primary font-semibold">
+          <label class="flex flex-col gap-1 text-sm text-text font-semibold">
             联系邮箱 *
             <input
               v-model="form.email"
               type="email"
               required
               placeholder="example@example.com"
-              class="px-2.5 py-2 rounded-xl border border-white/20 bg-white/8 text-text-primary focus:outline-none"
+              class="input-field"
             />
           </label>
 
           <!-- 描述 与 头像 同行 -->
-          <label class="flex flex-col gap-1 text-sm text-text-primary font-semibold">
+          <label class="flex flex-col gap-1 text-sm text-text font-semibold">
             网站描述
-            <input
-              v-model="form.desc"
-              placeholder="可选"
-              class="px-2.5 py-2 rounded-xl border border-white/20 bg-white/8 text-text-primary focus:outline-none"
-            />
+            <input v-model="form.desc" placeholder="可选" class="input-field" />
           </label>
-          <label class="flex flex-col gap-1 text-sm text-text-primary font-semibold">
+          <label class="flex flex-col gap-1 text-sm text-text font-semibold">
             头像链接
             <input
               v-model="form.avatar"
               type="url"
               placeholder="可选，展示头像"
-              class="px-2.5 py-2 rounded-xl border border-white/20 bg-white/8 text-text-primary focus:outline-none"
+              class="input-field"
             />
           </label>
 
-          <label class="flex flex-col gap-1 text-sm text-text-primary font-semibold sm:col-span-2">
+          <label class="flex flex-col gap-1 text-sm text-text font-semibold sm:col-span-2">
             想说的话
             <div class="flex items-center gap-2">
               <textarea
                 v-model="form.message"
                 placeholder="可选，最多50字"
                 maxlength="50"
-                class="flex-1 px-2.5 py-2 rounded-xl border border-white/20 bg-white/8 text-text-primary h-24 resize-none"
+                class="input-field flex-1 h-24 resize-none"
               />
             </div>
           </label>
@@ -140,18 +113,8 @@
           </label>
 
           <div class="sm:col-span-2 flex items-center justify-center gap-3 mt-2">
-            <button
-              type="button"
-              class="px-3 py-2 rounded-2xl border border-white/10 bg-white/6"
-              @click="showFormModal = false"
-            >
-              取消
-            </button>
-            <button
-              type="submit"
-              :disabled="loading"
-              class="px-3 py-2 rounded-2xl border border-primary/50 bg-primary/12 text-text-primary disabled:opacity-50"
-            >
+            <button type="button" class="btn-ghost" @click="showFormModal = false">取消</button>
+            <button type="submit" :disabled="loading" class="btn-primary disabled:opacity-50">
               {{ loading ? "提交中..." : "提交" }}
             </button>
           </div>

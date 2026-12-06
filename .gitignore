@@ -38,4 +38,12 @@ Thumbs.db
 tests/
 test*
 
+.playwright-mcp/
+
+# Nuxt Content 本地数据库
+.data/
+
+# 设计稿（不入库）
+design/
+
 plan/

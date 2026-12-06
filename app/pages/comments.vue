@@ -1,30 +1,30 @@
 <template>
   <main class="page">
-    <section class="card main-section flex flex-col gap-2.5 mx-auto py-8">
+    <section class="panel main-section flex flex-col mx-auto">
       <p v-if="!giscus || !giscus.repo" class="text-sm text-red-500 mb-4">Giscus 未配置。</p>
       <ClientOnly>
-        <section class="card panel flex flex-col gap-2.5">
-          <h2 class="panel-title">留言板</h2>
-          <p class="text-sm text-white/60 mb-3">在这里留下想说的话吧 · Comments</p>
-          <div class="giscus-wrapper">
-            <component
-              :is="GiscusComponent"
-              v-if="GiscusComponent"
-              :repo="giscus.repo"
-              :repo-id="giscus.repoId"
-              :category="giscus.category"
-              :category-id="giscus.categoryId"
-              :mapping="giscus.mapping"
-              :reactions-enabled="giscus.reactionsEnabled"
-              :emit-metadata="giscus.emitMetadata"
-              :input-position="giscus.inputPosition"
-              :theme="'/css/giscus.css'"
-              lang="zh-CN"
-              class="giscus"
-            />
-            <div v-else id="giscus-container" class="giscus" />
-          </div>
-        </section>
+        <h2 class="panel-title">
+          <span>留言板</span>
+          <span class="panel-subtitle">在这里留下想说的话吧 · Comments</span>
+        </h2>
+        <div class="giscus-wrapper">
+          <component
+            :is="GiscusComponent"
+            v-if="GiscusComponent"
+            :repo="giscus.repo"
+            :repo-id="giscus.repoId"
+            :category="giscus.category"
+            :category-id="giscus.categoryId"
+            :mapping="giscus.mapping"
+            :reactions-enabled="giscus.reactionsEnabled"
+            :emit-metadata="giscus.emitMetadata"
+            :input-position="giscus.inputPosition"
+            :theme="'/css/giscus.css'"
+            lang="zh-CN"
+            class="giscus"
+          />
+          <div v-else id="giscus-container" class="giscus" />
+        </div>
       </ClientOnly>
     </section>
   </main>
@@ -62,14 +62,7 @@ onMounted(async () => {
 });
 
 definePageMeta({
-  order: 5,
+  order: 6,
   label: "留言",
 });
 </script>
-
-<style scoped>
-h1 {
-  color: #e6eef8;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-}
-</style>

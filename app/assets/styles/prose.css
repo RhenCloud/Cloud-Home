@@ -1,0 +1,175 @@
+/* 博客正文排版：由 ContentRenderer 渲染的 Markdown 内容统一在此约束。
+   组件不写 scoped 样式，避免每篇文章重复生成。 */
+
+@layer components {
+  .post-body {
+    max-width: 46rem;
+    font-size: 1.0625rem;
+    line-height: 1.9;
+    color: var(--color-text);
+    overflow-wrap: break-word;
+  }
+
+  .post-body > :first-child {
+    margin-top: 0;
+  }
+
+  .post-body h2,
+  .post-body h3,
+  .post-body h4 {
+    margin: 2.25rem 0 0.875rem;
+    line-height: 1.35;
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Nuxt Content 给标题自动加锚点链接，不应继承正文链接的下划线 */
+  .post-body h2 a,
+  .post-body h3 a,
+  .post-body h4 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post-body h2 a:hover,
+  .post-body h3 a:hover,
+  .post-body h4 a:hover {
+    color: inherit;
+  }
+
+  .post-body h2 {
+    font-size: var(--text-xl);
+    color: var(--color-primary);
+  }
+
+  .post-body h3 {
+    font-size: var(--text-lg);
+  }
+
+  .post-body h4 {
+    font-size: var(--text-base);
+  }
+
+  .post-body p {
+    margin: 0 0 1.1rem;
+  }
+
+  .post-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .post-body a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .post-body ul,
+  .post-body ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.5rem;
+  }
+
+  .post-body li {
+    margin: 0.3rem 0;
+  }
+
+  .post-body li::marker {
+    color: var(--color-primary);
+  }
+
+  .post-body blockquote {
+    margin: 1.25rem 0;
+    padding: 0.5rem 1.25rem;
+    border-left: 4px solid var(--color-border-strong);
+    color: var(--color-text-secondary);
+    background: var(--color-surface-overlay);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .post-body blockquote p {
+    margin: 0.25rem 0;
+  }
+
+  .post-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .post-body hr {
+    margin: 2rem 0;
+    border: none;
+    border-top: 1px dashed var(--color-border-strong);
+  }
+
+  .post-body table {
+    width: 100%;
+    margin: 1.25rem 0;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    display: block;
+    overflow-x: auto;
+  }
+
+  .post-body th,
+  .post-body td {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .post-body th {
+    background: var(--color-surface-overlay);
+    font-weight: 700;
+  }
+
+  /* 行内代码 */
+  .post-body :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--color-surface-overlay);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--color-primary);
+  }
+
+  /* 代码块：ContentRenderer 输出 <pre>，内含高亮后的 <code> */
+  .post-body pre {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-overlay);
+    overflow-x: auto;
+    line-height: 1.65;
+    font-size: var(--text-sm);
+  }
+
+  .post-body pre code {
+    display: block;
+    min-width: max-content;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+  }
+
+  /* 高亮主题由 shiki 按亮暗双主题输出，这里只负责切换 */
+  .post-body pre code .shiki,
+  .post-body pre code span {
+    color: var(--shiki-light, inherit);
+  }
+
+  [data-theme="dark"] .post-body pre code .shiki,
+  [data-theme="dark"] .post-body pre code span {
+    color: var(--shiki-dark, inherit);
+  }
+
+  [data-theme="dark"] .post-body pre code .shiki,
+  [data-theme="dark"] .post-body pre code {
+    background: var(--shiki-dark-bg, transparent);
+  }
+}

@@ -1,28 +1,26 @@
 <template>
-  <header
-    class="page-switcher fixed left-1/2 z-50 mx-auto grid w-fit max-w-[calc(100%-2rem)] -translate-x-1/2 grid-cols-1 items-center justify-items-center rounded-2xl border border-white/10 bg-linear-to-br from-white/8 to-white/3 px-4 py-2 shadow-md-dark backdrop-blur-xl transition-[top,box-shadow,transform,background-color] duration-200 ease-out"
-    :style="headerStyle"
-  >
-    <nav class="flex flex-nowrap gap-2 justify-center" aria-label="主导航">
-      <button
-        v-for="item in pages"
-        :key="item.name"
-        :class="{
-          'border-primary/40 bg-primary/10 text-primary shadow-lg shadow-primary/15':
-            item.name === route.name,
-        }"
-        class="rounded-2xl border border-white/10 bg-linear-to-br from-white/5 to-white/2 px-2.5 py-1.5 cursor-pointer text-text-primary shadow-md-dark transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg-dark hover:bg-linear-to-br hover:from-primary/6"
-        @click="router.push({ name: item.name })"
-      >
-        {{ item.label }}
-      </button>
-    </nav>
+  <header class="page-switcher">
+    <div class="switcher-inner">
+      <nav class="nav-links" aria-label="主导航">
+        <button
+          v-for="item in pages"
+          :key="item.name"
+          class="nav-link"
+          :class="{ active: item.name === route.name }"
+          @click="router.push({ name: item.name })"
+        >
+          {{ item.label }}
+        </button>
+      </nav>
+      <ThemeToggle />
+    </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import ThemeToggle from "~/components/ThemeToggle.vue";
 
 interface NavPage {
   name: string;
@@ -32,22 +30,6 @@ interface NavPage {
 
 const router = useRouter();
 const route = useRoute();
-const scrollY = ref(0);
-
-const updateScrollY = () => {
-  scrollY.value = window.scrollY || window.pageYOffset || 0;
-};
-
-onMounted(() => {
-  updateScrollY();
-  window.addEventListener("scroll", updateScrollY, { passive: true });
-  window.addEventListener("resize", updateScrollY, { passive: true });
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener("scroll", updateScrollY);
-  window.removeEventListener("resize", updateScrollY);
-});
 
 /**
  * 导航派生自路由表的 definePageMeta({ order, label })，单一真相源。
@@ -64,16 +46,81 @@ const pages = computed<NavPage[]>(() =>
     }))
     .sort((a, b) => a.order - b.order)
 );
-
-const headerStyle = computed(() => {
-  const maxOffset = 16;
-  const minOffset = 4;
-  const settleDistance = 320;
-  const progress = Math.min(scrollY.value / settleDistance, 1);
-  const top = maxOffset - (maxOffset - minOffset) * progress;
-
-  return {
-    top: `${top}px`,
-  };
-});
 </script>
+
+<style scoped>
+/* 极简单行导航：顶部细线分割，active 态用 primary 下划线表达 */
+.page-switcher {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.switcher-inner {
+  max-width: var(--site-content-max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--motion-duration) var(--motion-ease);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 2px;
+}
+
+/* 让下划线贴住导航底部边线 */
+.nav-link {
+  height: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+}
+</style>

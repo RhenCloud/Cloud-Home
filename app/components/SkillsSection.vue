@@ -1,24 +1,16 @@
 <template>
-  <section class="card main-section flex flex-col gap-2.5">
-    <div>
-      <h2 class="m-0 mb-1 font-semibold">技能专长</h2>
-      <p class="panel-subtitle">我常用的工具与技术 · Skills & Technologies</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <article
-        v-for="group in skills"
-        :key="group.title"
-        class="bg-linear-to-br from-white/5 to-white/2 border border-white/10 rounded-2xl p-3.5 shadow-md-dark transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg-dark hover:bg-linear-to-br hover:from-primary/8"
-      >
+  <section class="panel main-section flex flex-col">
+    <h2 class="panel-title">
+      <span>技能专长</span>
+      <span class="panel-subtitle">我常用的工具与技术</span>
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+      <article v-for="group in skills" :key="group.title" class="min-w-0">
         <header class="mb-3">
           <h3 class="text-base font-semibold m-0">{{ group.title }}</h3>
         </header>
         <div class="flex flex-wrap gap-2">
-          <span
-            v-for="item in group.items"
-            :key="item"
-            class="inline-flex items-center p-1.5 rounded-2xl bg-primary/14 border border-primary/18 transition-all duration-200 hover:bg-primary/24 hover:border-primary/40 hover:scale-110"
-          >
+          <span v-for="item in group.items" :key="item" class="inline-flex items-center p-1">
             <NuxtImg
               :src="iconSrc(item)"
               :alt="item"

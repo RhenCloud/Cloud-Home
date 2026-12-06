@@ -23,6 +23,7 @@
   "dependencies": {
     "@giscus/vue": "^3.1.1",
     "@jaseeey/vue-umami-plugin": "^1.5.1",
+    "@nuxt/content": "3.15.0",
     "@nuxt/fonts": "0.14.0",
     "@nuxt/icon": "^2.3.1",
     "@nuxt/image": "2.0.0",
@@ -32,6 +33,7 @@
     "@nuxtjs/sitemap": "^8.2.3",
     "@takumi-rs/core": "^2.3.0",
     "@takumi-rs/wasm": "2.3.0",
+    "better-sqlite3": "^13.2.0",
     "nodemailer": "^9.0.3",
     "nuxt": "^4.5.0",
     "vite-tsconfig-paths": "^6.1.1",

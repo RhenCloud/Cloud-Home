@@ -1,58 +1,43 @@
 <template>
-  <footer class="card text-center mt-auto w-full flex flex-col gap-1">
+  <footer class="site-footer mt-auto w-full flex flex-col gap-1 text-center">
     <!-- 一言 -->
-    <p v-if="showHitokoto && quote" class="text-text-muted text-sm m-0 italic">
+    <p v-if="showHitokoto && quote" class="text-text-muted text-sm m-0 mb-2">
       「{{ quote }}」<span v-if="from" class="ml-1.5">—— {{ from }}</span>
     </p>
 
-    <!-- 访问统计 -->
-    <p v-if="hasStats" class="text-text-muted text-xs m-0">
-      👁️ {{ stats?.visitors }} · 📊 {{ stats?.pageviews }}
-    </p>
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-text-muted">
+      <!-- 访问统计 -->
+      <span v-if="hasStats">👁️ {{ stats?.visitors }} · 📊 {{ stats?.pageviews }}</span>
+      <span v-if="hasStats" aria-hidden="true" class="opacity-40">·</span>
 
-    <!-- 备案信息 -->
-    <p v-if="contact?.beian" class="text-text-muted text-xs m-0">
+      <!-- 备案信息 -->
       <NuxtLink
+        v-if="contact?.beian"
         :to="contact.beianLink || '/'"
-        class="opacity-85 transition-all duration-200 hover:text-primary hover:opacity-100"
+        class="text-text-muted transition-colors duration-150 hover:text-primary"
       >
         {{ contact.beian }}
       </NuxtLink>
-    </p>
 
-    <!-- 框架与技术栈信息 -->
-    <p class="text-text-muted text-xs m-0">
-      Powered by
-      <a
-        href="https://nuxt.com"
-        target="_blank"
-        rel="noreferrer"
-        class="text-primary hover:text-accent transition-colors"
-        >Nuxt 4</a
-      >
-      ·
-      <a
-        href="https://tailwindcss.com"
-        target="_blank"
-        rel="noreferrer"
-        class="text-primary hover:text-accent transition-colors"
-        >Tailwind CSS</a
-      >
-      ·
-      <a
-        href="https://vuejs.org"
-        target="_blank"
-        rel="noreferrer"
-        class="text-primary hover:text-accent transition-colors"
-        >Vue 3</a
-      >
-    </p>
+      <!-- 版权行 -->
+      <span v-if="contact?.copyright">
+        © {{ contact.copyright.year }}
+        <a :href="contact.copyright.url" class="text-inherit">{{ contact.copyright.owner }}</a>
+      </span>
 
-    <!-- 版权行 -->
-    <p v-if="contact?.copyright" class="text-text-muted text-xs m-0 opacity-80">
-      © {{ contact.copyright.year }}
-      <a :href="contact.copyright.url" class="text-inherit">{{ contact.copyright.owner }}</a>
-    </p>
+      <!-- 技术栈 -->
+      <span aria-hidden="true" class="opacity-40">·</span>
+      <span>
+        Powered by
+        <a
+          href="https://nuxt.com"
+          target="_blank"
+          rel="noreferrer"
+          class="hover:text-primary transition-colors"
+          >Nuxt 4</a
+        >
+      </span>
+    </div>
   </footer>
 </template>
 
@@ -80,7 +65,9 @@ const stats = siteConfig.umami.enable
   : ref<UmamiStatsDTO>({ pageviews: 0, visitors: 0 });
 
 /** 与旧行为一致：仅当有非零数据时展示统计行 */
-const hasStats = computed(() => stats.value.pageviews > 0 || stats.value.visitors > 0);
+const hasStats = computed(
+  () => (stats.value?.pageviews ?? 0) > 0 || (stats.value?.visitors ?? 0) > 0
+);
 
 const buildHitokotoUrl = (): string => {
   const type = siteConfig.footer.hitokoto.type;

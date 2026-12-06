@@ -1,7 +1,7 @@
 <template>
-  <section class="card">
-    <div class="header">
-      <h2 class="m-0 mb-1 font-semibold">开发统计</h2>
+  <section class="panel flex flex-col">
+    <div class="panel-title">
+      <span>开发统计</span>
       <div class="tabs">
         <button
           class="tab-button"
@@ -34,36 +34,30 @@ const activeTab = ref<"github" | "wakatime">("github");
 </script>
 
 <style scoped>
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
+/* tab 并入标题行：text 型切换，active 用 primary */
 .tabs {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
 .tab-button {
-  padding: 0.5rem 1rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: rgb(255 255 255 / 0.04);
-  color: var(--color-text-primary);
-  border-radius: 6px;
+  padding: 0.25rem 0.625rem;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-family: var(--font-sans);
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--motion-duration) var(--motion-ease);
 }
 
 .tab-button:hover {
-  background: rgb(255 255 255 / 0.08);
+  color: var(--color-text);
 }
 
 .tab-button.active {
-  background: var(--color-primary);
-  color: white;
-  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 </style>

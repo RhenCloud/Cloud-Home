@@ -111,22 +111,22 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
 .stat-item {
   text-align: center;
   padding: 1rem;
-  background: rgb(255 255 255 / 0.04);
+  background: var(--color-surface-raised);
   border-radius: 8px;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid var(--color-border);
 }
 
 .stat-value {
   display: block;
   font-size: 1.5rem;
   font-weight: bold;
-  color: var(--color-text-primary);
+  color: var(--color-text);
   margin-bottom: 0.5rem;
 }
 
 .stat-label {
   font-size: 0.875rem;
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
 }
 
 .wakatime-tabs {
@@ -141,9 +141,9 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
 
 .wakatime-tab-button {
   padding: 0.25rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: rgb(255 255 255 / 0.04);
-  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -151,13 +151,13 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
 }
 
 .wakatime-tab-button:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: var(--color-border);
 }
 
 .wakatime-tab-button.active {
-  background: #6bdba6;
+  background: var(--color-primary);
   color: white;
-  border-color: #6bdba6;
+  border-color: var(--color-primary);
 }
 
 .lang-wrap {
@@ -171,8 +171,8 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
 }
 
 .lang-row {
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 8px 10px;
 }
@@ -185,11 +185,11 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
 }
 
 .lang-name {
-  color: var(--color-text-primary);
+  color: var(--color-text);
 }
 
 .lang-percent {
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -197,7 +197,7 @@ const topLanguages = computed(() => languages.value.slice(0, 5));
   margin-top: 6px;
   height: 8px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.05);
+  background: var(--color-surface-overlay);
   overflow: hidden;
 }
 

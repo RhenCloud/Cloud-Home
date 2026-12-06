@@ -1,22 +1,20 @@
 <template>
   <section
-    class="card main-section grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-3 sm:gap-4 items-start sm:items-center hover:shadow-lg-dark group text-center sm:text-left"
+    class="main-section flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-7 pb-2 text-center sm:text-left"
   >
-    <div class="relative justify-self-center sm:justify-self-start">
-      <div
-        class="absolute inset-0 rounded-full bg-linear-to-br from-primary/30 to-accent/20 blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100"
-      />
-      <NuxtImg
-        class="relative w-24 h-24 sm:w-30 sm:h-30 rounded-full object-cover border-2 border-primary/40 shadow-md-dark bg-white transition-transform duration-300 group-hover:scale-105"
-        :src="profile.avatar"
-        alt="avatar"
-        loading="eager"
-      />
-    </div>
-    <div class="overflow-hidden">
-      <h1 class="text-2xl font-bold leading-tight">{{ profile.name }}</h1>
-      <p class="text-text-muted text-sm mt-1">{{ profile.title }}</p>
-      <p class="mt-2 line-clamp-3 sm:line-clamp-2">{{ profile.bio }}</p>
+    <NuxtImg
+      class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border border-border shrink-0"
+      :src="profile.avatar"
+      alt="avatar"
+      loading="eager"
+    />
+    <div class="min-w-0 pt-1">
+      <h1 class="hero-name text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
+        {{ profile.name }}
+      </h1>
+      <p class="mt-4 text-text-secondary text-lg max-w-[34rem] leading-relaxed">
+        {{ profile.bio }}
+      </p>
     </div>
   </section>
 </template>
@@ -26,3 +24,11 @@ import { siteConfig } from "~/config";
 
 const profile = siteConfig.profile;
 </script>
+
+<style scoped>
+/* 展示字承担视觉层级，保留安静的纯色标题。 */
+.hero-name {
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+</style>

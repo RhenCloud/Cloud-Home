@@ -8,6 +8,7 @@
   },
   "include": [
     "./.nuxt/nuxt.node.d.ts",
+    "./.nuxt/content/types.d.ts",
     "nuxt.config.ts",
     "app/**/*.ts",
     "app/**/*.vue",

@@ -9,7 +9,7 @@ import { definePageMeta } from "#imports";
 import FriendsSection from "~/components/FriendsSection.vue";
 
 definePageMeta({
-  order: 4,
+  order: 5,
   label: "友链",
 });
 </script>
