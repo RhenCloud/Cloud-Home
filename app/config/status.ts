@@ -1,7 +1,7 @@
 import type { StatusConfig } from "~/types/site";
 
 /** Discord 用户 ID（需先加入 Lanyard 服务器）；留空时 Discord 模块隐藏，在线模块占满整行。 */
-const discordUserId = "";
+const discordUserId = "1350456145990647808";
 
 export const status = {
   sleepy: { url: "https://sleepy.rhen.cloud" },

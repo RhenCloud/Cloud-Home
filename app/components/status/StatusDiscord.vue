@@ -66,7 +66,8 @@ const KIND_ICON: Record<DiscordActivity["kind"], string> = {
           <div class="t ellipsis">{{ a.name }}</div>
           <div v-if="a.details" class="s ellipsis">{{ a.details }}</div>
           <div v-if="a.state" class="s ellipsis">{{ a.state }}</div>
-          <div v-if="a.start" class="s mono-num">
+          <!-- 部分客户端（如 SPlayer）上报的开始时间在未来，此时不显示 -->
+          <div v-if="a.start && a.start <= now" class="s mono-num">
             已持续 {{ formatElapsed((now - a.start) / 1000) }}
           </div>
         </div>
