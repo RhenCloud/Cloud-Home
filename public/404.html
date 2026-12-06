@@ -3,84 +3,157 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>404 - Not Found</title>
+    <meta name="robots" content="noindex" />
+    <title>404 · 页面不存在 - RhenCloud</title>
+    <!--
+      静态兜底页：只在请求没进到 Nuxt 时出现（如静态资源 404）。
+      应用内的 404 由 app/error.vue 渲染；这里用同一套 token 手写一个精简版，不依赖任何脚本。
+    -->
+    <link rel="stylesheet" href="/fonts/maple/400/result.css" />
+    <link rel="stylesheet" href="/fonts/maple/700/result.css" />
+    <script>
+      // 与站点一致：先读用户选择，再跟随系统
+      try {
+        var t = localStorage.getItem("theme");
+        var p = localStorage.getItem("palette");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        if (p) document.documentElement.dataset.palette = p;
+      } catch (e) {}
+    </script>
     <style>
       :root {
+        --h-primary: 232;
+        --h-accent: 352;
+        color-scheme: light;
+        --bg: oklch(0.975 0.008 240);
+        --surface: oklch(0.995 0.003 240);
+        --surface-2: oklch(0.955 0.012 240);
+        --line: oklch(0.9 0.015 240);
+        --text: oklch(0.27 0.03 255);
+        --text-2: oklch(0.45 0.025 255);
+        --text-3: oklch(0.58 0.02 255);
+        --primary: oklch(0.55 0.15 var(--h-primary));
+        --on-primary: oklch(0.99 0 0);
+        --accent: oklch(0.66 0.15 var(--h-accent));
+      }
+
+      :root[data-palette="sakura"] {
+        --h-primary: 352;
+        --h-accent: 232;
+      }
+
+      :root[data-theme="dark"] {
         color-scheme: dark;
-        font-family:
-          "Inter",
-          "Segoe UI",
-          system-ui,
-          -apple-system,
-          sans-serif;
+        --bg: oklch(0.185 0.035 262);
+        --surface: oklch(0.225 0.04 262);
+        --surface-2: oklch(0.265 0.042 262);
+        --line: oklch(0.33 0.04 262);
+        --text: oklch(0.94 0.012 240);
+        --text-2: oklch(0.77 0.02 245);
+        --text-3: oklch(0.62 0.025 250);
+        --primary: oklch(0.8 0.11 var(--h-primary));
+        --on-primary: oklch(0.2 0.04 262);
+        --accent: oklch(0.78 0.12 var(--h-accent));
       }
 
       * {
         box-sizing: border-box;
+        margin: 0;
       }
 
       body {
-        margin: 0;
-        min-height: 100vh;
         display: grid;
         place-items: center;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(244, 151, 218, 0.14), transparent 32%),
-          radial-gradient(circle at 80% 10%, rgba(124, 193, 255, 0.16), transparent 32%), #0f1116;
-        color: #e8eefc;
+        min-height: 100vh;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.85 "Maple Mono CN",
+          ui-monospace,
+          monospace;
       }
 
-      .card {
-        width: min(480px, 92vw);
-        padding: 24px 26px;
+      main {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        width: min(560px, 100%);
+        padding: 48px 24px;
+        border: 1px solid var(--line);
         border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: linear-gradient(135deg, rgba(244, 151, 218, 0.12), rgba(255, 255, 255, 0.05));
-        box-shadow: 0 16px 46px rgba(0, 0, 0, 0.28);
+        background: var(--surface);
         text-align: center;
       }
 
+      .code {
+        font-size: clamp(88px, 18vw, 144px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--primary);
+      }
+
       h1 {
-        margin: 0 0 8px;
-        font-size: 32px;
+        margin-top: 16px;
+        font-size: 24px;
+        line-height: 1.4;
       }
 
       p {
-        margin: 0 0 18px;
-        color: rgba(232, 238, 252, 0.82);
+        color: var(--text-2);
       }
 
-      a.btn {
-        display: inline-flex;
-        align-items: center;
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
-        padding: 10px 16px;
-        border-radius: 12px;
-        border: 1px solid rgba(124, 193, 255, 0.5);
-        background: rgba(124, 193, 255, 0.12);
-        color: #e8eefc;
-        text-decoration: none;
-        font-weight: 600;
-        transition:
-          transform 0.15s ease,
-          box-shadow 0.15s ease,
-          border-color 0.15s ease;
+        margin-top: 16px;
       }
 
-      a.btn:hover {
-        transform: translateY(-2px);
-        border-color: rgba(244, 151, 218, 0.6);
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      a {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13.5px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      a:hover {
+        background: var(--surface-2);
+      }
+
+      a.primary {
+        border-color: transparent;
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
       }
     </style>
   </head>
 
   <body>
-    <main class="card">
-      <h1>404</h1>
-      <p>页面不见了，或已被移除。</p>
-      <a class="btn" href="/">返回首页</a>
+    <main>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>这朵云飘走了</h1>
+      <p>你要找的页面不存在，可能被移动或删除了。</p>
+      <div class="actions">
+        <a class="primary" href="/">回首页</a>
+        <a href="/archive">去归档</a>
+      </div>
     </main>
   </body>
 </html>
