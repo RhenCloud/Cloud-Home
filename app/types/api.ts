@@ -108,6 +108,20 @@ export type CodingStatus = {
   languages: CodingLanguage[];
 };
 
+/* ---------------- /api/music/*（RailPlayer） ---------------- */
+
+export type MusicTrack = {
+  /** 网易云歌曲 ID */
+  id: string;
+  title: string;
+  artist: string;
+  cover: string | null;
+  /** 音频地址（Meting 的跳转地址，<audio> 直接可用） */
+  url: string;
+};
+
+export type LyricLine = { t: number; text: string };
+
 /* ---------------- /api/stats（Umami 代理） ---------------- */
 
 export interface UmamiStatsDTO {

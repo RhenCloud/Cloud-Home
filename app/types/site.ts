@@ -69,21 +69,12 @@ export interface SiteMetaConfig {
   lang: string;
 }
 
-export type MusicMode = "floating" | "embed";
-export type PlayerPosition = "bottom-left" | "bottom-right" | "top-left" | "top-right";
-export type PlayerTheme = "light" | "dark" | "auto";
-
+/** 侧栏迷你播放器 RailPlayer（DESIGN §8.9）：网易云歌单经 Meting API 获取。 */
 export interface MusicConfig {
   enable: boolean;
-  mode: MusicMode;
+  /** 网易云歌单 ID：music.163.com/#/playlist?id=<这里> */
   playlistId: string;
-  songId?: string;
-  position: PlayerPosition;
-  lyric: boolean;
-  theme: PlayerTheme;
-  autoplay: boolean;
-  defaultMinimized: boolean;
-  autoPause: boolean;
+  /** Meting API 地址，服务端按顺序回退 */
   apiUrls: string[];
 }
 

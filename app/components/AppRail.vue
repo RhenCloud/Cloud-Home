@@ -41,6 +41,7 @@
     </nav>
 
     <div class="rail-spacer" />
+    <RailPlayer v-if="music.enable" />
     <div class="rail-divider" />
     <div class="rail-switches">
       <ThemeSwitch />
@@ -53,7 +54,8 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "#imports";
 import { useNav, isNavGroup } from "~/composables/use-nav";
-import { profile } from "~/config";
+import RailPlayer from "~/components/music/RailPlayer.vue";
+import { music, profile } from "~/config";
 
 const { items, isActive } = useNav();
 const route = useRoute();

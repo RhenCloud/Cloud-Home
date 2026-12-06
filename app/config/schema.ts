@@ -63,7 +63,7 @@ export const siteConfigSchema = z.object({
     }),
   }),
   music: z.object({
-    mode: z.enum(["floating", "embed"]),
+    playlistId: z.string().regex(/^\d+$/, "music.playlistId 须为纯数字"),
     apiUrls: z.array(z.string().url()).min(1),
   }),
 });

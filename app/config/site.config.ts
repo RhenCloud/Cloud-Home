@@ -19,28 +19,12 @@ export const siteMeta = {
   lang: "zh-CN",
 } satisfies SiteMetaConfig;
 
+/** 侧栏播放器：歌单与歌词由服务端经 Meting API 获取（浏览器直连这些 API 会被 CORS 拦下）。 */
 export const music = {
   enable: true,
-  // 浮动模式播放器（推荐）- 用于播放网易云歌单
-  mode: "floating", // "floating" 或 "embed"
-  // 歌单ID：从网易云音乐链接获取，如 https://music.163.com/#/playlist?id=14273792576
-  playlistId: "14366453940", // 例如: "14273792576"
-  // 歌曲ID：仅在嵌入模式下使用
-  songId: undefined, // 例如: "554242291"
-  // 播放器位置（浮动模式）: "bottom-left" | "bottom-right" | "top-left" | "top-right"
-  position: "bottom-right",
-  // 是否显示歌词
-  lyric: true,
-  // 主题: "light" | "dark" | "auto"
-  theme: "dark",
-  // 是否自动播放
-  autoplay: false,
-  // 是否默认以黑胶唱片状态启动（仅浮动模式）
-  defaultMinimized: true,
-  // 标签页非激活时是否自动暂停
-  autoPause: false,
-  // Music API 配置
-  apiUrls: ["https://www.bilibili.uno/api", "https://meting-api.wangcy.site/api"],
+  // 歌单 ID：从网易云音乐链接获取，如 https://music.163.com/#/playlist?id=14273792576
+  playlistId: "14366453940",
+  apiUrls: ["https://meting-api.wangcy.site/api", "https://www.bilibili.uno/api"],
 } satisfies MusicConfig;
 
 export const umami = {

@@ -1,0 +1,375 @@
+/* RailPlayer / MusicPanel —— DESIGN §8.9 */
+
+@layer components {
+  /* ---------- rail 迷你播放器 ---------- */
+  .rail-player {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+
+  .rp-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    cursor: pointer;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  .rp-cover img,
+  .rp-cover .ph {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    background: var(--surface-2);
+    color: var(--text-3);
+    font-size: 18px;
+  }
+
+  .rp-cover:focus-visible,
+  .rp-title:focus-visible,
+  .mp-play:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .rp-cover:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .rp-cover.is-error {
+    cursor: not-allowed;
+  }
+
+  .rp-cover .ring {
+    position: absolute;
+    inset: 0;
+    width: 46px;
+    height: 46px;
+    rotate: -90deg;
+    pointer-events: none;
+  }
+
+  .ring-track,
+  .ring-bar {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .ring-track {
+    stroke: transparent;
+  }
+
+  .ring-bar {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 250ms linear,
+      opacity var(--dur) var(--ease);
+  }
+
+  .rail-player.is-playing .ring-track {
+    stroke: var(--line);
+  }
+
+  .rail-player.is-playing .ring-bar {
+    opacity: 1;
+  }
+
+  /* 未播放：封面上叠播放图标 */
+  .rp-play {
+    position: absolute;
+    inset: 3px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-full);
+    background: oklch(0.2 0.03 262 / 0.45);
+    color: #fff;
+    font-size: 16px;
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .rp-cover:hover .rp-play {
+    background: oklch(0.2 0.03 262 / 0.6);
+  }
+
+  .rp-title {
+    width: 68px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+    cursor: pointer;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .rp-title:hover,
+  .rp-title[aria-expanded="true"] {
+    color: var(--primary);
+  }
+
+  .rp-marquee {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .rp-marquee.run {
+    text-overflow: clip;
+    mask-image: linear-gradient(90deg, transparent, #000 6px, #000 calc(100% - 6px), transparent);
+  }
+
+  .rp-marquee.run > span {
+    display: inline-block;
+    padding-right: 24px;
+    animation: marquee 9s linear infinite;
+  }
+
+  @keyframes marquee {
+    0%,
+    15% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* ---------- 完整面板 ---------- */
+  .music-panel {
+    display: grid;
+    gap: var(--sp-3);
+    text-align: left;
+  }
+
+  .music-panel--floating {
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + 18px);
+    z-index: 30;
+    width: 320px;
+    padding: var(--sp-4);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+  }
+
+  .mp-head {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: var(--sp-3);
+    align-items: center;
+  }
+
+  .mp-cover {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .mp-cover--ph {
+    background: var(--surface-2);
+    color: var(--text-3);
+    font-size: 24px;
+  }
+
+  .mp-title {
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .mp-artist {
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+  }
+
+  .mp-lyric {
+    min-height: 1.5em;
+    margin-top: 2px;
+    font-size: var(--fs-xs);
+    color: var(--accent);
+  }
+
+  .mp-close {
+    align-self: start;
+    width: 32px;
+    height: 32px;
+    margin: -6px -6px 0 0;
+  }
+
+  /* 进度与音量滑块 */
+  .mp-range {
+    width: 100%;
+    height: 16px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .mp-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--primary) var(--p, 0%), var(--surface-2) var(--p, 0%));
+  }
+
+  .mp-range::-moz-range-track {
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--primary) var(--p, 0%), var(--surface-2) var(--p, 0%));
+  }
+
+  .mp-range::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    appearance: none;
+  }
+
+  .mp-range::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+  }
+
+  .mp-range:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  .mp-range:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .mp-times {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2px;
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+
+  .mp-controls {
+    display: flex;
+    gap: var(--sp-1);
+    align-items: center;
+  }
+
+  .mp-play {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 18px;
+    cursor: pointer;
+    transition: scale var(--dur) var(--ease);
+  }
+
+  .mp-play:active {
+    scale: 0.94;
+  }
+
+  .mp-play .spin {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .mp-volume {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+    align-items: center;
+    min-width: 0;
+    margin-left: auto;
+    max-width: 120px;
+  }
+
+  .mp-list {
+    max-height: 216px;
+    margin: 0 calc(-1 * var(--sp-2));
+    padding-top: var(--sp-2);
+    overflow-y: auto;
+    border-top: 1px dashed var(--line);
+    overscroll-behavior: contain;
+  }
+
+  .mp-list button {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) minmax(0, 0.7fr);
+    gap: var(--sp-2);
+    width: 100%;
+    padding: 6px var(--sp-2);
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: none;
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mp-list button:hover {
+    background: var(--surface-2);
+  }
+
+  .mp-list button[aria-current] {
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .mp-list .n,
+  .mp-list .by {
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+
+  .mp-list .n {
+    align-self: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rp-marquee.run > span {
+      animation: none;
+    }
+
+    .rp-marquee.run {
+      text-overflow: ellipsis;
+      mask-image: none;
+    }
+  }
+}

@@ -25,8 +25,9 @@
 
 排名不分先后
 
-- [Skill Icons](https://github.com/tandpfun/skill-icons)：技能图标库，本项目的技能图标来源。
-- [Netease Mini Player](https://github.com/numakkiyu/NeteaseMiniPlayer)：迷你网易云播放器组件，为本项目的音乐播放功能提供支持。（本项目使用[本人fork的版本](https://github.com/RhenCloud/NeteaseMiniPlayer)）
+- [Simple Icons](https://simpleicons.org)：技术栈与社交链接图标。
+- [Netease Mini Player](https://github.com/numakkiyu/NeteaseMiniPlayer)：旧版音乐播放器，现已被侧栏 RailPlayer 取代，感谢它陪伴了第一版站点。
+- [Meting API](https://github.com/metowolf/Meting)：网易云歌单与歌词接口。
 
 感谢以上开源项目原作者与维护者的贡献。
 
@@ -76,30 +77,13 @@ const siteConfig: SiteConfig = {
     startDate: "xxxx-xx-xx", // 网站创建日期
   },
 
+  // 侧栏播放器 RailPlayer：桌面端在左侧导航栏底部，手机端在「更多」面板里
   music: {
-    // 是否启用音乐播放器
-    enable: true,
-    // floating - 浮动模式播放器（推荐）- 用于播放网易云歌单
-    // embed - 嵌入模式播放器 - 用于播放网易云单曲
-    mode: "floating", // "floating" 或 "embed"
+    enable: true, // 是否启用音乐播放器
     // 歌单ID：从网易云音乐链接获取，如 https://music.163.com/#/playlist?id=14273792576
-    playlistId: undefined, // 例如: "14273792576"
-    // 歌曲ID：仅在嵌入模式下使用
-    songId: undefined, // 例如: "554242291"
-    // 播放器位置（浮动模式）: "bottom-left" | "bottom-right" | "top-left" | "top-right"
-    position: "bottom-left",
-    // 是否显示歌词
-    lyric: true,
-    // 主题: "light" | "dark" | "auto"
-    theme: "dark",
-    // 是否自动播放
-    autoplay: false,
-    // 是否默认以黑胶唱片状态启动（仅浮动模式）
-    defaultMinimized: true,
-    // 标签页非激活时是否自动暂停
-    autoPause: false,
-    // Music API 配置
-    apiUrls: ["https://www.bilibili.uno/api", "https://meting-api.wangcy.site/api"],
+    playlistId: "14273792576",
+    // Meting API，由服务端按顺序请求（浏览器直连会被 CORS 拦截）
+    apiUrls: ["https://meting-api.wangcy.site/api", "https://www.bilibili.uno/api"],
   },
 
   umami: {

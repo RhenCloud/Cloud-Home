@@ -46,6 +46,11 @@
           </div>
         </template>
 
+        <template v-if="music.enable">
+          <h2 class="sheet-title">音乐</h2>
+          <MusicPanel class="sheet-music" />
+        </template>
+
         <h2 class="sheet-title">外观</h2>
         <div class="sheet-switches">
           <ThemeSwitch :show-label="true" />
@@ -59,7 +64,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute } from "#imports";
+import MusicPanel from "~/components/music/MusicPanel.vue";
 import { useNav } from "~/composables/use-nav";
+import { music } from "~/config";
 
 /**
  * 手机端「更多」底部面板（DESIGN §7.3）：
