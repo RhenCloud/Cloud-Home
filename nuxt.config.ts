@@ -235,6 +235,7 @@ export default defineNuxtConfig({
       meta: [
         { name: "author", content: siteConfig.siteMeta.author },
         { name: "description", content: siteConfig.siteMeta.description },
+        { name: "keywords", content: siteConfig.siteMeta.keywords.join(",") },
       ],
       link: [
         // Maple Mono CN 分片字体：拉丁子集预载，其余按 unicode-range 按需加载

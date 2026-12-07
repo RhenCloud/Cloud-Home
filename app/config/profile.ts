@@ -11,6 +11,7 @@ import type {
 
 export const profile = {
   name: "RhenCloud",
+  nameZh: "泠云",
   title: "I'm RhenCloud.",
   avatar: "/avatar.webp", // public/avatar.webp
   banner: "/banner.webp",
@@ -59,10 +60,10 @@ En5WfP0rfILKDkvm8jD0/AU=
 export const socialLinks = [
   { name: "GitHub", url: "https://github.com/RhenCloud" },
   { name: "Email", url: "mailto:i@rhen.cloud" },
-  { name: "Matrix", url: "https://matrix.to/#/@RhenCloud:matrix.org" },
   { name: "Bilibili", url: "https://space.bilibili.com/1502883335" },
   { name: "Telegram", url: "https://t.me/RhenCloud" },
-  // { name: "Twitter", url: "https://x.com/RhenCloud75" },
+  { name: "Matrix", url: "https://matrix.to/#/@RhenCloud:matrix.org" },
+  { name: "Twitter", url: "https://x.com/RhenCloud_" },
 ] satisfies SocialLink[];
 
 export const about = [

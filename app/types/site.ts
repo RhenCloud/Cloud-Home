@@ -15,6 +15,8 @@ export interface ProfileChip {
 
 export interface ProfileConfig {
   name: string;
+  /** 中文名：与 name 并列出在资料头、关于页与文案里（SEO 靠 description / keywords 覆盖双语） */
+  nameZh: string;
   title: string;
   avatar: string;
   /** 首页资料头横幅，public/ 下路径 */

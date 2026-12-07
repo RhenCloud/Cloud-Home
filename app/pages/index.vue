@@ -20,7 +20,7 @@ definePageMeta({
   layout: "aside",
 });
 
-// 首页不套「%s · 站名」模板，否则会变成「RhenCloud · RhenCloud」
+// 首页不套「%s - 站名」模板，否则站名会重复出现两遍
 useHead({
   title: `${siteConfig.siteMeta.title} · ${siteConfig.profile.bio}`,
   titleTemplate: "%s",

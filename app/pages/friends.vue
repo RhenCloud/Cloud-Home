@@ -95,7 +95,11 @@ const template = [
 ].join("\n");
 
 const info = [
-  { key: "name", label: "名称", value: siteConfig.profile.name },
+  {
+    key: "name",
+    label: "名称",
+    value: `${siteConfig.profile.nameZh} / ${siteConfig.profile.name}`,
+  },
   { key: "url", label: "链接", value: siteConfig.siteMeta.url },
   { key: "desc", label: "描述", value: siteConfig.profile.bio },
   { key: "avatar", label: "头像", value: absolute(siteConfig.profile.avatar) },

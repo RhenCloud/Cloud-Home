@@ -72,7 +72,7 @@ import { siteConfig } from "~/config";
 definePageMeta({ layout: "aside" });
 usePageSeo({
   title: "关于",
-  description: `关于 ${siteConfig.profile.name}：${siteConfig.profile.bio}`,
+  description: `关于${siteConfig.profile.nameZh}（${siteConfig.profile.name}）：${siteConfig.profile.bio}`,
 });
 
 const { profile, about, skills, thanks } = siteConfig;
@@ -90,6 +90,7 @@ function ageOf(birthday: string): number {
 }
 
 const facts = [
+  { label: "名字", value: `${profile.nameZh} / ${profile.name}` },
   { label: "年龄", value: `${ageOf(profile.birthday)} 岁` },
   { label: "代词", value: profile.pronouns },
   { label: "地区", value: profile.location },

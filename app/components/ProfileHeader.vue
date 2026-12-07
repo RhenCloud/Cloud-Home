@@ -36,7 +36,9 @@
           </a>
         </div>
       </div>
-      <h1 class="rise" style="--i: 1">{{ profile.name }}</h1>
+      <h1 class="rise" style="--i: 1">
+        {{ profile.name }}<span class="name-zh">{{ profile.nameZh }}</span>
+      </h1>
       <p class="signature rise" style="--i: 1">
         <span class="prompt" aria-hidden="true">&gt;</span>{{ profile.bio
         }}<span class="caret" aria-hidden="true">▍</span>
@@ -121,6 +123,15 @@ h1 {
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.name-zh {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: var(--text-2);
 }
 
 .signature {

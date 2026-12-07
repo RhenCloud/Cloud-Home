@@ -50,3 +50,4 @@ plan/
 
 # wrangler 本地预览缓存
 .wrangler/
+public/fonts/og/Noto Sans SC OG-400.ttf

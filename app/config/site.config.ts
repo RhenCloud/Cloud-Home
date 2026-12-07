@@ -8,10 +8,10 @@ import type {
 } from "~/types/site";
 
 export const siteMeta = {
-  title: "RhenCloud",
-  description: "RhenCloud的个人主页，分享技术、生活、兴趣。",
-  keywords: ["Technology", "Blog", "Development", "Programming"],
-  author: "RhenCloud",
+  title: "泠云的幻想乡",
+  description: "泠云（RhenCloud）的个人主页，分享技术、生活、兴趣。",
+  keywords: ["泠云", "RhenCloud", "Technology", "Blog", "Development", "Programming"],
+  author: "泠云（RhenCloud）",
   url: "https://rhen.cloud",
   favicon: "/favicon.svg", // public/favicon.svg
   startDate: "2025-12-06",
