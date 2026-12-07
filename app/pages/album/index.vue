@@ -46,14 +46,15 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { definePageMeta, useFetch, useHead } from "#imports";
+import { definePageMeta, useFetch } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import type { AlbumSummary } from "~/types/gallery";
 import { placeholderCss } from "~/utils/gallery";
 
 definePageMeta({ layout: "wide" });
-useHead({
+usePageSeo({
   title: "相册",
-  meta: [{ name: "description", content: "RhenCloud 的相册。" }],
+  description: "RhenCloud 的相册。",
 });
 
 const { data, error, refresh } = await useFetch<AlbumSummary[]>("/api/gallery", {

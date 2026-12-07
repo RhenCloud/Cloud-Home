@@ -48,14 +48,15 @@
 </template>
 
 <script setup lang="ts">
-import { definePageMeta, useHead } from "#imports";
+import { definePageMeta } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import CommentSection from "~/components/CommentSection.vue";
 import { siteConfig } from "~/config";
 
 definePageMeta({ layout: "aside" });
-useHead({
+usePageSeo({
   title: "留言",
-  meta: [{ name: "description", content: "给 RhenCloud 留言：打个招呼、提建议或报 bug。" }],
+  description: "给 RhenCloud 留言：打个招呼、提建议或报 bug。",
 });
 
 const { comments } = siteConfig;

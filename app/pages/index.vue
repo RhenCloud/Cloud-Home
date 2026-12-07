@@ -12,10 +12,17 @@
 </template>
 
 <script setup lang="ts">
-import { definePageMeta } from "#imports";
+import { definePageMeta, useHead } from "#imports";
 import StatusMini from "~/components/status/StatusMini.vue";
+import { siteConfig } from "~/config";
 
 definePageMeta({
   layout: "aside",
+});
+
+// 首页不套「%s · 站名」模板，否则会变成「RhenCloud · RhenCloud」
+useHead({
+  title: `${siteConfig.siteMeta.title} · ${siteConfig.profile.bio}`,
+  titleTemplate: "%s",
 });
 </script>

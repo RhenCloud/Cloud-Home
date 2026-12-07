@@ -64,7 +64,8 @@
 
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
-import { definePageMeta, useHead } from "#imports";
+import { definePageMeta } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import CommentSection from "~/components/CommentSection.vue";
 import CopyButton from "~/components/CopyButton.vue";
 import FriendApplyDialog from "~/components/FriendApplyDialog.vue";
@@ -72,9 +73,9 @@ import ItemCard from "~/components/ItemCard.vue";
 import { siteConfig } from "~/config";
 
 definePageMeta({ layout: "wide" });
-useHead({
+usePageSeo({
   title: "友链",
-  meta: [{ name: "description", content: "RhenCloud 的朋友们，以及申请友链的方式。" }],
+  description: "RhenCloud 的朋友们，以及申请友链的方式。",
 });
 
 const apply = useTemplateRef<InstanceType<typeof FriendApplyDialog>>("apply");

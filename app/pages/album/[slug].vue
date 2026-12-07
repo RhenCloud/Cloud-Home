@@ -32,7 +32,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { createError, definePageMeta, useFetch, useHead, useRoute } from "#imports";
+import { createError, definePageMeta, useFetch, useRoute } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import JustifiedGallery from "~/components/gallery/JustifiedGallery.vue";
 import type { AlbumDetail } from "~/types/gallery";
 import { formatDate } from "~/utils/format";
@@ -53,8 +54,8 @@ if (error.value) {
   });
 }
 
-useHead({
+usePageSeo({
   title: () => data.value?.album.title ?? "相册",
-  meta: [{ name: "description", content: () => data.value?.album.description ?? "相册" }],
+  description: () => data.value?.album.description ?? "相册",
 });
 </script>

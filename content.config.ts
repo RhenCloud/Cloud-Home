@@ -23,7 +23,15 @@ export default defineContentConfig({
         image: z.string().optional(),
         alt: z.string().optional(),
         robots: defineRobotsSchema(),
-        sitemap: defineSitemapSchema(),
+        // 未发布的文章不会被预渲染（线上 404），不能进 sitemap；lastmod 取更新日期或发布日期
+        sitemap: defineSitemapSchema({
+          name: "content",
+          filter: (entry) => entry.published === true,
+          onUrl: (url, entry) => {
+            const updated = entry.updatedDate ?? entry.date;
+            if (updated) url.lastmod = updated;
+          },
+        }),
         ogImage: defineOgImageSchema(),
         schemaOrg: defineSchemaOrgSchema(),
       }),

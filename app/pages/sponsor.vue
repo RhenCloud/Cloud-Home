@@ -91,16 +91,17 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { definePageMeta, useHead } from "#imports";
+import { definePageMeta } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import CopyButton from "~/components/CopyButton.vue";
 import QrCode from "~/components/QrCode.vue";
 import { siteConfig } from "~/config";
 import type { SponsorChannel } from "~/types/site";
 
 definePageMeta({ layout: "wide" });
-useHead({
+usePageSeo({
   title: "赞助",
-  meta: [{ name: "description", content: "支持 RhenCloud：扫码、链接或加密货币。" }],
+  description: "支持 RhenCloud：扫码、链接或加密货币。",
 });
 
 type Of<T extends SponsorChannel["type"]> = Extract<SponsorChannel, { type: T }>;

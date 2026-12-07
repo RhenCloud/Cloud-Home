@@ -33,15 +33,16 @@
 </template>
 
 <script setup lang="ts">
-import { definePageMeta, useHead } from "#imports";
+import { definePageMeta } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import ItemCard from "~/components/ItemCard.vue";
 import { siteConfig } from "~/config";
 import { describeLink } from "~/utils/link";
 
 definePageMeta({ layout: "wide" });
-useHead({
+usePageSeo({
   title: "网站",
-  meta: [{ name: "description", content: "RhenCloud 部署并运行中的站点。" }],
+  description: "RhenCloud 部署并运行中的站点。",
 });
 
 const sites = siteConfig.sites.map((s) => {

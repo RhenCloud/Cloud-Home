@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { definePageMeta, useHead } from "#imports";
+import { definePageMeta } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import BlogAside from "~/components/blog/BlogAside.vue";
 import { useBlogPosts, type PostSummary } from "~/composables/use-blog-posts";
 
 definePageMeta({ layout: "aside" });
-useHead({
+usePageSeo({
   title: "博客",
-  meta: [{ name: "description", content: "所有已发布的文章，按年份归档。" }],
+  description: "所有已发布的文章，按年份归档。",
 });
 
 const { posts, error } = await useBlogPosts();

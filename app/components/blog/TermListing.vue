@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { createError, useHead } from "#imports";
+import { createError } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import BlogAside from "~/components/blog/BlogAside.vue";
 import { useBlogPosts } from "~/composables/use-blog-posts";
 import { TERM_LABEL, countTerms, termPath, termSlug, type TermKind } from "~/utils/taxonomy";
@@ -29,17 +30,12 @@ const list = computed(() =>
 const label = TERM_LABEL[props.kind];
 const other: TermKind = props.kind === "tags" ? "categories" : "tags";
 
-useHead({
+usePageSeo({
   title: () => (current.value ? `${label}：${current.value.name}` : label),
-  meta: [
-    {
-      name: "description",
-      content: () =>
-        current.value
-          ? `「${current.value.name}」${label}下的 ${current.value.count} 篇文章。`
-          : `按${label}浏览全部文章。`,
-    },
-  ],
+  description: () =>
+    current.value
+      ? `「${current.value.name}」${label}下的 ${current.value.count} 篇文章。`
+      : `按${label}浏览全部文章。`,
 });
 </script>
 

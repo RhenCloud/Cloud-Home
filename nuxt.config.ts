@@ -79,7 +79,19 @@ export default defineNuxtConfig({
     ],
   },
 
+  // 结构化数据：站点身份是个人（文章作者、WebSite.publisher 都指向这里）
+  schemaOrg: {
+    identity: {
+      type: "Person",
+      name: siteConfig.siteMeta.author,
+      url: siteConfig.siteMeta.url,
+      image: `${siteConfig.siteMeta.url}${siteConfig.profile.avatar}`,
+      sameAs: siteConfig.socialLinks.map((l) => l.url).filter((u) => u.startsWith("https://")),
+    },
+  },
+
   ogImage: {
+    // 全站默认分享图在 app/app.vue 里用 defineOgImage("Cloud") 声明，模板见 app/components/OgImage/Cloud.takumi.vue
     security: {
       // 仅从环境变量读取；未配置时由 nuxt-og-image 自行生成（不落仓库明文）
       secret: process.env.NUXT_OG_IMAGE_SECRET || undefined,
@@ -143,6 +155,12 @@ export default defineNuxtConfig({
     "/tags/**": { prerender: true },
     "/categories/**": { prerender: true },
     "/rss.xml": { prerender: true },
+    // robots.txt / sitemap.xml 预渲染成静态文件：线上 CDN 不会把这两个路径转给服务端（之前 robots.txt 404）
+    "/robots.txt": { prerender: true },
+    // 实时数据 / 评论框，几乎没有可索引的正文：noindex，并自动从 sitemap 排除
+    "/status": { robots: false },
+    "/comments": { robots: false },
+    "/sitemap.xml": { prerender: true },
     // giscus iframe 跨域加载自定义主题与字体；线上静态资源由 public/_headers 负责，这里管 dev / node 预设
     "/css/giscus/**": { headers: { "access-control-allow-origin": "*" } },
     "/fonts/maple/**": { headers: { "access-control-allow-origin": "*" } },
@@ -156,6 +174,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      htmlAttrs: { lang: siteConfig.siteMeta.lang },
       charset: "utf-8",
       viewport: "width=device-width,initial-scale=1,maximum-scale=5",
       title: siteConfig.siteMeta.title,
@@ -179,23 +198,19 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: "author", content: siteConfig.siteMeta.author },
-        { name: "language", content: "zh-CN" },
         { name: "description", content: siteConfig.siteMeta.description },
       ],
       link: [
         // Maple Mono CN 分片字体：拉丁子集预载，其余按 unicode-range 按需加载
         ...mapleFontLinks,
         { rel: "icon", href: siteConfig.siteMeta.favicon, type: "image/svg+xml" },
-        { rel: "canonical", href: siteConfig.siteMeta.url },
-        { rel: "alternate", hreflang: siteConfig.siteMeta.lang, href: siteConfig.siteMeta.url },
+        // canonical 由 @nuxtjs/seo 按页面自动生成；这里写死首页会让所有页面都指向首页
         {
           rel: "alternate",
           type: "application/rss+xml",
           title: siteConfig.siteMeta.title,
           href: `${siteConfig.siteMeta.url}/rss.xml`,
         },
-        { rel: "dns-prefetch", href: siteConfig.siteMeta.url },
-        { rel: "preconnect", href: siteConfig.siteMeta.url },
       ],
     },
     pageTransition: { name: "page", mode: "out-in" },
@@ -217,6 +232,9 @@ export default defineNuxtConfig({
     name: siteConfig.siteMeta.title,
     description: siteConfig.siteMeta.description,
     author: siteConfig.siteMeta.author,
+    defaultLocale: siteConfig.siteMeta.lang,
+    // 首页标题不再是「RhenCloud - RhenCloud」
+    titleSeparator: "·",
   },
 
   runtimeConfig: {

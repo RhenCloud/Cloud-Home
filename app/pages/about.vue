@@ -61,7 +61,8 @@
 </template>
 
 <script setup lang="ts">
-import { definePageMeta, queryCollection, useAsyncData, useHead } from "#imports";
+import { definePageMeta, queryCollection, useAsyncData } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import ItemCard from "~/components/ItemCard.vue";
 import MinecraftCard from "~/components/MinecraftCard.vue";
 import PgpCard from "~/components/PgpCard.vue";
@@ -69,11 +70,9 @@ import SocialCard from "~/components/SocialCard.vue";
 import { siteConfig } from "~/config";
 
 definePageMeta({ layout: "aside" });
-useHead({
+usePageSeo({
   title: "关于",
-  meta: [
-    { name: "description", content: `关于 ${siteConfig.profile.name}：${siteConfig.profile.bio}` },
-  ],
+  description: `关于 ${siteConfig.profile.name}：${siteConfig.profile.bio}`,
 });
 
 const { profile, about, skills, thanks } = siteConfig;

@@ -38,15 +38,16 @@
 </template>
 
 <script setup lang="ts">
-import { definePageMeta, useHead } from "#imports";
+import { definePageMeta } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import ItemCard from "~/components/ItemCard.vue";
 import { siteConfig } from "~/config";
 import { describeLink } from "~/utils/link";
 
 definePageMeta({ layout: "wide" });
-useHead({
+usePageSeo({
   title: "项目",
-  meta: [{ name: "description", content: "RhenCloud 写过和正在维护的项目。" }],
+  description: "RhenCloud 写过和正在维护的项目。",
 });
 
 const projects = siteConfig.projects.map((p) => ({ ...p, link: describeLink(p.url) }));

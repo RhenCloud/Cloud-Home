@@ -2,13 +2,18 @@
 import { computed } from "vue";
 import {
   createError,
+  defineArticle,
+  defineOgImage,
   definePageMeta,
   queryCollection,
   useAsyncData,
   useHead,
   useRoute,
+  useSchemaOrg,
+  useSeoMeta,
 } from "#imports";
 import CommentSection from "~/components/CommentSection.vue";
+import { OG_AVATAR } from "~/composables/use-page-seo";
 import { siteConfig } from "~/config";
 import { formatDate } from "~/utils/format";
 import { flattenToc, readingStats } from "~/utils/post";
@@ -53,13 +58,47 @@ const toc = computed(() => flattenToc(post.value?.body?.toc?.links ?? []));
 const permalink = computed(() => `${siteConfig.siteMeta.url}${route.path}`);
 const wordsText = computed(() => stats.value.words.toLocaleString("en-US"));
 
-useHead({
-  title,
-  meta: [
-    { name: "description", content: description },
-    { name: "author", content: siteConfig.siteMeta.author },
-  ],
-  link: [{ rel: "canonical", href: permalink }],
+// canonical / og:url 由 @nuxtjs/seo 按路径生成，这里只补文章特有的信息
+useHead({ title });
+useSeoMeta({
+  description,
+  author: siteConfig.siteMeta.author,
+  ogType: "article",
+  articleAuthor: [siteConfig.siteMeta.author],
+  articlePublishedTime: () =>
+    post.value?.date ? new Date(post.value.date).toISOString() : undefined,
+  articleModifiedTime: () => {
+    const d = post.value?.updatedDate ?? post.value?.date;
+    return d ? new Date(d).toISOString() : undefined;
+  },
+  articleSection: category,
+  articleTag: tags,
+});
+
+// BlogPosting 结构化数据：搜索结果可显示发布日期与作者
+useSchemaOrg([
+  defineArticle({
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: () => post.value?.date,
+    dateModified: () => post.value?.updatedDate ?? post.value?.date,
+    // 数组字段的类型不收 ref / getter；文章数据在上面已 await 拿到（且每篇单独预渲染），直接取值
+    keywords: [...tags.value],
+    articleSection: category.value ? [category.value] : [],
+    wordCount: () => stats.value.words,
+    inLanguage: siteConfig.siteMeta.lang,
+    image: () => post.value?.image,
+  }),
+]);
+
+defineOgImage("Cloud", {
+  title: title.value,
+  description: description.value,
+  eyebrow: category.value ? `博客 · ${category.value}` : "博客",
+  meta: [date.value, `约 ${stats.value.minutes} 分钟`].filter(Boolean).join(" · "),
+  siteName: siteConfig.siteMeta.title,
+  avatar: OG_AVATAR,
 });
 </script>
 

@@ -34,7 +34,8 @@
 
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { definePageMeta, refreshNuxtData, useHead } from "#imports";
+import { definePageMeta, refreshNuxtData } from "#imports";
+import { usePageSeo } from "~/composables/use-page-seo";
 import StatusCoding from "~/components/status/StatusCoding.vue";
 import StatusDiscord from "~/components/status/StatusDiscord.vue";
 import StatusGithub from "~/components/status/StatusGithub.vue";
@@ -46,11 +47,9 @@ import { siteConfig } from "~/config";
 import type { StatusModuleId } from "~/types/site";
 
 definePageMeta({ layout: "dashboard" });
-useHead({
+usePageSeo({
   title: "状态",
-  meta: [
-    { name: "description", content: "此刻的 RhenCloud：在线状态、正在听的歌、写代码的时长。" },
-  ],
+  description: "此刻的 RhenCloud：在线状态、正在听的歌、写代码的时长。",
 });
 
 const COMPONENTS: Record<StatusModuleId, Component> = {
