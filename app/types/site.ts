@@ -54,6 +54,9 @@ export interface SkillGroup {
 /** 关于页「致谢」。 */
 export type ThanksEntry = { name: string; url: string; desc: string };
 
+/** Minecraft 皮肤展示：正版用户名，皮肤与 Mojang 披风由服务端从 Mojang 拉取。 */
+export type MinecraftConfig = { username: string };
+
 export interface GithubConfig {
   username: string;
 }
@@ -218,6 +221,7 @@ export interface SiteConfig {
   skills: SkillGroup[];
   thanks: ThanksEntry[];
   github: GithubConfig;
+  minecraft: MinecraftConfig;
   siteMeta: SiteMetaConfig;
   music: MusicConfig;
   umami: UmamiConfig;

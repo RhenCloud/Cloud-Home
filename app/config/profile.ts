@@ -1,6 +1,7 @@
 import type {
   AboutItem,
   GithubConfig,
+  MinecraftConfig,
   ProfileConfig,
   SkillGroup,
   SocialLink,
@@ -140,3 +141,7 @@ export const thanks = [
 export const github = {
   username: "RhenCloud",
 } satisfies GithubConfig;
+
+export const minecraft = {
+  username: "RhenCloud",
+} satisfies MinecraftConfig;

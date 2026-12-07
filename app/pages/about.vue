@@ -53,6 +53,7 @@
     </section>
 
     <template #aside>
+      <MinecraftCard />
       <SocialCard />
       <PgpCard />
     </template>
@@ -62,6 +63,7 @@
 <script setup lang="ts">
 import { definePageMeta, queryCollection, useAsyncData, useHead } from "#imports";
 import ItemCard from "~/components/ItemCard.vue";
+import MinecraftCard from "~/components/MinecraftCard.vue";
 import PgpCard from "~/components/PgpCard.vue";
 import SocialCard from "~/components/SocialCard.vue";
 import { siteConfig } from "~/config";

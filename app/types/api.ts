@@ -91,6 +91,18 @@ export type GithubContributions = {
   profileUrl: string;
 };
 
+/* ---------------- /api/minecraft ---------------- */
+
+export type MinecraftSkin = {
+  name: string;
+  uuid: string;
+  /** https 皮肤贴图（textures.minecraft.net，允许跨域） */
+  skin: string;
+  model: "default" | "slim";
+  /** Mojang 官方披风，没有时为 null */
+  cape: string | null;
+};
+
 /* ---------------- /api/music/*（RailPlayer） ---------------- */
 
 export type MusicTrack = {
