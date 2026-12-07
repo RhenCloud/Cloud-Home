@@ -111,4 +111,16 @@ export const friends = [
     url: "https://8526.nl",
     avatar: "https://8526.nl/avatar.png",
   },
+  {
+    name: "wyf9's Blog",
+    url: "https://wyf9.top",
+    desc: "什么都有的个人 blog?",
+    avatar: "https://wyf9.top/favicon.png",
+  },
+  {
+    name: "Kuriyona's Space",
+    url: "https://kuriyona.com",
+    desc: "一个可爱的女孩子，18 岁中国准大学生，宅，亚二次元，MtF 和兴趣使然的开发者",
+    avatar: "https://r2.kuriyona.com/img/avatar/Avatar_256.png",
+  },
 ] satisfies FriendEntry[];
