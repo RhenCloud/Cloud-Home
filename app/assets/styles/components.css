@@ -61,7 +61,7 @@
     align-items: center;
     gap: var(--sp-2);
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: 400;
     color: var(--text-2);
     margin-bottom: var(--sp-3);
     line-height: 1.4;
@@ -84,7 +84,7 @@
 
   .card-title {
     font-size: var(--fs-lg);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.5;
     transition: color var(--dur) var(--ease);
   }

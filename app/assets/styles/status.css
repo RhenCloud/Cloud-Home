@@ -152,7 +152,7 @@
 
   .activity .t {
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.4;
   }
 
@@ -196,7 +196,7 @@
   }
 
   .now .when.playing {
-    font-weight: 500;
+    font-weight: 400;
     color: var(--accent);
   }
 
@@ -419,7 +419,7 @@
   .bar-chart .bar-col:hover .bar-label {
     visibility: visible;
     color: var(--text);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .bar-col.current .bar {
@@ -441,7 +441,7 @@
 
   .bar-col.current .bar-label {
     color: var(--accent);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   /* 按月 12 根柱子较窄：只给当前月显示数值，其余悬停看 title */

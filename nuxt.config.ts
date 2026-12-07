@@ -16,9 +16,15 @@ const mapleFontLinks = [
     crossorigin: "anonymous" as const,
     href: `/fonts/maple/400/${MAPLE_LATIN_400}.woff2`,
   },
-  ...[400, 500, 700].map((w) => ({
+  // 只用 400 / 700 两个字重：每多一个字重就多一整套中文分片，首屏会多十几次字体加载与重排。
+  // result.css 各 ~170KB（未压缩），不阻塞首屏：以 media=print 下载，由 font-ready 插件切成 all
+  // （不用内联 onload：hydration 时 unhead 会把 media 重新写回 print）。
+  // 首屏本来就先用系统等宽字体，延后这两个样式表不会造成字体闪烁。
+  ...[400, 700].map((w) => ({
     rel: "stylesheet" as const,
     href: `/fonts/maple/${w}/result.css`,
+    media: "print",
+    "data-maple": "",
   })),
 ];
 
@@ -200,6 +206,11 @@ export default defineNuxtConfig({
         {
           innerHTML:
             'var d=document.documentElement;try{d.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.palette=localStorage.getItem("palette")==="sakura"?"sakura":"sky"}catch(e){d.dataset.theme="light";d.dataset.palette="sky"}',
+        },
+        // 字体分片批量切换：会话内首次访问先用系统等宽字体，由 font-ready 插件下载完后一次切回（避免逐片重排）
+        {
+          innerHTML:
+            'try{if(!sessionStorage.getItem("fonts")&&document.fonts&&document.fonts.load)document.documentElement.classList.add("fonts-loading")}catch(e){}',
         },
         // 首屏浮现：直接打开首页、且本次会话第一次时才播放（DESIGN §5），1.2s 后撤掉 .intro
         {

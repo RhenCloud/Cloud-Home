@@ -68,7 +68,7 @@
   }
 
   .copyright strong {
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .copyright a:hover {
@@ -256,7 +256,7 @@
 
   .prose th {
     background: var(--surface-2);
-    font-weight: 500;
+    font-weight: 700;
   }
 
   /* ---------- 图片与放大 ---------- */
@@ -436,7 +436,7 @@
 
   .toc li a[aria-current] {
     color: var(--primary);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .toc-foot {
@@ -481,7 +481,7 @@
     align-items: center;
     gap: var(--sp-2);
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: 400;
     cursor: pointer;
   }
 

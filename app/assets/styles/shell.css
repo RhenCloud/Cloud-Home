@@ -152,7 +152,7 @@
   .rail-item.is-active {
     background: var(--primary-soft);
     color: var(--primary);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .rail-group {
@@ -318,7 +318,7 @@
   .sheet-title {
     margin: var(--sp-4) 0 var(--sp-2);
     font-size: var(--fs-xs);
-    font-weight: 500;
+    font-weight: 700;
     color: var(--text-3);
   }
 

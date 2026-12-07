@@ -169,7 +169,7 @@ const facts = [
 
 .skill-row h3 {
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text-2);
 }
 

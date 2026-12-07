@@ -11,6 +11,8 @@
   --h-accent: 352;
 
   --font: "Maple Mono CN", "Maple Mono NF CN", ui-monospace, "Noto Sans Mono CJK SC", monospace;
+  /* 字体分片下载期间的回退栈（见 app/plugins/font-ready.client.ts），去掉 Maple 避免逐片重排 */
+  --font-fallback: ui-monospace, "Noto Sans Mono CJK SC", "SF Mono", Menlo, Consolas, monospace;
   --fs-xs: 12px;
   --fs-sm: 13.5px;
   --fs-base: 15px;

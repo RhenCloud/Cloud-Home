@@ -76,7 +76,7 @@ a.github-card:hover {
 }
 
 .github-card-head strong {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .github-card-head span {

@@ -349,7 +349,7 @@
 
   .mp-list button[aria-current] {
     color: var(--primary);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .mp-list .n,

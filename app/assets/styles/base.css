@@ -25,6 +25,15 @@
     min-height: 100vh;
   }
 
+  /*
+   * 会话内首次访问：Maple 分片在后台批量下载，期间用系统等宽字体，下载完一次性切换（app/plugins/font-ready.client.ts）。
+   * 只改 font-family：个别组件在 scoped 样式里写了 font: inherit，这里必须压过它们，所以用 !important。
+   */
+  html.fonts-loading body,
+  html.fonts-loading body * {
+    font-family: var(--font-fallback) !important;
+  }
+
   /* 底纹：云纹 + λ（§4.1） */
   body::before {
     content: "";
