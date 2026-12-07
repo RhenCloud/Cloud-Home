@@ -10,20 +10,12 @@ import tailwindcss from "@tailwindcss/vite";
 assertSiteConfig(siteConfig);
 
 // cn-font-split 产物：每个字重一份 result.css + 若干 ≤100KB 的 woff2 分片。
-// 拉丁分片文件名随字体内容哈希变化，重新切片后需同步更新。
-const MAPLE_LATIN_400 = "8b4e135b0d2edb4c318e162b565508b1c3d605854c5a53b3358a199b4a5d18a6";
+// 只用 400 / 700 两个字重：每多一个字重就多一整套中文分片。
+// 站内文字由 public/fonts/maple-site 的子集负责（scripts/site-font.ts 生成），分片只给动态内容兜底。
+// result.css 以 media=print 引入：不阻塞首屏，@font-face 规则也不生效，只当作分片清单，
+// 由 app/plugins/font-ready.client.ts 读取后与子集一起用 JS 启用。
+// 不预载任何字体：首屏先用系统等宽字体，预载只会在手机上和首屏大图、CSS 抢带宽。
 const mapleFontLinks = [
-  {
-    rel: "preload" as const,
-    as: "font" as const,
-    type: "font/woff2",
-    crossorigin: "anonymous" as const,
-    href: `/fonts/maple/400/${MAPLE_LATIN_400}.woff2`,
-  },
-  // 只用 400 / 700 两个字重：每多一个字重就多一整套中文分片，首屏会多十几次字体加载与重排。
-  // result.css 各 ~170KB（未压缩），不阻塞首屏：以 media=print 下载，由 font-ready 插件切成 all
-  // （不用内联 onload：hydration 时 unhead 会把 media 重新写回 print）。
-  // 首屏本来就先用系统等宽字体，延后这两个样式表不会造成字体闪烁。
   ...[400, 700].map((w) => ({
     rel: "stylesheet" as const,
     href: `/fonts/maple/${w}/result.css`,

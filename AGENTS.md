@@ -29,6 +29,7 @@ bun run check   # lint + format:check + typecheck + build 全链
 - 本仓库 `bun run check` / CI 用默认 preset 构建，**不等于** Cloudflare 环境。改动服务端代码、依赖或构建配置后，用 `NITRO_PRESET=cloudflare-pages bun run build` 验证，再用 `bunx wrangler pages dev dist --compatibility-flags nodejs_compat` 跑一遍。已踩过的坑：
   - og-image 在 CF 下走 takumi wasm，必须保留 `@takumi-rs/wasm`（与 `@takumi-rs/core` 同版本锁定）。
   - OG 图字体只能用 `public/fonts/og` 的子集（`scripts/og-font.ts` 在 prebuild 生成）；换回完整 Noto Sans SC 会让构建峰值内存到 ~27GB，CF 构建机 OOM。
+- 站点字体：字体栈第一位是 `public/fonts/maple-site` 的子集（`scripts/site-font.ts` 在 prebuild / predev 生成，收录站内源码与文章里的全部字），`public/fonts/maple` 的分片只给动态内容兜底；字体由 `app/plugins/font-ready.client.ts` 用 JS 加载、一次性启用。不要把分片改回 CSS 直接引用，也不要给首页横幅所在卡片加淡入动画：都会让手机上 TBT / LCP 明显变差。构建机没有源字体时沿用已提交的子集，写了新文章后在本地构建一次并提交 `public/fonts/maple-site`。
   - `content.experimental.sqliteConnector` 必须是 `"native"`；默认的 better-sqlite3 会被打进 Worker，发布时报 `require is not defined`。
   - 服务端代码不要用 Node 专有 API（`Buffer` 等需 `nodejs_compat`），优先 Web 标准 API；进程内缓存（`server/utils/memo.ts`、`last-good.ts`）在 Worker 里每个实例各一份，只能当尽力而为。
 - 自动格式化使用 `bun run format`，修改代码后优先执行，保证 Prettier 与 Tailwind 排版一致。

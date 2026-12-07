@@ -10,8 +10,11 @@
   --h-primary: 232;
   --h-accent: 352;
 
-  --font: "Maple Mono CN", "Maple Mono NF CN", ui-monospace, "Noto Sans Mono CJK SC", monospace;
-  /* 字体分片下载期间的回退栈（见 app/plugins/font-ready.client.ts），去掉 Maple 避免逐片重排 */
+  /* Maple Site：站内文字的子集（一个字重一个文件）；Maple Mono CN：按需加载的分片，给动态内容兜底 */
+  --font:
+    "Maple Site", "Maple Mono CN", "Maple Mono NF CN", ui-monospace, "Noto Sans Mono CJK SC",
+    monospace;
+  /* 字体下载期间的回退栈（见 app/plugins/font-ready.client.ts） */
   --font-fallback: ui-monospace, "Noto Sans Mono CJK SC", "SF Mono", Menlo, Consolas, monospace;
   --fs-xs: 12px;
   --fs-sm: 13.5px;

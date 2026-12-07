@@ -1,59 +1,95 @@
 import { defineNuxtPlugin } from "#app";
 
 /**
- * Maple Mono CN 字体的异步启用与分片批量切换。
+ * Maple Mono CN 字体：站点子集优先，分片兜底，一次性启用。
  *
- * 1. 不阻塞首屏：nuxt.config 里的 result.css 以 media=print 下载（不参与渲染）。这里另建
- *    media=all 的 <link>（命中缓存）真正启用 @font-face。不直接改原 link 的 media：
- *    它归 unhead 管，hydration 时会被写回 print。
- * 2. 避免逐片重排：Maple 按 unicode-range 切成两百多个分片，首页用到几十个，font-display: swap
- *    下每片到达都会整页重排一次（实测单次可达 500ms）。会话内首次访问时，head 内联脚本在首帧前给
- *    html 加 .fonts-loading（base.css 里此时用系统等宽字体）；这里用 document.fonts.load
- *    把本页用到的分片一起下完，再移除 .fonts-loading，只重排一次。最多等 2.5s。
- *    同一会话后续访问分片已在缓存里，不再走这个流程。
+ * 1. 站点子集（public/fonts/maple-site/{400,700}.woff2，scripts/site-font.ts 构建时生成）：
+ *    站内源码与文章里出现过的全部字，每个字重一个文件、约 260KB。字体栈里排第一（"Maple Site"）。
+ * 2. 分片（public/fonts/maple/*，cn-font-split 切的两百多片）：只给子集里没有的字兜底，
+ *    比如评论、正在听的歌名这类动态内容，按需加载。
+ *    以前首页要几十个分片，浏览器每用一个新分片都有一次性开销，切换字体那一帧在手机上要卡 1–2 秒；
+ *    现在首页的字都在子集里，只有两个字体文件。
+ *
+ * 加载方式：
+ * - 分片清单来自 media=print 引入的 result.css（规则不生效，只读），这里转成 JS 的 FontFace。
+ * - 会话内首次访问时，head 内联脚本在首帧前给 html 加 .fonts-loading（此时用系统等宽字体）。
+ *   等页面 load（图片到齐）后再下载两个子集文件：手机上不和首屏大图抢带宽。下载期间字体没加入页面，
+ *   不触发重排；到齐后在同一个任务里把子集与分片清单一起加入 document.fonts、移除 .fonts-loading，
+ *   整页只重排一次（只有两个字体文件，这次重排很便宜）。
+ * - 等 load 最多 3s，下载最多再等 2.5s，超时直接启用。同一会话后续页面字体已在缓存里，直接启用。
  */
-const FAMILY = '"Maple Mono CN"';
-const TIMEOUT_MS = 2500;
+const SHARD_FAMILY = "Maple Mono CN";
+const SITE_FAMILY = "Maple Site";
+const SITE_FILES = [
+  ["400", "/fonts/maple-site/400.woff2"],
+  ["700", "/fonts/maple-site/700.woff2"],
+] as const;
+const LOAD_TIMEOUT_MS = 2500;
+const WAIT_PAGE_LOAD_MS = 3000;
 
-/** 为每个 print 预载的 result.css 建一个生效的副本，全部 load 后 resolve */
-function enableSheets(): Promise<unknown> {
-  const sources = document.querySelectorAll<HTMLLinkElement>("link[data-maple]");
-  return Promise.all(
-    [...sources].map(
-      (src) =>
-        new Promise((resolve) => {
-          const link = document.createElement("link");
-          link.rel = "stylesheet";
-          link.href = src.href;
-          link.addEventListener("load", resolve, { once: true });
-          link.addEventListener("error", resolve, { once: true });
-          src.after(link);
-        })
-    )
-  );
+/** 页面 load（图片等都到齐）或等到上限，哪个先到算哪个 */
+function afterPageLoad(): Promise<void> {
+  if (document.readyState === "complete") return Promise.resolve();
+  return new Promise((resolve) => {
+    window.addEventListener("load", () => resolve(), { once: true });
+    setTimeout(resolve, WAIT_PAGE_LOAD_MS);
+  });
 }
 
-/** 本页实际用到的文字；粗体单独收集，只为这些字载 700 分片（否则会为整页每个字多下一遍） */
-function collectText(): { regular: string; bold: string } {
-  const regular = document.body.innerText || "";
-  let bold = "";
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const el = n.parentElement;
-    if (el && Number(getComputedStyle(el).fontWeight) >= 600) bold += n.textContent ?? "";
-  }
-  return { regular, bold };
+/** 等 media=print 的 result.css 下载完（只读规则，不让它生效） */
+function sheetOf(link: HTMLLinkElement): Promise<CSSStyleSheet | null> {
+  if (link.sheet) return Promise.resolve(link.sheet);
+  return new Promise((resolve) => {
+    link.addEventListener("load", () => resolve(link.sheet), { once: true });
+    link.addEventListener("error", () => resolve(null), { once: true });
+  });
+}
+
+/** 把 result.css 里的 @font-face 规则转成（尚未加入页面的）FontFace */
+async function readShards(): Promise<FontFace[]> {
+  const links = [...document.querySelectorAll<HTMLLinkElement>("link[data-maple]")];
+  const sheets = await Promise.all(links.map(sheetOf));
+  const out: FontFace[] = [];
+  sheets.forEach((sheet, i) => {
+    const base = links[i]?.href ?? location.href;
+    for (const rule of sheet ? [...sheet.cssRules] : []) {
+      if (!(rule instanceof CSSFontFaceRule)) continue;
+      const s = rule.style;
+      // FontFace 构造参数里的相对地址按页面地址解析，这里先按样式表地址转成绝对地址
+      const src = s
+        .getPropertyValue("src")
+        .replace(
+          /url\((["']?)([^"')]+)\1\)/g,
+          (_m, _q, u: string) => `url("${new URL(u, base).href}")`
+        );
+      out.push(
+        new FontFace(SHARD_FAMILY, src, {
+          weight: s.getPropertyValue("font-weight") || "400",
+          style: s.getPropertyValue("font-style") || "normal",
+          unicodeRange: s.getPropertyValue("unicode-range") || "U+0-10FFFF",
+          display: "swap",
+        })
+      );
+    }
+  });
+  return out;
 }
 
 export default defineNuxtPlugin(() => {
   const root = document.documentElement;
-  const sheets = enableSheets();
-  if (!root.classList.contains("fonts-loading")) return;
+  const waiting = root.classList.contains("fonts-loading");
+  const site = SITE_FILES.map(
+    ([weight, url]) =>
+      new FontFace(SITE_FAMILY, `url("${url}") format("woff2")`, { weight, display: "swap" })
+  );
 
+  let shards: FontFace[] = [];
   let done = false;
-  const reveal = (): void => {
+  /** 同一个任务里加入全部字体并切换：浏览器只在下一帧重排一次 */
+  const enable = (): void => {
     if (done) return;
     done = true;
+    for (const face of [...site, ...shards]) document.fonts.add(face);
     root.classList.remove("fonts-loading");
     try {
       sessionStorage.setItem("fonts", "1");
@@ -62,11 +98,21 @@ export default defineNuxtPlugin(() => {
     }
   };
 
-  void sheets.then(() => {
-    const { regular, bold } = collectText();
-    const loads = [document.fonts.load(`400 16px ${FAMILY}`, regular).catch(() => [])];
-    if (bold.trim()) loads.push(document.fonts.load(`700 16px ${FAMILY}`, bold).catch(() => []));
-    void Promise.all(loads).then(() => requestAnimationFrame(reveal));
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const shardsRead = readShards().then((list) => {
+    // 超时后才读到清单：单独补加（只在网络很慢时发生）
+    if (done) for (const face of list) document.fonts.add(face);
+    else shards = list;
   });
-  setTimeout(reveal, TIMEOUT_MS);
+  const siteLoaded = waiting
+    ? afterPageLoad().then(() => {
+        timer = setTimeout(enable, LOAD_TIMEOUT_MS);
+        return Promise.all(site.map((face) => face.load().catch(() => null)));
+      })
+    : Promise.resolve();
+
+  void Promise.all([shardsRead, siteLoaded]).then(() => {
+    clearTimeout(timer);
+    enable();
+  });
 });

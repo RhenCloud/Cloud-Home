@@ -9,9 +9,10 @@
   "type": "module",
   "scripts": {
     "og-font": "bun ./scripts/og-font.ts",
-    "predev": "bun ./scripts/og-font.ts",
+    "site-font": "bun ./scripts/site-font.ts",
+    "predev": "bun ./scripts/og-font.ts && bun ./scripts/site-font.ts",
     "dev": "nuxt dev",
-    "prebuild": "bun ./scripts/og-font.ts",
+    "prebuild": "bun ./scripts/og-font.ts && bun ./scripts/site-font.ts",
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

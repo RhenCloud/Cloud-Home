@@ -2,6 +2,11 @@
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
 
+# 站点字体子集：文件名固定、新文章里有新字时会变，不能永久缓存；一天后用 ETag 重新校验
+/fonts/maple-site/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+  Access-Control-Allow-Origin: *
+
 # giscus 评论 iframe（giscus.app）跨域加载自定义主题及其中引用的字体
 /css/giscus/*
   Access-Control-Allow-Origin: *

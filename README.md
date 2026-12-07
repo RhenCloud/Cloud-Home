@@ -61,6 +61,7 @@ server/
   routes/          rss.xml、search.json
 modules/           构建期模块（给文章图片补宽高）
 scripts/og-font.ts 生成 OG 图字体子集（prebuild 自动运行）
+scripts/site-font.ts 生成站点字体子集（prebuild / predev 自动运行）
 public/            静态资源（头像、字体、二维码、_headers）
 ```
 
@@ -98,6 +99,7 @@ image: https://example.com/cover.png # 可选，封面
 - `published: false` 的文章不会出现在列表、搜索、RSS、sitemap 中。
 - 图片宽高在构建时自动读取，不用手写；徽章 / 统计卡这类不需要点击放大的图写成 `![alt](src){.badge}`。
 - 分享图里的中文字体是子集，构建前会按文章标题自动重新生成。
+- 网站正文字体也是子集（`public/fonts/maple-site`，收录全站用到的字）。本地构建时会自动更新，需要本机装有 Maple Mono NF CN（或用 `MAPLE_FONT_DIR` 指向字体目录）。Cloudflare 构建机上没有源字体，会沿用仓库里的子集，新文章里的新字暂时由字体分片补上；写完新文章后在本地跑一次 `bun run site-font` 并提交即可。
 
 ## 环境变量
 
