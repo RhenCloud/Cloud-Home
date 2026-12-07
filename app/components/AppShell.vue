@@ -13,8 +13,13 @@
       <FooterSection />
     </div>
     <AppTabBar />
+    <SearchDialog />
   </div>
 </template>
+
+<script setup lang="ts">
+import SearchDialog from "~/components/SearchDialog.vue";
+</script>
 
 <style scoped>
 .app-shell {

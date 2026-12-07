@@ -3,6 +3,16 @@
     <NuxtLink to="/" class="rail-logo" aria-label="回到首页">
       <img :src="profile.avatar" alt="" width="36" height="36" />
     </NuxtLink>
+    <button
+      type="button"
+      class="rail-search"
+      aria-label="搜索文章（Ctrl K）"
+      title="搜索（Ctrl K 或 /）"
+      aria-haspopup="dialog"
+      @click="searchOpen = true"
+    >
+      <Icon name="lucide:search" />
+    </button>
 
     <nav class="rail-nav" aria-label="主导航">
       <template v-for="item in items" :key="item.label">
@@ -54,10 +64,12 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "#imports";
 import { useNav, isNavGroup } from "~/composables/use-nav";
+import { useSearch } from "~/composables/use-search";
 import RailPlayer from "~/components/music/RailPlayer.vue";
 import { music, profile } from "~/config";
 
 const { items, isActive } = useNav();
+const { open: searchOpen } = useSearch();
 const route = useRoute();
 
 const openGroup = ref<string | null>(null);

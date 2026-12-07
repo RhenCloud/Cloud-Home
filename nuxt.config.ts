@@ -155,6 +155,7 @@ export default defineNuxtConfig({
     "/tags/**": { prerender: true },
     "/categories/**": { prerender: true },
     "/rss.xml": { prerender: true },
+    "/search.json": { prerender: true },
     // robots.txt / sitemap.xml 预渲染成静态文件：线上 CDN 不会把这两个路径转给服务端（之前 robots.txt 404）
     "/robots.txt": { prerender: true },
     // 实时数据 / 评论框，几乎没有可索引的正文：noindex，并自动从 sitemap 排除

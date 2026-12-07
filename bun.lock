@@ -18,6 +18,7 @@
         "@takumi-rs/core": "^2.3.0",
         "@takumi-rs/wasm": "2.3.0",
         "better-sqlite3": "^13.2.0",
+        "fuse.js": "7.5.0",
         "nodemailer": "^9.0.3",
         "nuxt": "^4.5.0",
         "skinview3d": "3.4.2",

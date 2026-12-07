@@ -91,6 +91,20 @@ export type GithubContributions = {
   profileUrl: string;
 };
 
+/* ---------------- /search.json（站内搜索） ---------------- */
+
+export type SearchDoc = {
+  path: string;
+  title: string;
+  description: string;
+  /** YYYY-MM-DD */
+  date: string;
+  tags: string[];
+  category: string | null;
+  /** 正文纯文本（不含代码块），截断到一定长度 */
+  body: string;
+};
+
 /* ---------------- /api/projects ---------------- */
 
 /** 以仓库地址为 key 的 GitHub 仓库信息；非 GitHub 或取不到的项目不在其中。 */

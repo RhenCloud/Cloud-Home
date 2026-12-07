@@ -35,12 +35,17 @@ function collectText(node: unknown, out: string[]): void {
   for (const child of node.slice(2)) collectText(child, out);
 }
 
-export function readingStats(body: unknown): ReadingStats {
+/** 正文纯文本（跳过代码块），供字数统计、搜索索引与 RSS 摘要使用。 */
+export function plainText(body: unknown): string {
   const value =
     body && typeof body === "object" && "value" in body ? (body as { value: unknown }).value : [];
   const parts: string[] = [];
   if (Array.isArray(value)) for (const node of value) collectText(node, parts);
-  const text = parts.join(" ");
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+
+export function readingStats(body: unknown): ReadingStats {
+  const text = plainText(body);
 
   const cjk = text.match(CJK)?.length ?? 0;
   const latin = text.replace(CJK, " ").match(LATIN_WORD)?.length ?? 0;

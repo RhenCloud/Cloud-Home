@@ -23,6 +23,10 @@
           @pointerdown="onDragStart"
         />
 
+        <button type="button" class="sheet-search" @click="openSearch">
+          <Icon name="lucide:search" />搜索文章…
+        </button>
+
         <div v-if="overflowLinks.length" class="sheet-grid">
           <NavEntry
             v-for="link in overflowLinks"
@@ -66,6 +70,7 @@ import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute } from "#imports";
 import MusicPanel from "~/components/music/MusicPanel.vue";
 import { useNav } from "~/composables/use-nav";
+import { useSearch } from "~/composables/use-search";
 import { music } from "~/config";
 
 /**
@@ -81,6 +86,13 @@ const panel = ref<HTMLElement | null>(null);
 
 const close = (): void => {
   open.value = false;
+};
+
+const search = useSearch();
+/** 先收起面板（恢复滚动与焦点），再打开搜索框 */
+const openSearch = (): void => {
+  close();
+  setTimeout(() => (search.open.value = true), 0);
 };
 
 const focusables = (): HTMLElement[] =>
