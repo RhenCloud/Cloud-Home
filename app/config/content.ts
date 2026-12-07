@@ -2,14 +2,9 @@ import type { FriendEntry, ProjectEntry, SiteEntry } from "~/types/site";
 
 export const sites = [
   {
-    name: "个人主页",
-    desc: "个人主页",
+    name: "个人主页 & 博客",
+    desc: "就是这里：主页、分享与记录",
     url: "https://rhen.cloud",
-  },
-  {
-    name: "我的博客",
-    desc: "分享与记录",
-    url: "https://blog.rhen.cloud",
   },
   {
     name: "来视奸我",
