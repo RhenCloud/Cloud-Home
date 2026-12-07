@@ -5,9 +5,9 @@
       <a
         v-for="link in links"
         :key="link.url"
+        v-tip="link.label"
         :href="link.url"
         :aria-label="link.label"
-        :title="link.label"
         :target="link.external ? '_blank' : undefined"
         :rel="link.external ? 'me noopener' : undefined"
       >

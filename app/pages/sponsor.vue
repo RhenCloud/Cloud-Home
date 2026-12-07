@@ -62,7 +62,7 @@
             <span class="coin"><Icon :name="c.icon" aria-hidden="true" /></span>
             <strong>{{ c.symbol }}</strong>
             <span v-if="c.network" class="tag tag--plain">{{ c.network }}</span>
-            <code class="ellipsis" :title="c.address">{{ shorten(c.address) }}</code>
+            <code v-tip="c.address" class="ellipsis" tabindex="0">{{ shorten(c.address) }}</code>
             <span class="acts">
               <button
                 type="button"

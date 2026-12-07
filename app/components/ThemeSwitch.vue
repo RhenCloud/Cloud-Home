@@ -1,11 +1,11 @@
 <template>
   <button
+    v-tip="'暗色主题'"
     type="button"
     class="switch"
     role="switch"
     :aria-checked="theme === 'dark'"
     aria-label="暗色主题"
-    title="暗色主题"
     @click="toggleTheme"
   >
     <Icon :name="theme === 'dark' ? 'lucide:moon' : 'lucide:sun'" class="icon" />

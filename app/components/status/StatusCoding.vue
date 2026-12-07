@@ -45,6 +45,13 @@ const chartLabel = computed(() =>
   (data.value?.bars ?? []).map((b) => `${b.key} ${formatHours(b.seconds)}`).join("，")
 );
 
+/** 环形图与图例联动：悬停任一边，另一边对应项一起高亮 */
+const hovered = ref<string | null>(null);
+const focus = computed(
+  () =>
+    data.value?.languages.find((l) => l.name === hovered.value) ?? data.value?.languages[0] ?? null
+);
+
 // 语言环形图单色系：按排名逐级变浅；Other 由样式统一置灰（DESIGN §8.10 不用品牌色）
 const shade = (i: number): number => Math.max(0.3, 1 - i * 0.15);
 
@@ -127,9 +134,9 @@ const donutLabel = computed(
         <div
           v-for="b in data.bars"
           :key="b.key"
+          v-tip="`${b.key} · ${formatHours(b.seconds)}`"
           class="bar-col"
           :class="{ current: b.current }"
-          :title="`${b.key} · ${formatHours(b.seconds)}`"
         >
           <span class="bar-val mono-num">{{ b.seconds ? barValue(b.seconds) : "" }}</span>
           <span class="bar" :style="{ height: `${(b.seconds / max) * 100}%` }" />
@@ -138,32 +145,41 @@ const donutLabel = computed(
       </div>
       <p class="chart-unit">单位：小时{{ data.range === "7d" ? " / 天（UTC）" : " / 月" }}</p>
 
-      <div v-if="data.languages.length" class="langs">
+      <div
+        v-if="data.languages.length"
+        class="langs"
+        :class="{ 'has-hover': hovered !== null }"
+        @pointerleave="hovered = null"
+      >
         <svg class="donut" viewBox="0 0 120 120" role="img" :aria-label="donutLabel">
           <circle class="donut-track" cx="60" cy="60" :r="R" />
           <circle
             v-for="seg in segments"
             :key="seg.name"
+            v-tip="`${seg.name} · ${formatHours(seg.seconds)} · ${Math.round(seg.percent)}%`"
             class="donut-seg"
-            :class="{ other: seg.name === 'Other' }"
+            :class="{ other: seg.name === 'Other', on: hovered === seg.name }"
             cx="60"
             cy="60"
             :r="R"
             :stroke-dasharray="`${seg.len} ${C - seg.len}`"
             :stroke-dashoffset="-seg.offset"
-            :style="{ opacity: seg.name === 'Other' ? undefined : seg.opacity }"
-          >
-            <title>
-              {{ seg.name }} · {{ formatHours(seg.seconds) }} · {{ Math.round(seg.percent) }}%
-            </title>
-          </circle>
-          <text x="60" y="56" class="donut-top">{{ data.languages[0]?.name }}</text>
+            :style="{ '--seg-o': seg.name === 'Other' ? undefined : seg.opacity }"
+            @pointerenter="hovered = seg.name"
+          />
+          <!-- 中心默认显示第一名，悬停时换成当前语言 -->
+          <text x="60" y="56" class="donut-top">{{ focus?.name }}</text>
           <text x="60" y="74" class="donut-pct mono-num">
-            {{ Math.round(data.languages[0]?.percent ?? 0) }}%
+            {{ Math.round(focus?.percent ?? 0) }}%
           </text>
         </svg>
         <ul class="lang-legend">
-          <li v-for="(l, i) in data.languages" :key="l.name" :class="{ other: l.name === 'Other' }">
+          <li
+            v-for="(l, i) in data.languages"
+            :key="l.name"
+            :class="{ other: l.name === 'Other', on: hovered === l.name }"
+            @pointerenter="hovered = l.name"
+          >
             <span
               class="swatch"
               :style="{ opacity: l.name === 'Other' ? undefined : shade(i) }"

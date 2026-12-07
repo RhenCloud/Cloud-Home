@@ -68,11 +68,11 @@ const showCover = (src: string | null): src is string => Boolean(src && !broken.
             </div>
             <div v-else-if="data.now.at" class="when">{{ formatAgo(data.now.at, now) }}</div>
             <a
+              v-tip="data.now.neteaseMatched ? '在网易云音乐打开' : '在网易云音乐搜索'"
               class="ne-link ne-link--text"
               :href="data.now.neteaseUrl"
               target="_blank"
               rel="noopener"
-              :title="data.now.neteaseMatched ? '在网易云音乐打开' : '在网易云音乐搜索'"
             >
               <Icon name="simple-icons:neteasecloudmusic" aria-hidden="true" />
               {{ data.now.neteaseMatched ? "网易云" : "去网易云搜" }}
@@ -101,12 +101,12 @@ const showCover = (src: string | null): src is string => Boolean(src && !broken.
             {{ formatAgo(t.at, now) }}
           </time>
           <a
+            v-tip="t.neteaseMatched ? '在网易云音乐打开' : '在网易云音乐搜索'"
             class="ne-link"
             :href="t.neteaseUrl"
             target="_blank"
             rel="noopener"
             :aria-label="`${t.neteaseMatched ? '在网易云音乐打开' : '在网易云音乐搜索'}：${t.title}`"
-            :title="t.neteaseMatched ? '在网易云音乐打开' : '在网易云音乐搜索'"
           >
             <Icon name="simple-icons:neteasecloudmusic" aria-hidden="true" />
           </a>

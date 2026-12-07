@@ -2,9 +2,9 @@
   <footer class="footer">
     <button
       v-if="footer.hitokoto.enable && quote"
+      v-tip="'换一句'"
       type="button"
       class="hitokoto"
-      title="换一句"
       @click="fetchHitokoto"
     >
       「{{ quote }}」<span v-if="from" class="faint"> —— {{ from }}</span>

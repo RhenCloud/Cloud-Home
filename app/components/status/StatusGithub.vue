@@ -96,9 +96,9 @@ watch(weeks, async () => {
               <i
                 v-for="(c, row) in week"
                 :key="`${col}-${row}`"
+                v-tip="c ? tip(c) : undefined"
                 :data-l="c ? c.level : undefined"
                 :class="{ pad: !c }"
-                :title="c ? tip(c) : undefined"
               />
             </template>
           </div>

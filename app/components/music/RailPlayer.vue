@@ -89,11 +89,11 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="rail-player" :class="{ 'is-playing': state.playing }">
     <button
+      v-tip="{ text: label, placement: 'right' }"
       type="button"
       class="rp-cover"
       :class="{ 'is-error': state.status === 'error' }"
       :aria-label="state.playing ? `暂停：${label}` : `播放：${label}`"
-      :title="label"
       :disabled="state.status === 'error'"
       @click="onCoverClick"
       @pointerdown="pressStart"

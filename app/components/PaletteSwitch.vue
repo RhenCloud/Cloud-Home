@@ -1,11 +1,11 @@
 <template>
   <button
+    v-tip="'粉色配色'"
     type="button"
     class="switch"
     role="switch"
     :aria-checked="palette === 'sakura'"
     aria-label="粉色配色"
-    title="粉色配色"
     @click="togglePalette"
   >
     <span class="palette-glyph" aria-hidden="true" />

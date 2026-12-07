@@ -4,10 +4,10 @@
       <NuxtImg :src="profile.avatar" alt="" width="36" height="36" />
     </NuxtLink>
     <button
+      v-tip="{ text: '搜索（Ctrl K 或 /）', placement: 'right' }"
       type="button"
       class="rail-search"
       aria-label="搜索文章（Ctrl K）"
-      title="搜索（Ctrl K 或 /）"
       aria-haspopup="dialog"
       @click="searchOpen = true"
     >

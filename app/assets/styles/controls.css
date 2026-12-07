@@ -351,4 +351,34 @@
       flex-basis: 100%;
     }
   }
+
+  /* 自定义 tooltip（app/plugins/tooltip.ts，v-tip 指令）：全站唯一浮层，替代浏览器原生 title */
+  .tip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    max-width: min(280px, calc(100vw - 16px));
+    padding: 5px var(--sp-2);
+    border-radius: var(--radius-xs);
+    background: var(--text);
+    color: var(--surface);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    box-shadow: var(--shadow-float);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 120ms var(--ease),
+      visibility 0s linear 120ms;
+  }
+
+  .tip[data-show] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 120ms var(--ease);
+  }
 }

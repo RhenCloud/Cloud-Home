@@ -180,10 +180,10 @@ onBeforeUnmount(() => {
         <span class="mc-acts">
           <button
             v-if="ready"
+            v-tip="'视角回正'"
             type="button"
             class="btn btn--ghost btn--icon"
             aria-label="视角回正"
-            title="视角回正"
             @click="resetView"
           >
             <Icon name="lucide:rotate-ccw" />
