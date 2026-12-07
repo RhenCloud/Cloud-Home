@@ -8,6 +8,12 @@ const TIMEOUT_MS = 8000;
 
 type Profile = { id: string; name: string };
 type SessionProfile = { id: string; name: string; properties?: { name: string; value: string }[] };
+type PlayerDb = {
+  data?: {
+    player?: { raw_id?: string; username?: string; properties?: SessionProfile["properties"] };
+  };
+};
+type McProxy<T> = { ok?: boolean; data?: T };
 type Textures = {
   textures?: {
     SKIN?: { url: string; metadata?: { model?: string } };
@@ -27,18 +33,47 @@ async function getJson<T>(url: string): Promise<T | null> {
   }
 }
 
-/** 用户名 → UUID → session profile（含 base64 的 textures），取皮肤、模型与官方披风。 */
-async function load(username: string): Promise<MinecraftSkin | null> {
-  const profile = await getJson<Profile>(
-    `https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(username)}`
-  );
+/** 官方接口：用户名 → UUID → session profile。Mojang 对 Cloudflare Workers 出口一律 403，只在本地 / Node 部署可用 */
+async function fromMojang(name: string): Promise<SessionProfile | null> {
+  const profile = await getJson<Profile>(`https://api.mojang.com/users/profiles/minecraft/${name}`);
   if (!profile?.id) return null;
-
-  const session = await getJson<SessionProfile>(
+  return getJson<SessionProfile>(
     `https://sessionserver.mojang.com/session/minecraft/profile/${profile.id}`
   );
+}
+
+/** playerdb.co：一次请求返回 UUID 与 textures 属性 */
+async function fromPlayerDb(name: string): Promise<SessionProfile | null> {
+  const res = await getJson<PlayerDb>(`https://playerdb.co/api/player/minecraft/${name}`);
+  const p = res?.data?.player;
+  return p?.raw_id && p.username
+    ? { id: p.raw_id, name: p.username, properties: p.properties }
+    : null;
+}
+
+/** mcproxy.dev：Mojang 接口的缓存代理，profile 只接受 UUID，所以分两步 */
+async function fromMcProxy(name: string): Promise<SessionProfile | null> {
+  const uuid = (await getJson<McProxy<Profile>>(`https://mcproxy.dev/uuid/${name}`))?.data?.id;
+  if (!uuid) return null;
+  const res = await getJson<McProxy<SessionProfile>>(`https://mcproxy.dev/profile/${uuid}`);
+  return res?.data ?? null;
+}
+
+/** 按顺序尝试，取第一个带 textures 的结果 */
+async function sessionProfile(username: string): Promise<SessionProfile | null> {
+  const name = encodeURIComponent(username);
+  for (const source of [fromMojang, fromPlayerDb, fromMcProxy]) {
+    const profile = await source(name);
+    if (profile?.properties?.some((p) => p.name === "textures")) return profile;
+  }
+  return null;
+}
+
+/** session profile 里 base64 的 textures → 皮肤、模型与官方披风 */
+async function load(username: string): Promise<MinecraftSkin | null> {
+  const session = await sessionProfile(username);
   const raw = session?.properties?.find((p) => p.name === "textures")?.value;
-  if (!raw) return null;
+  if (!session || !raw) return null;
 
   let textures: Textures;
   try {
@@ -50,8 +85,8 @@ async function load(username: string): Promise<MinecraftSkin | null> {
   if (!skin?.url) return null;
 
   return {
-    name: profile.name,
-    uuid: profile.id,
+    name: session.name,
+    uuid: session.id,
     skin: https(skin.url),
     model: skin.metadata?.model === "slim" ? "slim" : "default",
     cape: textures.textures?.CAPE?.url ? https(textures.textures.CAPE.url) : null,
