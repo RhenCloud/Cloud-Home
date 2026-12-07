@@ -53,7 +53,7 @@ bun run check   # lint + format:check + typecheck + build 全链
 - server routes 放在 `server/api/`。所有第三方密钥（GitHub / Umami / Wakapi / SMTP）只在服务端 runtimeConfig 私有区读取，客户端永远不可见。
 - 数据获取优先 `useFetch` / `useAsyncData`。注意 Nuxt 4.2 的 `useFetch` 泛型与 `skip` 选项在 vue-tsc 下重载冲突（TS2769）：需要条件获取时用三元条件调用（enable 时 `useFetch(...)`，否则本地 `ref` 兜底），不要使用 `skip`。
 - 页面逻辑保持轻量，复杂业务下沉到 server routes。
-- Tailwind class 要保持可读性；重复卡片样式使用 `app/styles.global.css` 中的组件类（`.info-card` / `.friend-card` / `.stat-chip` / `.panel-title` / `.panel-subtitle`），颜色与阴影 token 定义在 `@theme` 块（Tailwind v4 无 tailwind.config.ts）。
+- 视觉以 `design/DESIGN.md` 为准：token 在 `app/assets/styles/theme.css`（`--surface` / `--text-2` / `--primary` / `--sp-*` / `--radius-*` …，`@theme` 只做 Tailwind 映射），通用组件类（`.card` / `.card-head` / `.section-title` / `.tag` / `.chip` / `.btn` / `.item-card` / `.page-head` / `.empty` / `.skeleton`）在 `app/assets/styles/components.css` 与 `controls.css`；不要再引入旧名（`--color-text-muted`、`.panel`、`.badge` 等已删除）。
 
 ## AI Agent 行为规则
 

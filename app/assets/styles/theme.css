@@ -103,7 +103,6 @@
 
 /*
  * Tailwind v4 工具类映射：只映射语义变量（bg-surface / text-text-2 / border-line …）。
- * 「旧名」一节让尚未迁移的页面继续可用，迁移完成后删除。
  */
 @theme inline {
   --font-sans: var(--font);
@@ -136,35 +135,4 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
-
-  /* 旧名（迁移期兼容） */
-  --color-surface-raised: var(--surface);
-  --color-surface-overlay: var(--surface-2);
-  --color-border: var(--line);
-  --color-border-strong: var(--text-3);
-  --color-text-secondary: var(--text-2);
-  --color-text-muted: var(--text-3);
-  --color-primary-hover: var(--primary);
-  --color-primary-emphasis: var(--primary);
-}
-
-:root {
-  /* 旧名（迁移期兼容），组件内 var() 直接引用 */
-  --motion-duration: var(--dur);
-  --motion-ease: var(--ease);
-  --shadow-overlay: var(--shadow-float);
-  --color-backdrop: var(--scrim);
-  --color-surface: var(--bg);
-  --color-surface-raised: var(--surface);
-  --color-surface-overlay: var(--surface-2);
-  --color-border: var(--line);
-  --color-border-strong: var(--text-3);
-  --color-text: var(--text);
-  --color-text-secondary: var(--text-2);
-  --color-text-muted: var(--text-3);
-  --color-primary: var(--primary);
-  --color-primary-soft: var(--primary-soft);
-  --color-primary-emphasis: var(--primary);
-  --color-accent: var(--accent);
-  --font-display: var(--font);
 }
