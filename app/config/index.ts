@@ -1,6 +1,6 @@
 import type { SiteConfig } from "~/types/site";
 import { assertSiteConfig } from "./schema";
-import { about, github, minecraft, profile, skills, socialLinks, thanks } from "./profile";
+import { about, github, locale, minecraft, profile, skills, socialLinks, thanks } from "./profile";
 import { friends, projects, sites } from "./content";
 import { nav } from "./nav";
 import { gallery } from "./gallery";
@@ -17,6 +17,7 @@ export const siteConfig = {
   thanks,
   github,
   minecraft,
+  locale,
   siteMeta,
   music,
   umami,
@@ -33,7 +34,7 @@ export const siteConfig = {
 
 assertSiteConfig(siteConfig);
 
-export { about, github, minecraft, profile, skills, socialLinks, thanks } from "./profile";
+export { about, github, locale, minecraft, profile, skills, socialLinks, thanks } from "./profile";
 export { friends, projects, sites } from "./content";
 export { nav } from "./nav";
 export { gallery } from "./gallery";

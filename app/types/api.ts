@@ -91,6 +91,18 @@ export type GithubContributions = {
   profileUrl: string;
 };
 
+/* ---------------- /api/weather ---------------- */
+
+export type Weather = {
+  /** °C，取整 */
+  temp: number;
+  feelsLike: number;
+  humidity: number;
+  /** WMO 天气代码 */
+  code: number;
+  isDay: boolean;
+};
+
 /* ---------------- /api/minecraft ---------------- */
 
 export type MinecraftSkin = {

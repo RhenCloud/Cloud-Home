@@ -54,6 +54,14 @@ export interface SkillGroup {
 /** 关于页「致谢」。 */
 export type ThanksEntry = { name: string; url: string; desc: string };
 
+/** 首页时钟与天气卡：站长所在地（IANA 时区 + 坐标，天气用 Open-Meteo，免密钥）。 */
+export type LocaleConfig = {
+  city: string;
+  timeZone: string;
+  latitude: number;
+  longitude: number;
+};
+
 /** Minecraft 皮肤展示：正版用户名，皮肤与 Mojang 披风由服务端从 Mojang 拉取。 */
 export type MinecraftConfig = { username: string };
 
@@ -220,6 +228,7 @@ export interface SiteConfig {
   thanks: ThanksEntry[];
   github: GithubConfig;
   minecraft: MinecraftConfig;
+  locale: LocaleConfig;
   siteMeta: SiteMetaConfig;
   music: MusicConfig;
   umami: UmamiConfig;

@@ -28,8 +28,9 @@ export default defineContentConfig({
           name: "content",
           filter: (entry) => entry.published === true,
           onUrl: (url, entry) => {
+            // entry 的自定义字段在这里是 unknown，收窄成日期再用
             const updated = entry.updatedDate ?? entry.date;
-            if (updated) url.lastmod = updated;
+            if (updated instanceof Date || typeof updated === "string") url.lastmod = updated;
           },
         }),
         ogImage: defineOgImageSchema(),

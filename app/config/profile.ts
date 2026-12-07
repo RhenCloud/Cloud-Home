@@ -1,6 +1,7 @@
 import type {
   AboutItem,
   GithubConfig,
+  LocaleConfig,
   MinecraftConfig,
   ProfileConfig,
   SkillGroup,
@@ -141,6 +142,14 @@ export const thanks = [
 export const github = {
   username: "RhenCloud",
 } satisfies GithubConfig;
+
+/** 首页时钟与天气：天津 */
+export const locale = {
+  city: "天津",
+  timeZone: "Asia/Shanghai",
+  latitude: 39.13,
+  longitude: 117.2,
+} satisfies LocaleConfig;
 
 export const minecraft = {
   username: "RhenCloud",
