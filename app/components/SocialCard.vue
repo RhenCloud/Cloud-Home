@@ -9,7 +9,7 @@
         :href="link.url"
         :aria-label="link.label"
         :target="link.external ? '_blank' : undefined"
-        :rel="link.external ? 'me noopener' : undefined"
+        :rel="link.external ? 'me noopener' : isMail(link.url) ? 'nofollow' : undefined"
       >
         <Icon :name="link.icon" />
       </a>
@@ -20,6 +20,7 @@
 <script setup lang="ts">
 import { siteConfig } from "~/config";
 import type { SocialLink } from "~/types/site";
+import { safeHref } from "~/utils/email";
 
 type SocialEntry = { label: string; url: string; icon: string; external: boolean };
 
@@ -40,10 +41,12 @@ const ICONS: Record<string, string> = {
 };
 
 const socialLinks: SocialLink[] = siteConfig.socialLinks;
+const isMail = (url: string): boolean => url.startsWith("/api/b64email/");
 
+// mailto: 链接换成 /api/b64email 跳转，页面里不出现明文邮箱（utils/email.ts）
 const fromConfig: SocialEntry[] = socialLinks.map((link) => ({
   label: link.name,
-  url: link.url,
+  url: safeHref(link.url),
   icon: link.icon ?? ICONS[link.name.toLowerCase()] ?? "lucide:link",
   external: /^https?:/.test(link.url),
 }));

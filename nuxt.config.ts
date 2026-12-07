@@ -184,7 +184,13 @@ export default defineNuxtConfig({
     "/fonts/maple/**": { headers: { "access-control-allow-origin": "*" } },
   },
 
-  robots: { groups: [{ userAgent: ["GPTBot", "ChatGPT-User"], disallow: ["/"] }] },
+  robots: {
+    groups: [
+      { userAgent: ["GPTBot", "ChatGPT-User"], disallow: ["/"] },
+      // 邮箱跳转（utils/email.ts）：规矩的爬虫不要去请求
+      { userAgent: ["*"], disallow: ["/api/b64email/"] },
+    ],
+  },
 
   sitemap: {
     zeroRuntime: true,
@@ -255,6 +261,8 @@ export default defineNuxtConfig({
       // 预渲染成 about.html 而不是 about/index.html：Cloudflare Pages 对后者会把 /about 308 到 /about/，
       // 而 canonical 与 sitemap 都是不带斜杠的 /about，搜索引擎会报「网页会自动重定向」
       autoSubfolderIndex: false,
+      // 邮箱跳转不能预渲染：爬到的链接会被存成静态重定向页，里面就有明文邮箱
+      ignore: ["/api/b64email"],
       // OG 图由 takumi（wasm）串行渲染；降低并发，避免大量请求同时排队把内存与 15s 超时一起撑爆
       concurrency: 4,
     },

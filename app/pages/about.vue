@@ -11,7 +11,10 @@
       <dl class="facts">
         <div v-for="f in facts" :key="f.label">
           <dt>{{ f.label }}</dt>
-          <dd>{{ f.value }}</dd>
+          <dd>
+            <EmailLink v-if="f.email" :email="f.email" />
+            <template v-else>{{ f.value }}</template>
+          </dd>
         </div>
       </dl>
       <ContentRenderer v-if="intro" :value="intro" class="prose" />
@@ -63,6 +66,7 @@
 <script setup lang="ts">
 import { definePageMeta, queryCollection, useAsyncData } from "#imports";
 import { usePageSeo } from "~/composables/use-page-seo";
+import EmailLink from "~/components/EmailLink.vue";
 import ItemCard from "~/components/ItemCard.vue";
 import MinecraftCard from "~/components/MinecraftCard.vue";
 import PgpCard from "~/components/PgpCard.vue";
@@ -89,13 +93,14 @@ function ageOf(birthday: string): number {
   return now.getFullYear() - b.getFullYear() - (passed ? 0 : 1);
 }
 
-const facts = [
+// 邮箱不直接写进页面：用 EmailLink 显示成 i [at] rhen.cloud，点击经 /api/b64email 跳转
+const facts: { label: string; value?: string; email?: string }[] = [
   { label: "名字", value: `${profile.nameZh} / ${profile.name}` },
   { label: "年龄", value: `${ageOf(profile.birthday)} 岁` },
   { label: "代词", value: profile.pronouns },
   { label: "地区", value: profile.location },
-  { label: "邮箱", value: profile.email },
-].filter((f) => f.value);
+  { label: "邮箱", email: profile.email },
+].filter((f) => f.value || f.email);
 </script>
 
 <style scoped>
@@ -120,6 +125,15 @@ const facts = [
 
 .facts dt {
   color: var(--text-3);
+}
+
+/* 邮箱（EmailLink 根元素，带父组件的 scoped 标记） */
+.facts a {
+  color: var(--primary);
+}
+
+.facts a:hover {
+  text-decoration: underline;
 }
 
 .interests {

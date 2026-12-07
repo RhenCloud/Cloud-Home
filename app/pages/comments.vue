@@ -37,9 +37,7 @@
           </li>
           <li>
             <Icon name="lucide:mail" aria-hidden="true" />
-            <span
-              >私事请发邮件：<a :href="`mailto:${email}`">{{ email }}</a></span
-            >
+            <span>私事请发邮件：<EmailLink :email="email" /></span>
           </li>
         </ul>
       </section>
@@ -51,6 +49,7 @@
 import { definePageMeta } from "#imports";
 import { usePageSeo } from "~/composables/use-page-seo";
 import CommentSection from "~/components/CommentSection.vue";
+import EmailLink from "~/components/EmailLink.vue";
 import { siteConfig } from "~/config";
 
 definePageMeta({ layout: "aside" });
