@@ -23,7 +23,12 @@ export const music = {
   enable: true,
   // 歌单 ID：从网易云音乐链接获取，如 https://music.163.com/#/playlist?id=14273792576
   playlistId: "14366453940",
-  apiUrls: ["https://meting-api.wangcy.site/api", "https://www.bilibili.uno/api"],
+  // 按顺序尝试，前一个失败或返回空才用下一个（歌单、歌词、状态页封面搜索共用）
+  apiUrls: [
+    "https://meting-api.wangcy.site/api",
+    "https://api.qijieya.cn/meting/",
+    "https://www.bilibili.uno/api",
+  ],
 } satisfies MusicConfig;
 
 export const umami = {

@@ -70,7 +70,8 @@ export default defineNuxtConfig({
   // 站内图片（头像、横幅等）在预渲染时按尺寸生成 webp 静态文件（Cloudflare 上默认会退化成不处理）。
   // 外链图（img.rhen.cloud）不经过处理，只由 modules/content-image-size.ts 补宽高。
   image: {
-    provider: "ipxStatic",
+    // dev 下没有预渲染产物，用 ipx 实时处理；构建时生成静态文件
+    provider: process.env.NODE_ENV === "production" ? "ipxStatic" : "ipx",
     format: ["webp"],
     quality: 82,
     densities: [1, 2],

@@ -9,7 +9,7 @@
  * 站点配置（名称、签名、描述）、OG 模板里的固定文字，外加 ASCII 与常用中文标点。
  * 新写文章后重新构建即可（prebuild 自动跑）；动态生成的字（如标签名）也来自 frontmatter。
  *
- * 用法：bun scripts/og-font.ts（package.json 的 prebuild / predev 已挂上）
+ * 用法：bun run og-font（package.json 的 prebuild / predev 已挂上）
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

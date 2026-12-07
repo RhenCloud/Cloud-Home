@@ -39,7 +39,12 @@ export type ListenTrack = {
   title: string;
   artist: string;
   album: string | null;
+  /** 优先 Cover Art Archive（MBID 已匹配）；没有时用网易云搜索到的封面 */
   cover: string | null;
+  /** 网易云歌曲页；在网易云搜不到同一首歌时退回到搜索页 */
+  neteaseUrl: string;
+  /** 是否精确匹配到网易云上的这首歌（false 时 neteaseUrl 是搜索页） */
+  neteaseMatched: boolean;
   /** 收听时间（毫秒）；正在播放时为 null */
   at: number | null;
 };
