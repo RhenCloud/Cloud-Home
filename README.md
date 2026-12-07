@@ -103,16 +103,17 @@ image: https://example.com/cover.png # 可选，封面
 
 在 Cloudflare Pages 项目设置或本地 `.env` 中配置（模板见 `.env.example`）：
 
-| 变量                                                                  | 用途                 |
-| --------------------------------------------------------------------- | -------------------- |
-| `NUXT_UMAMI_API_KEY`                                                  | 页脚访问统计（可选） |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_SECURE` | 友链申请邮件         |
-| `SENDER_EMAIL` / `ADMIN_EMAIL`                                        | 发件人与收件人       |
-| `NUXT_OG_IMAGE_SECRET`                                                | OG 图签名（可选）    |
+| 变量                                                                  | 用途              |
+| --------------------------------------------------------------------- | ----------------- |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_SECURE` | 友链申请邮件      |
+| `SENDER_EMAIL` / `ADMIN_EMAIL`                                        | 发件人与收件人    |
+| `NUXT_OG_IMAGE_SECRET`                                                | OG 图签名（可选） |
 
 所有密钥只在服务端读取，不会下发到浏览器。状态页、天气、项目 ★ 等数据源均为公开接口，无需密钥。
 
-从旧版本升级时：`NUXT_PUBLIC_UMAMI_API_KEY` 改名为 `NUXT_UMAMI_API_KEY`；`NUXT_GITHUB_TOKEN`、`NUXT_WAKAPI_*`、`WAKATIME_API_*` 已不再使用，可以删除。
+页脚访问统计读自建 Umami 的公开分享链接（`site.config.ts` 里的 `umami.shareId`），不需要环境变量。
+
+从旧版本升级时：`NUXT_UMAMI_API_KEY` / `NUXT_PUBLIC_UMAMI_API_KEY`、`NUXT_GITHUB_TOKEN`、`NUXT_WAKAPI_*`、`WAKATIME_API_*` 已不再使用，可以删除。
 
 ## 部署（Cloudflare Pages）
 

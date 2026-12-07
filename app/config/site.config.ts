@@ -36,6 +36,8 @@ export const umami = {
   url: "https://umami.rhen.cloud/script.js",
   websiteId: "4b5250bd-335e-4d90-a22b-f8c326214824",
   apiBase: "https://umami.rhen.cloud",
+  // Umami 后台 → 网站 → 分享链接，取 /share/ 后面那段；留空则页脚不显示统计
+  shareId: "dx9cnT1UPwc41gWI",
 } satisfies UmamiConfig;
 
 /**

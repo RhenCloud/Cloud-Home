@@ -286,6 +286,5 @@ export default defineNuxtConfig({
     senderEmail: process.env.SENDER_EMAIL ?? "",
     adminEmail: process.env.ADMIN_EMAIL ?? "",
     smtpSecure: process.env.SMTP_SECURE ?? "",
-    umamiApiKey: process.env.NUXT_UMAMI_API_KEY ?? "",
   },
 });

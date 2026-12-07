@@ -91,9 +91,13 @@ export interface MusicConfig {
 
 export interface UmamiConfig {
   enable: boolean;
+  /** 统计脚本地址 */
   url: string;
   websiteId: string;
+  /** Umami 实例根地址，页脚统计从这里读数 */
   apiBase: string;
+  /** 公开分享链接 /share/<shareId> 的 id：页脚统计凭它换只读 token，不需要账号或 API Key */
+  shareId: string;
 }
 
 /** 字段与 @giscus/vue 的 GiscusProps 对齐，可直接透传。 */
