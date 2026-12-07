@@ -40,7 +40,7 @@ export const emailHref = (email: string): string => `/api/b64email/${encodeEmail
 /** 页面上显示的邮箱：i [at] rhen.cloud */
 export function emailDisplay(email: string): string {
   const at = email.lastIndexOf("@");
-  return at > 0 ? `${email.slice(0, at)} [at] ${email.slice(at + 1)}` : email;
+  return at > 0 ? `${email.slice(0, at)}@${email.slice(at + 1)}` : email;
 }
 
 /** mailto: 里允许带过去的参数 */
