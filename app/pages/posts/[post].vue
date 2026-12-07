@@ -148,6 +148,8 @@ defineOgImage("Cloud", {
         class="cover"
         :src="post.image"
         :alt="post.alt ?? ''"
+        :width="post.imageSize?.width"
+        :height="post.imageSize?.height"
         fetchpriority="high"
       />
 

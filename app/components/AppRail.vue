@@ -1,7 +1,7 @@
 <template>
   <aside class="rail">
     <NuxtLink to="/" class="rail-logo" aria-label="回到首页">
-      <img :src="profile.avatar" alt="" width="36" height="36" />
+      <NuxtImg :src="profile.avatar" alt="" width="36" height="36" />
     </NuxtLink>
     <button
       type="button"

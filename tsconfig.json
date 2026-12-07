@@ -13,6 +13,8 @@
     "app/**/*.ts",
     "app/**/*.vue",
     "app/**/*.d.ts",
-    "server/**/*.ts"
+    "server/**/*.ts",
+    "modules/**/*.ts",
+    "scripts/**/*.ts"
   ]
 }

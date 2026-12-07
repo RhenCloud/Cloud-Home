@@ -11,6 +11,7 @@ export type PostSummary = {
   tags: string[];
   categories: string[];
   image?: string;
+  imageSize?: { width: number; height: number };
 };
 
 /**
@@ -34,6 +35,7 @@ export async function useBlogPosts(): Promise<{
       tags: p.tags ?? [],
       categories: p.categories ?? [],
       image: p.image,
+      imageSize: p.imageSize,
     }))
   );
 

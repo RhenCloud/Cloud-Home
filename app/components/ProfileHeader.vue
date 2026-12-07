@@ -1,12 +1,28 @@
 <template>
   <section class="card card--flush profile region rise" style="--i: 0" aria-label="个人资料">
     <div class="banner">
-      <NuxtImg :src="profile.banner" alt="" loading="eager" fetchpriority="high" />
+      <!-- 原图 1920×1080；生成 1120 宽（卡片最大宽）与 2× 两档 webp -->
+      <NuxtImg
+        :src="profile.banner"
+        alt=""
+        width="1120"
+        height="630"
+        sizes="xs:100vw md:760px lg:1120px"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
     <div class="profile-body">
       <div class="profile-top">
         <div class="avatar rise" style="--i: 1">
-          <NuxtImg :src="profile.avatar" :alt="`${profile.name} 的头像`" loading="eager" />
+          <!-- 原图 4096×4096 / 600KB，显示 96px：只生成 96 / 192 两档 -->
+          <NuxtImg
+            :src="profile.avatar"
+            :alt="`${profile.name} 的头像`"
+            width="96"
+            height="96"
+            loading="eager"
+          />
         </div>
         <div class="profile-actions">
           <NuxtLink class="btn btn--secondary" to="/about">

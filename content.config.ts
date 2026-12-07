@@ -21,6 +21,8 @@ export default defineContentConfig({
         categories: z.array(z.string()),
         tags: z.array(z.string()),
         image: z.string().optional(),
+        // 构建时由 modules/content-image-size.ts 写入，不需要手填
+        imageSize: z.object({ width: z.number(), height: z.number() }).optional(),
         alt: z.string().optional(),
         robots: defineRobotsSchema(),
         // 未发布的文章不会被预渲染（线上 404），不能进 sitemap；lastmod 取更新日期或发布日期

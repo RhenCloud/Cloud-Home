@@ -16,6 +16,7 @@ const posts = computed(() =>
     tags: post.tags,
     category: post.categories[0],
     image: post.image,
+    imageSize: post.imageSize,
   }))
 );
 </script>
@@ -41,6 +42,7 @@ const posts = computed(() =>
         :tags="post.tags"
         :category="post.category"
         :image="post.image"
+        :image-size="post.imageSize"
       />
     </div>
   </section>

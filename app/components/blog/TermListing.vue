@@ -101,6 +101,7 @@ usePageSeo({
       :tags="post.tags"
       :category="post.categories[0]"
       :image="post.image"
+      :image-size="post.imageSize"
     />
 
     <template #aside>
