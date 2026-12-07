@@ -195,6 +195,61 @@
     text-decoration: none;
   }
 
+  /*
+   * 标题旁「复制本节链接」按钮（ProseHeading.vue）。
+   * 绝对定位在标题文字右侧：不撑宽标题，h2 的手绘下划线仍只跟随文字长度。
+   * 平时隐藏，悬停标题 / 键盘聚焦时出现；触屏设备没有悬停，常驻淡显。
+   */
+  /* 宽度贴合文字，按钮才会紧跟在文字后面（h2 本身已是 display: table） */
+  .prose .heading {
+    position: relative;
+    width: fit-content;
+    max-width: calc(100% - 2em);
+  }
+
+  .prose .heading-link {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    display: grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    margin-left: 0.2em;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    transform: translateY(-50%);
+    background: none;
+    color: var(--text-3);
+    font-size: 0.8em;
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+
+  .prose .heading:hover .heading-link,
+  .prose .heading-link:focus-visible {
+    opacity: 1;
+  }
+
+  .prose .heading-link:hover {
+    color: var(--primary);
+  }
+
+  .prose .heading-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 0;
+  }
+
+  @media (hover: none) {
+    .prose .heading-link {
+      opacity: 0.5;
+    }
+  }
+
   /* 只管 Markdown 生成的裸链接；带 class 的是组件（GithubCard 等），自己管样式 */
   .prose a:not([class], :is(h2, h3, h4) a) {
     color: var(--primary);
@@ -327,6 +382,7 @@
 
   /* ---------- 代码块 ---------- */
   .codeblock {
+    position: relative;
     margin: 0 0 1.2em;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -343,6 +399,28 @@
     border-bottom: 1px solid var(--line);
     font-size: var(--fs-xs);
     color: var(--text-3);
+  }
+
+  .codeblock-icon {
+    flex: none;
+    font-size: 14px;
+  }
+
+  .codeblock-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-2);
+  }
+
+  .codeblock-lang {
+    flex: none;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 11px;
+    line-height: 18px;
   }
 
   .codeblock-status {
@@ -368,6 +446,125 @@
   .codeblock pre code {
     display: block;
     min-width: max-content;
+    counter-reset: line;
+  }
+
+  /*
+   * 每行单独成块：高亮 / diff 底色铺满整行（负 margin 拉到 pre 的内边距外）。
+   * 必须是 block：shiki 的 diff / focus 标记会吃掉该行末尾的换行符，inline 时这些行会挤到同一行。
+   * 行末自带的 \n 在 block 末尾不会多撑出空行；空行靠 min-height 保持高度。
+   */
+  .codeblock pre code .line {
+    position: relative;
+    display: block;
+    min-height: 1.7em;
+    margin: 0 calc(-1 * var(--sp-4));
+    white-space: pre;
+    padding: 0 var(--sp-4) 0 calc(var(--sp-4) + 3.2em);
+    counter-increment: line;
+  }
+
+  /* 行号：用 ::before 生成，复制代码时不会带上 */
+  .codeblock pre code .line::before {
+    content: counter(line);
+    position: absolute;
+    left: var(--sp-4);
+    width: 2.2em;
+    text-align: right;
+    color: var(--text-3);
+    opacity: 0.6;
+    user-select: none;
+  }
+
+  /* 只有一行的代码不显示行号 */
+  .codeblock pre code:not(:has(.line + .line)) .line {
+    padding-left: var(--sp-4);
+  }
+
+  .codeblock pre code:not(:has(.line + .line)) .line::before {
+    content: none;
+  }
+
+  /* 行高亮：```ts {2,4-5} 或 // [!code highlight] */
+  .codeblock pre code .line.highlight,
+  .codeblock pre code .line.highlighted {
+    background: color-mix(in oklch, var(--primary) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+
+  /* diff：// [!code ++] / [!code --] */
+  .codeblock pre code .line.diff.add {
+    background: color-mix(in oklch, var(--ok) 14%, transparent);
+  }
+
+  .codeblock pre code .line.diff.remove {
+    background: color-mix(in oklch, var(--danger) 12%, transparent);
+  }
+
+  .codeblock pre code .line.diff::before {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .codeblock pre code .line.diff.add::before {
+    content: "+";
+    color: var(--ok);
+  }
+
+  .codeblock pre code .line.diff.remove::before {
+    content: "−";
+    color: var(--danger);
+  }
+
+  .codeblock pre code .line.diff.remove > span {
+    opacity: 0.75;
+  }
+
+  /* focus：// [!code focus]，其余行变淡、悬停恢复 */
+  .codeblock pre.has-focused code .line:not(.focused) {
+    opacity: 0.45;
+    filter: blur(0.5px);
+    transition:
+      opacity var(--dur) var(--ease),
+      filter var(--dur) var(--ease);
+  }
+
+  .codeblock pre.has-focused:hover code .line:not(.focused) {
+    opacity: 1;
+    filter: none;
+  }
+
+  /* 长代码折叠：只露出前 --collapsed-lines 行，底部渐隐 */
+  .codeblock.is-collapsed pre {
+    max-height: calc(var(--collapsed-lines) * 1.7em + var(--sp-4));
+    overflow-y: hidden;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  .codeblock-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-1);
+    width: 100%;
+    height: 34px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: var(--surface-2);
+    font: inherit;
+    font-size: var(--fs-xs);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .codeblock-toggle:hover {
+    color: var(--primary);
+  }
+
+  .codeblock-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
   }
 
   /* shiki 按亮暗双主题输出，这里只负责切换；底色统一用 --surface-2 */

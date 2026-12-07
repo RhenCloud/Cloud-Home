@@ -14,10 +14,12 @@
     </div>
     <AppTabBar />
     <SearchDialog />
+    <BackToTop />
   </div>
 </template>
 
 <script setup lang="ts">
+import BackToTop from "~/components/BackToTop.vue";
 import SearchDialog from "~/components/SearchDialog.vue";
 </script>
 
