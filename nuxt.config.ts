@@ -73,9 +73,10 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      // 仅供 OG 图：系统字体名在 Linux 构建环境不存在，不配置会导致 OG 图中文渲染为豆腐块。
+      // 仅供 OG 图：Noto Sans SC 的子集（public/fonts/og，scripts/og-font.ts 在构建前生成）。
+      // 不能用 Google 上的完整字体：10MB+ 的字体塞进 takumi wasm，Cloudflare 构建机会 OOM。
       // 站点正文字体 Maple Mono CN 自托管于 public/fonts/maple（见 app.head.link）。
-      { name: "Noto Sans SC", provider: "google", weights: [400, 700], global: true },
+      { name: "Noto Sans SC OG", provider: "local", weights: [400], global: true },
     ],
   },
 
@@ -223,9 +224,14 @@ export default defineNuxtConfig({
     layoutTransition: { name: "layout", mode: "out-in" },
   },
 
+  // 服务端不生成 sourcemap：Cloudflare 构建机内存有限，rollup 打包 worker 时 sourcemap 占了可观的内存
+  sourcemap: { server: false, client: false },
+
   nitro: {
     prerender: {
       crawlLinks: true,
+      // OG 图由 takumi（wasm）串行渲染；降低并发，避免大量请求同时排队把内存与 15s 超时一起撑爆
+      concurrency: 4,
     },
     minify: true,
     externals: {

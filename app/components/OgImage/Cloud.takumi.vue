@@ -2,7 +2,7 @@
 /**
  * 站点 OG 图（1200×630，takumi 渲染）：亮色「云上」配色，左侧标题与副标题，右下角头像与站名。
  * 渲染器只支持内联样式与 flex 布局；颜色是 theme.css 亮色 token 的 hex 近似值（takumi 不认 oklch）。
- * 中文字体用 nuxt.config 里为 OG 图配置的 Noto Sans SC。只用 400：700 的分片在预渲染时加载不到，
+ * 中文字体是 Noto Sans SC 的子集（public/fonts/og，构建前由 scripts/og-font.ts 生成）。只用 400：700 的分片在预渲染时加载不到，
  * 混用会出现同一行里粗细不一的字；头像需要 PNG（渲染器不解码 webp），见 public/og-avatar.png。
  */
 withDefaults(
@@ -40,7 +40,7 @@ withDefaults(
       backgroundImage:
         'radial-gradient(circle at 92% 8%, rgba(56,133,214,0.18), transparent 42%), radial-gradient(circle at 4% 100%, rgba(226,114,154,0.14), transparent 40%)',
       color: '#2a3445',
-      fontFamily: 'Noto Sans SC',
+      fontFamily: 'Noto Sans SC OG',
     }"
   >
     <div :style="{ display: 'flex', flexDirection: 'column', gap: '24px' }">

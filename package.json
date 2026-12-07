@@ -8,7 +8,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "og-font": "bun ./scripts/og-font.ts",
+    "predev": "bun ./scripts/og-font.ts",
     "dev": "nuxt dev",
+    "prebuild": "bun ./scripts/og-font.ts",
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -57,6 +60,7 @@
     "eslint-plugin-prettier": "^5.5.6",
     "prettier": "^3.9.5",
     "prettier-eslint": "^17.1.1",
+    "subset-font": "2.10.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~5.9.0",
     "vue-tsc": "~3.1.0"
