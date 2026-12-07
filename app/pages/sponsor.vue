@@ -5,11 +5,6 @@
         <h1>赞助</h1>
         <p>{{ sponsor.intro }}</p>
       </div>
-      <div class="end">
-        <a class="btn btn--secondary" :href="sponsor.leaderboardUrl" target="_blank" rel="noopener">
-          打赏榜<Icon name="lucide:arrow-up-right" />
-        </a>
-      </div>
     </header>
 
     <section v-if="links.length" class="region" aria-label="跳转赞助">

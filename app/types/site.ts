@@ -169,8 +169,6 @@ export type SponsorChannel = {
 
 export type SponsorConfig = {
   intro: string;
-  /** 打赏榜（IACSPMM） */
-  leaderboardUrl: string;
   channels: SponsorChannel[];
 };
 

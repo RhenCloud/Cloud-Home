@@ -6,8 +6,7 @@ import type { SponsorConfig } from "~/types/site";
  * 扫码类：有 image 用图片，否则用 qrcodeUrl 现场生成二维码；两者都没有则不显示。
  */
 export const sponsor = {
-  intro: "如果这些文章或项目帮到了你，可以请我喝杯咖啡。所有赞助都会记录在打赏榜。",
-  leaderboardUrl: "https://pay.rhen.cloud",
+  intro: "如果这些文章或项目帮到了你，可以请我喝杯咖啡。",
   channels: [
     {
       id: "afdian",
