@@ -33,7 +33,9 @@
     <section class="region" aria-labelledby="friends-me">
       <div class="section-title"><h2 id="friends-me">本站信息</h2></div>
       <div class="card site-info">
-        <p class="muted">先在你的站点加上本站，再点上方「申请友链」。互访正常、内容健康即可。</p>
+        <p class="muted">
+          先在你的站点加上本站，再点上方「申请友链」，或者直接在下方评论区按格式留言。互访正常、内容健康即可。
+        </p>
         <div v-for="row in info" :key="row.key" class="field">
           <label :for="`me-${row.key}`">{{ row.label }}</label>
           <div class="copy-row">
@@ -44,6 +46,18 @@
       </div>
     </section>
 
+    <CommentSection title="评论 · 友链申请">
+      <div class="apply-intro">
+        <p>
+          也可以直接在这里评论申请友链：复制下面的模板，填好你的站点信息后发出。处理后会在评论里回复你。
+        </p>
+        <div class="apply-template">
+          <pre><code>{{ template }}</code></pre>
+          <CopyButton :text="template" label="申请模板" show-text />
+        </div>
+      </div>
+    </CommentSection>
+
     <FriendApplyDialog ref="apply" />
   </div>
 </template>
@@ -51,6 +65,7 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
 import { definePageMeta, useHead } from "#imports";
+import CommentSection from "~/components/CommentSection.vue";
 import CopyButton from "~/components/CopyButton.vue";
 import FriendApplyDialog from "~/components/FriendApplyDialog.vue";
 import ItemCard from "~/components/ItemCard.vue";
@@ -67,6 +82,16 @@ const friends = siteConfig.friends;
 
 const absolute = (path: string): string =>
   /^(https?:)?\/\//.test(path) ? path : new URL(path, siteConfig.siteMeta.url).href;
+
+/** 评论申请模板：与申请表单的字段一致，方便统一处理 */
+const template = [
+  "【友链申请】",
+  "名称：",
+  "链接：https://",
+  "描述：",
+  "头像：https://",
+  "想说的话：",
+].join("\n");
 
 const info = [
   { key: "name", label: "名称", value: siteConfig.profile.name },
@@ -96,5 +121,38 @@ const info = [
 .copy-row .input {
   flex: 1;
   min-width: 0;
+}
+
+.apply-intro {
+  display: grid;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.apply-template {
+  position: relative;
+  max-width: 480px;
+}
+
+.apply-template pre {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.apply-template .btn {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  height: 30px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-xs);
 }
 </style>

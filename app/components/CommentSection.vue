@@ -12,7 +12,7 @@ import { useColorPrefs } from "~/composables/use-color-prefs";
 import { siteConfig } from "~/config";
 
 /**
- * 评论区（giscus）：留言页与文章页共用。
+ * 评论区（giscus）：留言页、友链页与文章页共用。默认插槽显示在评论框上方（如友链申请格式）。
  * - 滚动到附近才加载 giscus（iframe 较重，文章页大多数人读不到底部）
  * - 主题跟随站点亮暗与配色，切换时 giscus 会收到新主题地址并原地换肤
  */
@@ -84,6 +84,10 @@ function retry(): void {
       </a>
     </header>
 
+    <div v-if="$slots.default" class="comments-intro">
+      <slot />
+    </div>
+
     <div v-if="failed" class="empty">
       <Icon name="lucide:cloud-off" class="icon" aria-hidden="true" />
       评论区加载失败，可能是网络连不上 giscus.app
@@ -120,6 +124,12 @@ function retry(): void {
 <style scoped>
 .card-head h2 {
   font: inherit;
+}
+
+.comments-intro {
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px dashed var(--line);
 }
 
 .comments-body {
