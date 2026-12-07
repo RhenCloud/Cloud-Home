@@ -1,5 +1,9 @@
 <template>
-  <section class="card card--flush profile region rise" style="--i: 0" aria-label="个人资料">
+  <section
+    class="card card--flush profile region rise rise--solid"
+    style="--i: 0"
+    aria-label="个人资料"
+  >
     <div class="banner">
       <!--
         原图 1920×1080。aside 布局主栏最宽约 760px（桌面 1080 − 侧栏 300），窄屏时取视口宽；

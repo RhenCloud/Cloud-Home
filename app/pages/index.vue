@@ -1,19 +1,22 @@
 <template>
   <PageColumns aside-label="侧栏">
     <ProfileHeader />
-    <RecentPosts />
-    <FeaturedProjects />
+    <!--
+      首屏之外的模块延后水合：先显示服务端渲染好的 HTML，滚到眼前才执行组件脚本。
+      手机上它们都在首屏下方，打开页面时少一大块 JS 工作；桌面侧栏一开始就可见，立即水合。
+    -->
+    <LazyRecentPosts hydrate-on-visible />
+    <LazyFeaturedProjects hydrate-on-visible />
     <template #aside>
-      <StatusMini class="rise" style="--i: 5" />
-      <ClockCard class="rise" style="--i: 6" />
-      <SocialCard class="rise" style="--i: 7" />
+      <LazyStatusMini hydrate-on-visible class="rise" style="--i: 5" />
+      <LazyClockCard hydrate-on-visible class="rise" style="--i: 6" />
+      <LazySocialCard hydrate-on-visible class="rise" style="--i: 7" />
     </template>
   </PageColumns>
 </template>
 
 <script setup lang="ts">
 import { definePageMeta, useHead } from "#imports";
-import StatusMini from "~/components/status/StatusMini.vue";
 import { siteConfig } from "~/config";
 
 definePageMeta({

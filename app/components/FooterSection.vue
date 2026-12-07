@@ -1,5 +1,5 @@
 <template>
-  <footer class="footer">
+  <footer ref="root" class="footer">
     <button
       v-if="footer.hitokoto.enable && quote"
       v-tip="'换一句'"
@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import { useFetch } from "#imports";
 import { footer, siteMeta, umami } from "~/config";
 import type { UmamiStatsDTO } from "~/types/api";
@@ -88,7 +88,30 @@ const fetchHitokoto = async (): Promise<void> => {
   }
 };
 
+/**
+ * 一言等页脚快滚到时再取：页脚在首屏之外，打开页面就请求既多一次第三方请求，
+ * 又会在页面刚加载时触发一次昂贵的重排（随机句子里常有字体子集外的字，需要找回退字体）。
+ */
+const root = useTemplateRef<HTMLElement>("root");
+let observer: IntersectionObserver | null = null;
+
 onMounted(() => {
-  if (footer.hitokoto.enable) void fetchHitokoto();
+  if (!footer.hitokoto.enable) return;
+  if (!root.value || !("IntersectionObserver" in window)) {
+    void fetchHitokoto();
+    return;
+  }
+  observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer?.disconnect();
+      observer = null;
+      void fetchHitokoto();
+    },
+    { rootMargin: "600px 0px" }
+  );
+  observer.observe(root.value);
 });
+
+onBeforeUnmount(() => observer?.disconnect());
 </script>

@@ -128,6 +128,20 @@
     }
   }
 
+  /*
+   * 含首屏最大元素（首页横幅图）的卡片只上移、不淡入：透明度为 0 的元素不算「已绘制」，
+   * 淡入会把 LCP 推迟到脚本执行之后（手机上实测 LCP 3.4s → 6.5s）。
+   */
+  .intro .rise.rise--solid {
+    animation-name: rise-solid;
+  }
+
+  @keyframes rise-solid {
+    from {
+      transform: translateY(8px);
+    }
+  }
+
   @media (prefers-reduced-transparency: reduce) {
     body::before {
       content: none;

@@ -10,7 +10,8 @@
       <div id="main" class="shell-body" tabindex="-1">
         <slot />
       </div>
-      <FooterSection />
+      <!-- 页脚在首屏之外：滚到眼前再水合（访问统计、一言也跟着延后请求） -->
+      <LazyFooterSection hydrate-on-visible />
     </div>
     <AppTabBar />
     <SearchDialog />
