@@ -59,7 +59,8 @@ export const siteConfigSchema = z.object({
     copyright: z.object({
       year: z.number().int().min(2000).max(2100),
       owner: z.string().min(1),
-      url: z.string().url(),
+      // 站内路径（如 "/"）或绝对地址均可；站内链接用相对路径可避免 link checker 的 absolute-site-urls 警告
+      url: z.union([z.string().startsWith("/"), z.string().url()]),
     }),
   }),
   music: z.object({
