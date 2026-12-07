@@ -102,7 +102,7 @@ export const friends = [
     name: "Bbzv🍥🏳️‍⚧️",
     desc: "生如夏花之绚烂，死如秋叶之静美",
     url: "https://bbzv.de5.net/",
-    avatar: "https://bu.dusays.com/2026-08-20/6a867e915d145.jpg",
+    avatar: "https://bu.dusays.com/2026/11/10/6af29ce656fd9.png",
   },
   {
     name: "IrisDream",

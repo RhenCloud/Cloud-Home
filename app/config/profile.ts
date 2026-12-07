@@ -12,7 +12,7 @@ import type {
 export const profile = {
   name: "RhenCloud",
   title: "I'm RhenCloud.",
-  avatar: "/avatar-1.webp", // public/avatar.webp
+  avatar: "/avatar.webp", // public/avatar.webp
   banner: "/banner.webp",
   chips: [
     { label: "天津", icon: "lucide:map-pin" },

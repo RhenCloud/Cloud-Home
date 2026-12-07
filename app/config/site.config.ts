@@ -33,9 +33,9 @@ export const music = {
 
 export const umami = {
   enable: true,
-  url: "https://cloud.umami.is/script.js",
-  websiteId: "ddcd51c3-ccc7-45e4-81e6-11567027f69b",
-  apiBase: "https://api.umami.is",
+  url: "https://umami.rhen.cloud/script.js",
+  websiteId: "4b5250bd-335e-4d90-a22b-f8c326214824",
+  apiBase: "https://umami.rhen.cloud",
 } satisfies UmamiConfig;
 
 /**
