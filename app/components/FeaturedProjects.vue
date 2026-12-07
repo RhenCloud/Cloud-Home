@@ -1,5 +1,10 @@
 <template>
-  <section v-if="projects.length" class="region" aria-labelledby="featured-projects-title">
+  <section
+    v-if="projects.length"
+    class="region rise"
+    style="--i: 4"
+    aria-labelledby="featured-projects-title"
+  >
     <div class="section-title">
       <h2 id="featured-projects-title">精选项目</h2>
       <NuxtLink class="more" to="/projects">全部项目<Icon name="lucide:arrow-right" /></NuxtLink>

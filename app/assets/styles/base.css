@@ -102,8 +102,12 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 首屏浮现（§5）：用 --i 控制 60ms 阶梯 */
-  .rise {
+  /*
+   * 首屏浮现（§5）：仅首页、仅本次会话第一次进入。
+   * <html> 上的 .intro 由 head 内联脚本在首帧前加上（见 nuxt.config），动画结束后移除；
+   * 之后再回到首页、或从别的页面站内跳转过来都不再播放。--i 控制 60ms 阶梯。
+   */
+  .intro .rise {
     animation: rise 320ms var(--ease) both;
     animation-delay: calc(var(--i, 0) * 60ms);
   }

@@ -185,6 +185,11 @@ export default defineNuxtConfig({
           innerHTML:
             'var d=document.documentElement;try{d.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.palette=localStorage.getItem("palette")==="sakura"?"sakura":"sky"}catch(e){d.dataset.theme="light";d.dataset.palette="sky"}',
         },
+        // 首屏浮现：直接打开首页、且本次会话第一次时才播放（DESIGN §5），1.2s 后撤掉 .intro
+        {
+          innerHTML:
+            'try{if(location.pathname==="/"&&!sessionStorage.getItem("intro")){var e=document.documentElement;e.classList.add("intro");sessionStorage.setItem("intro","1");setTimeout(function(){e.classList.remove("intro")},1200)}}catch(e){}',
+        },
         ...siteConfig.header.scripts.map((s: HeadScript) => {
           const entry: Record<string, string | boolean> = {};
           if (s.src) entry["src"] = s.src;

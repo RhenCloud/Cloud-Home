@@ -4,9 +4,9 @@
     <RecentPosts />
     <FeaturedProjects />
     <template #aside>
-      <StatusMini class="rise" style="--i: 4" />
-      <ClockCard class="rise" style="--i: 5" />
-      <SocialCard class="rise" style="--i: 6" />
+      <StatusMini class="rise" style="--i: 5" />
+      <ClockCard class="rise" style="--i: 6" />
+      <SocialCard class="rise" style="--i: 7" />
     </template>
   </PageColumns>
 </template>
