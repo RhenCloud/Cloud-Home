@@ -13,21 +13,24 @@
  *   1. 环境变量 MAPLE_FONT_DIR 指向的目录
  *   2. design/mockup/fonts（本地设计稿目录，不入库）
  *   3. 系统已安装的字体（fc-list）
- * 找不到（如 Cloudflare 构建机）时沿用仓库里已提交的子集，不让构建失败；
+ * 找不到（如 Cloudflare 构建机）时沿用仓库里已提交的子集与 app/utils/site-font-files.ts，不让构建失败；
  * 新文章里的新字暂由分片兜底，下次在本地构建时会自动补进子集。
  *
  * 用法：bun run site-font（package.json 的 prebuild / predev 已挂上）
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import subsetFont from "subset-font";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT_DIR = join(ROOT, "public/fonts/maple-site");
+/** 文件名带内容哈希（可以永久缓存），当前文件名写在这里供 font-ready 插件引用 */
+const MANIFEST = join(ROOT, "app/utils/site-font-files.ts");
 const WEIGHTS = [
-  { weight: "400", style: "Regular" },
-  { weight: "700", style: "Bold" },
+  { key: "regular", weight: "400", style: "Regular" },
+  { key: "bold", weight: "700", style: "Bold" },
 ] as const;
 
 function walk(dir: string, ext: RegExp, out: string[] = []): string[] {
@@ -74,23 +77,41 @@ function findSource(style: string): string | null {
 }
 
 async function main(): Promise<void> {
+  const sources = WEIGHTS.map((w) => ({ ...w, src: findSource(w.style) }));
+  if (sources.some((s) => !s.src)) {
+    if (!existsSync(MANIFEST)) throw new Error("[site-font] 找不到 Maple Mono NF CN 源字体");
+    console.warn("[site-font] 找不到源字体，沿用已提交的子集");
+    return;
+  }
+
   const chars = collectChars();
   mkdirSync(OUT_DIR, { recursive: true });
-  for (const { weight, style } of WEIGHTS) {
-    const out = join(OUT_DIR, `${weight}.woff2`);
-    const src = findSource(style);
-    if (!src) {
-      if (!existsSync(out)) throw new Error(`[site-font] 找不到 Maple Mono NF CN ${style} 源字体`);
-      console.warn(`[site-font] 找不到 ${style} 源字体，沿用已提交的 ${weight}.woff2`);
-      continue;
-    }
-    const font = readFileSync(src);
-    const subset = await subsetFont(font, chars, { targetFormat: "woff2" });
-    const prev = existsSync(out) ? readFileSync(out) : null;
-    if (!prev || !prev.equals(subset)) writeFileSync(out, subset);
+  const files: Record<string, string> = {};
+  for (const { key, weight, src } of sources) {
+    if (!src) continue;
+    const subset = await subsetFont(readFileSync(src), chars, { targetFormat: "woff2" });
+    const hash = createHash("sha256").update(subset).digest("hex").slice(0, 10);
+    const name = `${weight}.${hash}.woff2`;
+    if (!existsSync(join(OUT_DIR, name))) writeFileSync(join(OUT_DIR, name), subset);
+    files[key] = name;
     console.log(
       `[site-font] ${weight}：${[...chars].length} 个字符 → ${(subset.length / 1024).toFixed(0)} KB`
     );
+  }
+
+  // 删掉旧版本的子集文件
+  const keep = new Set(Object.values(files));
+  for (const f of readdirSync(OUT_DIR)) if (!keep.has(f)) rmSync(join(OUT_DIR, f));
+
+  const manifest = [
+    "// 由 scripts/site-font.ts 生成，请勿手改。文件名带内容哈希，内容变了文件名就变，可以永久缓存。",
+    "export const SITE_FONT_FILES = {",
+    ...WEIGHTS.map(({ key }) => `  ${key}: "/fonts/maple-site/${files[key]}",`),
+    "} as const;",
+    "",
+  ].join("\n");
+  if (!existsSync(MANIFEST) || readFileSync(MANIFEST, "utf8") !== manifest) {
+    writeFileSync(MANIFEST, manifest);
   }
 }
 

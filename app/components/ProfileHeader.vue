@@ -6,15 +6,16 @@
   >
     <div class="banner">
       <!--
-        原图 1920×1080。aside 布局主栏最宽约 760px（桌面 1080 − 侧栏 300），窄屏时取视口宽；
-        sizes 不要写更大的档，否则桌面会取 1120 宽图（LCP 元素，多下约 17KB）
+        原图 1920×1080。aside 布局主栏最宽约 760px（桌面 1080 − 侧栏 300），窄屏时取视口宽。
+        断点只能用 Nuxt Image 的 sm/md/lg…（没有 xs，写了会被忽略，手机就会取 1520 宽图）；
+        也不要写比 760px 更大的档，否则桌面会取 1120 宽图（LCP 元素）。
       -->
       <NuxtImg
         :src="profile.banner"
         alt=""
         width="1120"
         height="630"
-        sizes="xs:100vw md:760px"
+        sizes="sm:100vw md:760px"
         loading="eager"
         fetchpriority="high"
       />

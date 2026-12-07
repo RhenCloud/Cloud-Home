@@ -1,10 +1,11 @@
 import { defineNuxtPlugin } from "#app";
+import { SITE_FONT_FILES } from "~/utils/site-font-files";
 
 /**
  * Maple Mono CN 字体：站点子集优先，分片兜底，一次性启用。
  *
- * 1. 站点子集（public/fonts/maple-site/{400,700}.woff2，scripts/site-font.ts 构建时生成）：
- *    站内源码与文章里出现过的全部字，每个字重一个文件、约 260KB。字体栈里排第一（"Maple Site"）。
+ * 1. 站点子集（public/fonts/maple-site，scripts/site-font.ts 构建时生成，文件名带哈希、见 utils/site-font-files.ts）：
+ *    站内源码与文章里出现过的全部字，每个字重一个文件、约 310KB。字体栈里排第一（"Maple Site"）。
  * 2. 分片（public/fonts/maple/*，cn-font-split 切的两百多片）：只给子集里没有的字兜底，
  *    比如评论、正在听的歌名这类动态内容，按需加载。
  *    以前首页要几十个分片，浏览器每用一个新分片都有一次性开销，切换字体那一帧在手机上要卡 1–2 秒；
@@ -21,8 +22,8 @@ import { defineNuxtPlugin } from "#app";
 const SHARD_FAMILY = "Maple Mono CN";
 const SITE_FAMILY = "Maple Site";
 const SITE_FILES = [
-  ["400", "/fonts/maple-site/400.woff2"],
-  ["700", "/fonts/maple-site/700.woff2"],
+  ["400", SITE_FONT_FILES.regular],
+  ["700", SITE_FONT_FILES.bold],
 ] as const;
 const LOAD_TIMEOUT_MS = 2500;
 const WAIT_PAGE_LOAD_MS = 3000;
