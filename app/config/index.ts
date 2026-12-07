@@ -1,5 +1,4 @@
 import type { SiteConfig } from "~/types/site";
-import { assertSiteConfig } from "./schema";
 import { about, github, locale, minecraft, profile, skills, socialLinks, thanks } from "./profile";
 import { friends, projects, sites } from "./content";
 import { nav } from "./nav";
@@ -32,7 +31,7 @@ export const siteConfig = {
   gallery,
 } satisfies SiteConfig;
 
-assertSiteConfig(siteConfig);
+// 结构校验（zod）在 nuxt.config 里做：只在构建 / dev 启动时跑一次，不把 zod 打进客户端包
 
 export { about, github, locale, minecraft, profile, skills, socialLinks, thanks } from "./profile";
 export { friends, projects, sites } from "./content";

@@ -2,8 +2,12 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineNuxtConfig } from "nuxt/config";
 import { siteConfig } from "./app/config";
+import { assertSiteConfig } from "./app/config/schema";
 import type { HeadScript } from "./app/types/site";
 import tailwindcss from "@tailwindcss/vite";
+
+// siteConfig 构建期校验：配置写错时 build / dev 直接失败（不放在 app/config 里，避免 zod 进客户端包）
+assertSiteConfig(siteConfig);
 
 // cn-font-split 产物：每个字重一份 result.css + 若干 ≤100KB 的 woff2 分片。
 // 拉丁分片文件名随字体内容哈希变化，重新切片后需同步更新。

@@ -50,8 +50,9 @@ export const songIdOf = (s: MetingSong): string | null =>
 export function neteaseCover(pic: string | undefined): string | null {
   if (!pic) return null;
   const https = pic.replace(/^http:/, "https:");
-  // 网易云图片直链可以加 param 取缩略图；Meting 自身的 ?type=pic 跳转地址不能再拼参数
-  return /music\.126\.net\//.test(https) && !https.includes("?") ? `${https}?param=160y160` : https;
+  // 网易云图片直链可以加 param 取缩略图；Meting 自身的 ?type=pic 跳转地址不能再拼参数。
+  // 封面最大显示 64px（播放面板），取 2× 的 128
+  return /music\.126\.net\//.test(https) && !https.includes("?") ? `${https}?param=128y128` : https;
 }
 
 export function normalizeSong(s: MetingSong): NeteaseSong | null {

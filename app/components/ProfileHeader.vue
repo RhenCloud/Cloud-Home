@@ -1,13 +1,16 @@
 <template>
   <section class="card card--flush profile region rise" style="--i: 0" aria-label="个人资料">
     <div class="banner">
-      <!-- 原图 1920×1080；生成 1120 宽（卡片最大宽）与 2× 两档 webp -->
+      <!--
+        原图 1920×1080。aside 布局主栏最宽约 760px（桌面 1080 − 侧栏 300），窄屏时取视口宽；
+        sizes 不要写更大的档，否则桌面会取 1120 宽图（LCP 元素，多下约 17KB）
+      -->
       <NuxtImg
         :src="profile.banner"
         alt=""
         width="1120"
         height="630"
-        sizes="xs:100vw md:760px lg:1120px"
+        sizes="xs:100vw md:760px"
         loading="eager"
         fetchpriority="high"
       />
