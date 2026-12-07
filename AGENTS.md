@@ -26,7 +26,11 @@ bun run check   # lint + format:check + typecheck + build 全链
 ## DevOps
 
 - GitHub Actions（`.github/workflows/lint-format.yml`）：所有分支 push/PR 跑 `bun run check`；自动格式化 job 仅在 push 到 `main` 时触发。
-- 本仓库 `bun run check` / CI 用默认 preset 构建，**不等于** Cloudflare 环境。cloudflare-pages preset 下 og-image 对 takumi 渲染器走 wasm 绑定，必须保留 `@takumi-rs/wasm`（与 `@takumi-rs/core` 同版本锁定）；本地验证 CF 构建用 `NITRO_PRESET=cloudflare-pages bun run build`。
+- 本仓库 `bun run check` / CI 用默认 preset 构建，**不等于** Cloudflare 环境。改动服务端代码、依赖或构建配置后，用 `NITRO_PRESET=cloudflare-pages bun run build` 验证，再用 `bunx wrangler pages dev dist --compatibility-flags nodejs_compat` 跑一遍。已踩过的坑：
+  - og-image 在 CF 下走 takumi wasm，必须保留 `@takumi-rs/wasm`（与 `@takumi-rs/core` 同版本锁定）。
+  - OG 图字体只能用 `public/fonts/og` 的子集（`scripts/og-font.ts` 在 prebuild 生成）；换回完整 Noto Sans SC 会让构建峰值内存到 ~27GB，CF 构建机 OOM。
+  - `content.experimental.sqliteConnector` 必须是 `"native"`；默认的 better-sqlite3 会被打进 Worker，发布时报 `require is not defined`。
+  - 服务端代码不要用 Node 专有 API（`Buffer` 等需 `nodejs_compat`），优先 Web 标准 API；进程内缓存（`server/utils/memo.ts`、`last-good.ts`）在 Worker 里每个实例各一份，只能当尽力而为。
 - 自动格式化使用 `bun run format`，修改代码后优先执行，保证 Prettier 与 Tailwind 排版一致。
 - 本项目无 Docker / Nix 配置；不要假设存在 `flake.nix` 或容器编排文件。
 - 密钥一律走环境变量注入（见 `.env.example` 与 README 的变量对照表），禁止写入仓库。
@@ -48,11 +52,13 @@ bun run check   # lint + format:check + typecheck + build 全链
 
 ## Nuxt / Vue 约定
 
-- 站点配置按领域拆分在 `app/config/`（profile.ts / content.ts / site.config.ts），一律通过 barrel 导入：`import { siteConfig } from "~/config"`。新增顶层键须同步补进 `app/types/site.ts` 并在对应领域文件用 `satisfies` 约束。
+- 站点配置按领域拆分在 `app/config/`（profile / content / site.config / nav / status / sponsor / gallery），一律通过 barrel 导入：`import { siteConfig } from "~/config"`。新增顶层键须同步补进 `app/types/site.ts` 并在对应领域文件用 `satisfies` 约束。
 - 共享类型放 `app/types/`（site.ts 配置侧、api.ts 服务端 API 响应侧）；server 路由同样以 `~/types/...` 导入。
-- server routes 放在 `server/api/`。所有第三方密钥（GitHub / Umami / Wakapi / SMTP）只在服务端 runtimeConfig 私有区读取，客户端永远不可见。
+- server routes 放在 `server/api/`（构建时生成的静态端点如 rss / search.json 放 `server/routes/` 并在 routeRules 里 prerender）。第三方数据一律经服务端代理（`server/utils/proxy.ts` 带主机白名单），密钥（Umami / SMTP）只在 runtimeConfig 私有区读取。
 - 数据获取优先 `useFetch` / `useAsyncData`。注意 Nuxt 4.2 的 `useFetch` 泛型与 `skip` 选项在 vue-tsc 下重载冲突（TS2769）：需要条件获取时用三元条件调用（enable 时 `useFetch(...)`，否则本地 `ref` 兜底），不要使用 `skip`。
 - 页面逻辑保持轻量，复杂业务下沉到 server routes。
+- 页面标题、描述与 OG 分享图统一用 `usePageSeo()`（`app/composables/use-page-seo.ts`）；canonical 由 @nuxtjs/seo 生成，不要在 head 里手写。
+- 站内图片用 `<NuxtImg>`（ipxStatic，构建时生成 webp）并写明 width / height；外链图用普通 `<img>`，文章里的图宽高由 `modules/content-image-size.ts` 在构建时补上。
 - 视觉以 `design/DESIGN.md` 为准：token 在 `app/assets/styles/theme.css`（`--surface` / `--text-2` / `--primary` / `--sp-*` / `--radius-*` …，`@theme` 只做 Tailwind 映射），通用组件类（`.card` / `.card-head` / `.section-title` / `.tag` / `.chip` / `.btn` / `.item-card` / `.page-head` / `.empty` / `.skeleton`）在 `app/assets/styles/components.css` 与 `controls.css`；不要再引入旧名（`--color-text-muted`、`.panel`、`.badge` 等已删除）。
 
 ## AI Agent 行为规则

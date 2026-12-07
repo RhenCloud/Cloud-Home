@@ -1,228 +1,140 @@
 # Cloud Home
 
-一款基于 Nuxt 4 的个人主页模板，内置友链申请、网站展示、项目展示、友链随机展示、自定义配置，支持 Vercel 部署与邮件通知。
+RhenCloud 的个人主页与博客：<https://rhen.cloud>。基于 Nuxt 4，部署在 Cloudflare Pages。
 
-## 特性
+设计风格「云上」：二次元 + 极简，亮 / 暗两种主题 × 天蓝 / 樱粉两种配色，全站使用 Maple Mono CN。
 
-- 🎨 个性化主页：头像、社交链接、技能、站点/项目列表可配置。
-- 🔗 友链模块：支持申请表单、邮件通知、随机顺序展示。
-- 📱 响应式设计：适配桌面与移动端。
-- ⚙️ Serverless 部署支持
+## 功能
+
+| 页面               | 内容                                                                                                |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| 首页               | 个人资料卡、最近文章、精选项目；侧栏「此刻」状态、时钟与天气（含访客时差）、社交链接                |
+| 博客               | 按年归档、分类 / 标签筛选、文章页（目录、阅读进度、代码复制、图片放大、上下篇、评论）               |
+| 搜索               | ⌘K / Ctrl+K / `/` 打开，构建时生成索引，中文模糊匹配                                                |
+| 状态               | sleepy 在线状态、Discord（Lanyard）、正在听（ListenBrainz）、写代码（Hackatime）、GitHub 贡献热力图 |
+| 关于               | Markdown 自我介绍、兴趣、技术栈、致谢；侧栏 Minecraft 皮肤 3D 展示、社交链接、PGP 公钥              |
+| 项目 / 网站 / 友链 | 卡片网格；项目显示 GitHub ★；友链可弹窗申请或在评论区申请                                           |
+| 相册               | 框架已就绪，数据来源可配置（见下文）                                                                |
+| 赞助               | 链接、扫码（图片或现场生成二维码）、加密货币地址                                                    |
+| 留言               | giscus 评论（文章页、友链页共用）                                                                   |
+| 其他               | 侧栏音乐播放器（网易云歌单）、全文 RSS、sitemap、每页 OG 分享图、404 页                             |
 
 ## 技术栈
 
-- 前端：Nuxt 4 + Tailwind CSS
-- 构建 / 运行：Nuxt 4 + Nitro
-- 部署：Vercel（Nuxt 构建 + Nitro 函数）
+- Nuxt 4 + Vue 3 + TypeScript（strict）
+- 样式：手写 CSS + 设计 token（`app/assets/styles/`），Tailwind CSS v4 仅作少量工具类
+- 内容：Nuxt Content v3（Markdown 文章，构建期 SQLite，线上 Cloudflare D1）
+- SEO：@nuxtjs/seo（sitemap、robots、schema.org、OG 图）
+- 包管理与脚本：Bun
+- 部署：Cloudflare Pages（Nitro preset `cloudflare-pages`）
 
-## TODO
+## 开发
 
-- [ ] 增加主题色配置
-- [ ] 增加追番模块
-- [ ] 增加留言板模块
-
-## 致谢
-
-排名不分先后
-
-- [Simple Icons](https://simpleicons.org)：技术栈与社交链接图标。
-- [Netease Mini Player](https://github.com/numakkiyu/NeteaseMiniPlayer)：旧版音乐播放器，现已被侧栏 RailPlayer 取代，感谢它陪伴了第一版站点。
-- [Meting API](https://github.com/metowolf/Meting)：网易云歌单与歌词接口。
-
-感谢以上开源项目原作者与维护者的贡献。
-
-## 配置指南
-
-### 站点配置文件 (`src/config/siteConfig.ts`)
-
-本项目的所有静态内容配置均集中在 `src/config/siteConfig.ts` 文件中。
-
-```typescript
-const siteConfig: SiteConfig = {
-  profile: {
-    name: "Example User", // 你的名字
-    title: "I'm a software developer.", // 你的简介，可为空
-    avatar: "/avatar.webp", // 你的头像，可为public目录下的文件或外部链接
-    bio: "Hello World", // 你的喜欢的一句话，可为空
-    birthday: "xxxx-xx-xx", // 你的生日，可为空
-    gender: "", // 你的性别，可为空
-    pronouns: "", // 你希望别人如何称呼你，可为空
-    location: "", // 你的居住地，可为空
-  },
-
-  // 社交链接，预定义的社交链接可在 `src/components/SocialLink.vue` 中查阅
-  socialLinks: [
-    { name: "GitHub", url: "https://github.com/ExampleUser" },
-    { name: "Email", url: "mailto:you@example.com" },
-    { name: "Telegram", url: "https://t.me/ExampleUser" },
-    { name: "Bilibili", url: "https://space.bilibili.com/1502883335" },
-    { name: "Blog", url: "https://blog.example.com" },
-  ],
-
-  github: {
-    username: "ExampleUser", // 你的 GitHub 用户名
-  },
-
-  // 个人介绍卡片
-  about: [
-    { title: "Example", desc: "Example description", icon: "🧠" },
-    { title: "Example", desc: "Example description", icon: "🛠️" },
-    { title: "Example", desc: "Example description", icon: "🎬" },
-    { title: "Example", desc: "Example description", icon: "🎮" },
-  ],
-
-  siteMeta: {
-    title: "Example Title", // 网站标题
-    icon: "/favicon.ico", // 网站图标，可为public目录下的文件或外部链接
-    startDate: "xxxx-xx-xx", // 网站创建日期
-  },
-
-  // 侧栏播放器 RailPlayer：桌面端在左侧导航栏底部，手机端在「更多」面板里
-  music: {
-    enable: true, // 是否启用音乐播放器
-    // 歌单ID：从网易云音乐链接获取，如 https://music.163.com/#/playlist?id=14273792576
-    playlistId: "14273792576",
-    // Meting API，由服务端按顺序请求（浏览器直连会被 CORS 拦截）
-    apiUrls: ["https://meting-api.wangcy.site/api", "https://www.bilibili.uno/api"],
-  },
-
-  umami: {
-    enable: true, // 是否启用 Umami 分析
-    url: "https://cloud.umami.is/script.js", // Umami 分析脚本 URL，一般无需修改
-    websiteId: "YOUR_WEBSITE_ID", // Umami 网站 ID
-    apiBase: "https://api.umami.is", // Umami API 地址，一般无需修改
-  },
-
-  // 技能图标展示，详见https://github.com/tandpfun/skill-icons#icons-list
-  skills: [
-    { title: "前端", items: ["css", "html", "javascript", "typescript", "vue"] },
-    {
-      title: "后端 / 云",
-      items: ["cpp", "cloudflare", "docker", "java", "mysql", "nodejs", "python", "vercel"],
-    },
-    { title: "工具", items: ["ae", "au", "git", "github", "md", "ps", "pr", "vscode"] },
-    { title: "操作系统", items: ["arch", "linux", "windows"] },
-  ],
-
-  sites: [
-    {
-      name: "Example Site 1",
-      desc: "Example Site 1",
-      url: "https://example1.com",
-    },
-    {
-      name: "Example Site 2",
-      desc: "Example Site 2",
-      url: "https://example2.com",
-    },
-  ],
-
-  projects: [
-    {
-      name: "Example Project 1",
-      url: "https://github.com/ExampleUser/example-project-1",
-      desc: "Example Project 1",
-    },
-    {
-      name: "Example Project 2",
-      url: "https://github.com/ExampleUser/example-project-2",
-      desc: "Example Project 2",
-    },
-  ],
-
-  friends: [
-    {
-      name: "Example Site 1",
-      desc: "Example Site 1",
-      url: "https://example1.com",
-      avatar: "https://example1.com/avatar.png",
-    },
-    {
-      name: "Example Site 2",
-      desc: "Example Site 2",
-      url: "https://example2.com",
-      avatar: "https://example2.com/avatar.png",
-    },
-  ],
-
-  footer: {
-    beian: "备案号", // 备案号，留空则不显示
-    beianLink: "https://beian.miit.gov.cn/", // 备案号链接，一般无需修改
-    customHtml: "", // 自定义 HTML 代码，如统计代码等
-    hitokoto: {
-      enable: true, // 是否启用一言
-      type: "a&b&c&d&j", // 一言类型，详见 https://developer.hitokoto.cn/sentence/#%E5%8F%A5%E5%AD%90%E7%B1%BB%E5%9E%8B-%E5%8F%82%E6%95%B0
-    },
-  },
-};
+```bash
+bun install
+bun run dev      # http://localhost:3000
+bun run check    # lint → format:check → typecheck → build，提交前必须通过
 ```
 
-### 其他配置
+本地验证 Cloudflare 构建：
 
-- **404 页面**：站内错误页是 `app/error.vue`；`public/404.html` 只是请求没进到应用时的静态兜底。
-- **状态页**：模块顺序与宽度在 `app/config/status.ts`。写代码数据来自 Hackatime 公开接口，GitHub 贡献图来自公开的个人主页贡献片段，均无需密钥。
+```bash
+NITRO_PRESET=cloudflare-pages bun run build
+bunx wrangler pages dev dist --compatibility-flags nodejs_compat
+```
+
+## 目录
+
+```text
+app/
+  config/          站点配置（按领域拆分，见下文）
+  pages/           页面
+  components/      组件（blog/ status/ music/ gallery/ content/ OgImage/ …）
+  composables/     组合式函数
+  assets/styles/   设计 token 与样式（theme.css 为唯一 token 来源）
+  types/           类型（site.ts 配置，api.ts 接口响应）
+content/
+  posts/<slug>/index.md   文章
+  about.md                关于页正文
+server/
+  api/             接口代理（第三方数据统一经服务端获取，密钥只在服务端）
+  routes/          rss.xml、search.json
+modules/           构建期模块（给文章图片补宽高）
+scripts/og-font.ts 生成 OG 图字体子集（prebuild 自动运行）
+public/            静态资源（头像、字体、二维码、_headers）
+```
+
+## 配置
+
+所有配置在 `app/config/`，通过 `import { siteConfig } from "~/config"` 读取，结构由 `app/types/site.ts` 约束，关键字段在启动时由 `app/config/schema.ts` 校验。
+
+| 文件             | 内容                                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `profile.ts`     | 个人资料、社交链接、兴趣、技术栈、致谢、GitHub 用户名、时区与坐标（天气）、Minecraft 用户名 |
+| `content.ts`     | 网站、项目、友链列表                                                                        |
+| `site.config.ts` | 站点元信息、音乐播放器、Umami、评论（giscus）、页脚、额外 head 脚本                         |
+| `nav.ts`         | 导航（rail / 手机标签栏 / 「更多」面板共用）                                                |
+| `status.ts`      | 状态页模块顺序与宽度，各数据源用户名                                                        |
+| `sponsor.ts`     | 赞助渠道（`enabled: false` 的不显示）                                                       |
+| `gallery.ts`     | 相册数据来源：`static` 直接写在文件里，或 `json` 指向远程 manifest                          |
+
+### 写文章
+
+在 `content/posts/<slug>/index.md` 新建文件：
+
+```markdown
+---
+published: true
+title: 文章标题
+description: 一句话摘要（用于列表、搜索、RSS、分享图）
+date: 2026-01-01
+updatedDate: 2026-01-02 # 可选
+categories: ["Technology"]
+tags: ["NixOS", "Linux"]
+image: https://example.com/cover.png # 可选，封面
+---
+```
+
+- `published: false` 的文章不会出现在列表、搜索、RSS、sitemap 中。
+- 图片宽高在构建时自动读取，不用手写；徽章 / 统计卡这类不需要点击放大的图写成 `![alt](src){.badge}`。
+- 分享图里的中文字体是子集，构建前会按文章标题自动重新生成。
 
 ## 环境变量
 
-在 Vercel 控制台或本地 `.env` 配置：
+在 Cloudflare Pages 项目设置或本地 `.env` 中配置（模板见 `.env.example`）：
 
-- `NUXT_UMAMI_API_KEY`: Umami API Key，用于页脚访问统计。（可选，仅服务端）
-- `SMTP_HOST`: 邮件服务器主机名
-- `SMTP_PORT`: 端口（如 465 或 587）
-- `SMTP_USER`: 发件人邮箱账号
-- `SMTP_PASS`: 邮箱授权码或密码
-- `SENDER_EMAIL`: 发件人地址（通常同 SMTP_USER）
-- `ADMIN_EMAIL`: 接收通知的邮箱地址
-- `SMTP_SECURE`：是否强制启用 SSL/TLS（留空则按端口 465 自动推断）。
-- `NUXT_OG_IMAGE_SECRET`: OG 图片签名密钥（可选；未配置时由模块自行生成）。
+| 变量                                                                  | 用途                 |
+| --------------------------------------------------------------------- | -------------------- |
+| `NUXT_UMAMI_API_KEY`                                                  | 页脚访问统计（可选） |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_SECURE` | 友链申请邮件         |
+| `SENDER_EMAIL` / `ADMIN_EMAIL`                                        | 发件人与收件人       |
+| `NUXT_OG_IMAGE_SECRET`                                                | OG 图签名（可选）    |
 
-> 所有密钥均以 `NUXT_` 前缀声明为 Nitro 私有配置，**绝不会下发到浏览器**。SMTP 相关变量保持无前缀，由 `nuxt.config.ts` 显式读取。
+所有密钥只在服务端读取，不会下发到浏览器。状态页、天气、项目 ★ 等数据源均为公开接口，无需密钥。
 
-### 旧变量名 → 新变量名对照
+从旧版本升级时：`NUXT_PUBLIC_UMAMI_API_KEY` 改名为 `NUXT_UMAMI_API_KEY`；`NUXT_GITHUB_TOKEN`、`NUXT_WAKAPI_*`、`WAKATIME_API_*` 已不再使用，可以删除。
 
-如果你从旧版本部署升级：
+## 部署（Cloudflare Pages）
 
-- `NUXT_PUBLIC_UMAMI_API_KEY` → 改名为 `NUXT_UMAMI_API_KEY`。
-- `NUXT_GITHUB_TOKEN`、`NUXT_WAKAPI_API_KEY`、`NUXT_WAKAPI_API_URL`（及更早的 `NUXT_PUBLIC_GITHUB_TOKEN`、`WAKATIME_API_*`）已不再使用，可以删除。
+- 构建命令：`bun run build`，输出目录：`dist`
+- 需要绑定 D1 数据库，binding 名为 `DB`（Nuxt Content 线上查询用）
+- 兼容性标志：`nodejs_compat`
+- `public/_headers` 负责字体缓存与 giscus 主题的跨域头
 
-## 本地开发
+## 致谢
 
-```bash
-pnpm install
-pnpm dev
-```
+排名不分先后。
 
-访问 `http://localhost:3000/`。
-
-## 构建
-
-```bash
-pnpm build
-```
-
-产物输出到 Nuxt 的 `.output/` 目录，该目录同时包含静态资源与 Nitro 服务器入口。
-
-## 部署到 Vercel
-
-1. 导入仓库到 Vercel。
-2. 设置上文的环境变量。
-
-## API
-
-雁型的 Nitro 路由位于 `server/api`，依旧暴露同样的 `/api` 前缀。
-
-- `POST /api/send-mail`：友链申请邮件发送。请求体示例：
-
-```json
-{
-  "name": "RhenCloud",
-  "url": "https://example.com",
-  "desc": "个人博客",
-  "email": "you@example.com",
-  "avatar": "https://example.com/avatar.png"
-}
-```
+- [Nuxt](https://nuxt.com) 与 [Nuxt Content](https://content.nuxt.com)
+- [Maple Mono](https://github.com/subframe7536/maple-font)：站点字体
+- [Simple Icons](https://simpleicons.org) 与 [Lucide](https://lucide.dev)：图标
+- [giscus](https://giscus.app)：评论
+- [skinview3d](https://github.com/bs-community/skinview3d)：Minecraft 皮肤渲染
+- [Meting API](https://github.com/metowolf/Meting)：网易云歌单与歌词
+- [Open-Meteo](https://open-meteo.com)：天气
+- [Netease Mini Player](https://github.com/numakkiyu/NeteaseMiniPlayer)：旧版音乐播放器，感谢它陪伴了第一版站点
+- [Fuwari](https://github.com/saicaca/fuwari)、[Mizuki](https://github.com/matsuzaka-yuki/Mizuki)、[Clarity](https://github.com/L33Z22L11/blog-v3)：排版灵感
 
 ## 许可
 
-MIT License.
+代码以 MIT 许可发布；文章内容采用 CC BY-NC-SA 4.0。
