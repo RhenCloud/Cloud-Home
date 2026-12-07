@@ -54,11 +54,9 @@ export const comments = {
   },
 } satisfies CommentsConfig;
 
+/** 额外注入 <head> 的脚本（src 外链或 innerHTML 二选一）。统计用 Umami，这里暂时为空。 */
 export const header = {
-  scripts: [
-    { src: "//mxana.tacool.com/sdk.js", charset: "UTF-8", id: "MXA_COLLECT" },
-    { innerHTML: 'MXA.init({ id: "c2-sNzz1Cx4" })' },
-  ],
+  scripts: [],
 } satisfies HeaderConfig;
 
 export const footer = {
