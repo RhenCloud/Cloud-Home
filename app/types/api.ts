@@ -91,6 +91,11 @@ export type GithubContributions = {
   profileUrl: string;
 };
 
+/* ---------------- /api/projects ---------------- */
+
+/** 以仓库地址为 key 的 GitHub 仓库信息；非 GitHub 或取不到的项目不在其中。 */
+export type RepoStats = Record<string, { stars: number; language: string | null }>;
+
 /* ---------------- /api/weather ---------------- */
 
 export type Weather = {
