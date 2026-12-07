@@ -5,8 +5,9 @@ import { useStatusFeed } from "~/composables/use-status-feed";
 import type { CodingStatus } from "~/types/api";
 import { formatHours } from "~/utils/format";
 
+// 写代码（Hackatime）：近 7 天按日 / 全部按月的柱状图 + 语言占比条
 const range = ref<CodingStatus["range"]>("7d");
-const { data, state, refresh } = useStatusFeed<CodingStatus>(
+const { data, state, switching, refresh } = useStatusFeed<CodingStatus>(
   "status-coding",
   () => `/api/status/coding?range=${range.value}`,
   600
@@ -17,14 +18,55 @@ const RANGES = [
   { id: "all", label: "全部" },
 ] as const;
 
-const total = computed(() => {
-  const s = data.value?.totalSeconds ?? 0;
-  return { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) };
+const hm = (s: number): { h: number; m: number } => ({
+  h: Math.floor(s / 3600),
+  m: Math.floor((s % 3600) / 60),
 });
-const daily = computed(() => ((data.value?.dailyAverage ?? 0) / 3600).toFixed(1));
 
-// 条形单色系：按排名逐级变浅；Other 由样式统一置灰
-const shade = (i: number): number => Math.max(0.4, 1 - i * 0.15);
+const total = computed(() => hm(data.value?.totalSeconds ?? 0));
+
+/** 第二个指标：7 天看日均；全部的日均被多年前的空白期稀释，改看近 12 个月合计 */
+const second = computed(() => {
+  const d = data.value;
+  if (!d) return { value: "0", unit: "小时", label: "" };
+  if (d.range === "7d")
+    return { value: (d.dailyAverage / 3600).toFixed(1), unit: "小时", label: "日均" };
+  const year = d.bars.reduce((n, b) => n + b.seconds, 0);
+  return { value: String(Math.round(year / 3600)), unit: "小时", label: "近 12 个月" };
+});
+
+const max = computed(() => Math.max(1, ...(data.value?.bars.map((b) => b.seconds) ?? [1])));
+
+/** 柱顶数值：7 天保留一位小数，按月取整 */
+const barValue = (s: number): string =>
+  range.value === "7d" ? (s / 3600).toFixed(1) : String(Math.round(s / 3600));
+
+const chartLabel = computed(() =>
+  (data.value?.bars ?? []).map((b) => `${b.key} ${formatHours(b.seconds)}`).join("，")
+);
+
+// 语言环形图单色系：按排名逐级变浅；Other 由样式统一置灰（DESIGN §8.10 不用品牌色）
+const shade = (i: number): number => Math.max(0.3, 1 - i * 0.15);
+
+const R = 46;
+const C = 2 * Math.PI * R;
+/** 每段之间留 1.5 单位缝隙；只有一段时不留 */
+const segments = computed(() => {
+  const langs = data.value?.languages ?? [];
+  const gap = langs.length > 1 ? 1.5 : 0;
+  let offset = 0;
+  return langs.map((l, i) => {
+    const full = (l.percent / 100) * C;
+    const seg = { ...l, offset, len: Math.max(0, full - gap), opacity: shade(i) };
+    offset += full;
+    return seg;
+  });
+});
+const donutLabel = computed(
+  () =>
+    "语言占比：" +
+    (data.value?.languages ?? []).map((l) => `${l.name} ${Math.round(l.percent)}%`).join("，")
+);
 </script>
 
 <template>
@@ -54,42 +96,85 @@ const shade = (i: number): number => Math.max(0.4, 1 - i * 0.15);
     </template>
     <template #skeleton>
       <div class="sk-row">
-        <span class="skeleton" style="width: 55%; height: 32px; margin-bottom: var(--sp-3)" />
-        <span v-for="i in 5" :key="i" class="skeleton" style="height: 24px" />
+        <span class="skeleton" style="width: 55%; height: 32px" />
+        <span class="skeleton" style="height: 132px; margin-top: var(--sp-3)" />
+        <span class="skeleton" style="height: 8px; margin-top: var(--sp-3)" />
       </div>
     </template>
-    <template v-if="data">
+
+    <div v-if="data" class="coding-body" :class="{ switching }" :aria-busy="switching">
       <div class="kpis">
         <div>
           <div class="big-num mono-num">
             {{ total.h }}<small>小时 {{ total.m }} 分</small>
           </div>
-          <div class="k">总计</div>
+          <div class="k">{{ data.range === "7d" ? "近 7 天" : "累计" }}</div>
         </div>
         <div>
-          <div class="big-num mono-num">{{ daily }}<small>小时</small></div>
-          <div class="k">日均</div>
+          <div class="big-num mono-num">
+            {{ second.value }}<small>{{ second.unit }}</small>
+          </div>
+          <div class="k">{{ second.label }}</div>
         </div>
       </div>
-      <ul class="bars">
-        <li v-for="(l, i) in data.languages" :key="l.name" :class="{ other: l.name === 'Other' }">
-          <span class="ellipsis">
-            <span v-if="l.color" class="lang-dot" :style="{ background: l.color }" />{{ l.name }}
-          </span>
-          <span class="pct mono-num"
-            >{{ formatHours(l.seconds) }} · {{ Math.round(l.percent) }}%</span
+
+      <div
+        class="bar-chart"
+        :class="`bar-chart--${data.range}`"
+        role="img"
+        :aria-label="`每${data.range === '7d' ? '天' : '月'}时长：${chartLabel}`"
+      >
+        <div
+          v-for="b in data.bars"
+          :key="b.key"
+          class="bar-col"
+          :class="{ current: b.current }"
+          :title="`${b.key} · ${formatHours(b.seconds)}`"
+        >
+          <span class="bar-val mono-num">{{ b.seconds ? barValue(b.seconds) : "" }}</span>
+          <span class="bar" :style="{ height: `${(b.seconds / max) * 100}%` }" />
+          <span class="bar-label">{{ b.label }}</span>
+        </div>
+      </div>
+      <p class="chart-unit">单位：小时{{ data.range === "7d" ? " / 天（UTC）" : " / 月" }}</p>
+
+      <div v-if="data.languages.length" class="langs">
+        <svg class="donut" viewBox="0 0 120 120" role="img" :aria-label="donutLabel">
+          <circle class="donut-track" cx="60" cy="60" :r="R" />
+          <circle
+            v-for="seg in segments"
+            :key="seg.name"
+            class="donut-seg"
+            :class="{ other: seg.name === 'Other' }"
+            cx="60"
+            cy="60"
+            :r="R"
+            :stroke-dasharray="`${seg.len} ${C - seg.len}`"
+            :stroke-dashoffset="-seg.offset"
+            :style="{ opacity: seg.name === 'Other' ? undefined : seg.opacity }"
           >
-          <span class="track" aria-hidden="true">
-            <i
-              class="fill"
-              :style="{
-                width: `${l.percent}%`,
-                opacity: l.name === 'Other' ? undefined : shade(i),
-              }"
+            <title>
+              {{ seg.name }} · {{ formatHours(seg.seconds) }} · {{ Math.round(seg.percent) }}%
+            </title>
+          </circle>
+          <text x="60" y="56" class="donut-top">{{ data.languages[0]?.name }}</text>
+          <text x="60" y="74" class="donut-pct mono-num">
+            {{ Math.round(data.languages[0]?.percent ?? 0) }}%
+          </text>
+        </svg>
+        <ul class="lang-legend">
+          <li v-for="(l, i) in data.languages" :key="l.name" :class="{ other: l.name === 'Other' }">
+            <span
+              class="swatch"
+              :style="{ opacity: l.name === 'Other' ? undefined : shade(i) }"
+              aria-hidden="true"
             />
-          </span>
-        </li>
-      </ul>
-    </template>
+            <span class="ellipsis">{{ l.name }}</span>
+            <span class="mono-num faint">{{ formatHours(l.seconds) }}</span>
+            <span class="mono-num pct">{{ Math.round(l.percent) }}%</span>
+          </li>
+        </ul>
+      </div>
+    </div>
   </StatusCard>
 </template>

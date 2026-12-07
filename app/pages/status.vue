@@ -37,6 +37,7 @@ import { computed, type Component } from "vue";
 import { definePageMeta, refreshNuxtData, useHead } from "#imports";
 import StatusCoding from "~/components/status/StatusCoding.vue";
 import StatusDiscord from "~/components/status/StatusDiscord.vue";
+import StatusGithub from "~/components/status/StatusGithub.vue";
 import StatusListening from "~/components/status/StatusListening.vue";
 import StatusSleepy from "~/components/status/StatusSleepy.vue";
 import { useNow } from "~/composables/use-now";
@@ -57,6 +58,7 @@ const COMPONENTS: Record<StatusModuleId, Component> = {
   discord: StatusDiscord,
   listening: StatusListening,
   coding: StatusCoding,
+  github: StatusGithub,
 };
 
 const modules = siteConfig.status.modules.filter((m) => m.enabled);

@@ -6,7 +6,7 @@ import { nav } from "./nav";
 import { gallery } from "./gallery";
 import { sponsor } from "./sponsor";
 import { status } from "./status";
-import { comments, footer, header, music, siteMeta, umami, wakapi } from "./site.config";
+import { comments, footer, header, music, siteMeta, umami } from "./site.config";
 
 export const siteConfig = {
   nav,
@@ -19,7 +19,6 @@ export const siteConfig = {
   siteMeta,
   music,
   umami,
-  wakapi,
   comments,
   header,
   footer,
@@ -39,7 +38,7 @@ export { nav } from "./nav";
 export { gallery } from "./gallery";
 export { sponsor } from "./sponsor";
 export { status } from "./status";
-export { comments, footer, header, music, siteMeta, umami, wakapi } from "./site.config";
+export { comments, footer, header, music, siteMeta, umami } from "./site.config";
 export type * from "~/types/site";
 
 export default siteConfig;

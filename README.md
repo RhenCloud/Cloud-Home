@@ -93,11 +93,6 @@ const siteConfig: SiteConfig = {
     apiBase: "https://api.umami.is", // Umami API 地址，一般无需修改
   },
 
-  wakatime: {
-    enable: true, // 是否启用 Wakatime 统计
-    apiUrl: "https://wakatime.com/api/v1", // Wakatime API 地址，默认官方地址
-  },
-
   // 技能图标展示，详见https://github.com/tandpfun/skill-icons#icons-list
   skills: [
     { title: "前端", items: ["css", "html", "javascript", "typescript", "vue"] },
@@ -164,17 +159,14 @@ const siteConfig: SiteConfig = {
 
 ### 其他配置
 
-- **404 页面**：修改 `public/404.html` 来自定义 404 错误页面的样式与内容。
-- **友链展示逻辑**：`FriendsSection.vue` 默认使用随机顺序渲染 `siteConfig.friends`，如需固定顺序请修改该组件。
+- **404 页面**：站内错误页是 `app/error.vue`；`public/404.html` 只是请求没进到应用时的静态兜底。
+- **状态页**：模块顺序与宽度在 `app/config/status.ts`。写代码数据来自 Hackatime 公开接口，GitHub 贡献图来自公开的个人主页贡献片段，均无需密钥。
 
 ## 环境变量
 
 在 Vercel 控制台或本地 `.env` 配置：
 
-- `NUXT_GITHUB_TOKEN`: 具有仓库读取权限的 GitHub Token，用于绕过 GitHub API 速率限制。（可选，仅服务端）
 - `NUXT_UMAMI_API_KEY`: Umami API Key，用于页脚访问统计。（可选，仅服务端）
-- `NUXT_WAKAPI_API_KEY`: Wakapi API Key，用于编码统计。（可选，仅服务端）
-- `NUXT_WAKAPI_API_URL`: Wakapi API 地址，覆盖默认 `https://wakapi.rhen.cloud/api/v1`（可选）。
 - `SMTP_HOST`: 邮件服务器主机名
 - `SMTP_PORT`: 端口（如 465 或 587）
 - `SMTP_USER`: 发件人邮箱账号
@@ -188,14 +180,10 @@ const siteConfig: SiteConfig = {
 
 ### 旧变量名 → 新变量名对照
 
-如果你从旧版本部署升级，请重命名以下环境变量（旧名已不再被读取）：
+如果你从旧版本部署升级：
 
-| 旧变量名                    | 新变量名              |
-| --------------------------- | --------------------- |
-| `NUXT_PUBLIC_GITHUB_TOKEN`  | `NUXT_GITHUB_TOKEN`   |
-| `NUXT_PUBLIC_UMAMI_API_KEY` | `NUXT_UMAMI_API_KEY`  |
-| `WAKATIME_API_KEY`          | `NUXT_WAKAPI_API_KEY` |
-| `WAKATIME_API_URL`          | `NUXT_WAKAPI_API_URL` |
+- `NUXT_PUBLIC_UMAMI_API_KEY` → 改名为 `NUXT_UMAMI_API_KEY`。
+- `NUXT_GITHUB_TOKEN`、`NUXT_WAKAPI_API_KEY`、`NUXT_WAKAPI_API_URL`（及更早的 `NUXT_PUBLIC_GITHUB_TOKEN`、`WAKATIME_API_*`）已不再使用，可以删除。
 
 ## 本地开发
 

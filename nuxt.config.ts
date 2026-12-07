@@ -227,9 +227,6 @@ export default defineNuxtConfig({
     senderEmail: process.env.SENDER_EMAIL ?? "",
     adminEmail: process.env.ADMIN_EMAIL ?? "",
     smtpSecure: process.env.SMTP_SECURE ?? "",
-    githubToken: process.env.NUXT_GITHUB_TOKEN ?? "",
     umamiApiKey: process.env.NUXT_UMAMI_API_KEY ?? "",
-    wakapiApiKey: process.env.NUXT_WAKAPI_API_KEY ?? "",
-    wakapiApiUrl: process.env.NUXT_WAKAPI_API_URL ?? "https://wakapi.rhen.cloud/api/v1",
   },
 });

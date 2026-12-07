@@ -13,5 +13,7 @@ export const status = {
     { id: "discord", span: 6, enabled: Boolean(discordUserId) },
     { id: "listening", span: 7, enabled: true },
     { id: "coding", span: 5, enabled: true },
+    // GitHub 贡献热力图，用户名取 siteConfig.github.username
+    { id: "github", span: 12, enabled: true },
   ],
 } satisfies StatusConfig;

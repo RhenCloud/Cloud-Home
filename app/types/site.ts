@@ -85,12 +85,6 @@ export interface UmamiConfig {
   apiBase: string;
 }
 
-export interface WakapiConfig {
-  enable: boolean;
-  apiUrl: string;
-  username: string;
-}
-
 /** 字段与 @giscus/vue 的 GiscusProps 对齐，可直接透传。 */
 export interface GiscusConfig {
   repo: `${string}/${string}`;
@@ -140,7 +134,7 @@ export interface FooterConfig {
 }
 
 /** 状态页模块（DESIGN §8.10 / §9.4）；顺序即显示顺序，span 为 12 栏中的宽度。 */
-export type StatusModuleId = "sleepy" | "discord" | "listening" | "coding";
+export type StatusModuleId = "sleepy" | "discord" | "listening" | "coding" | "github";
 
 export type StatusModule = {
   id: StatusModuleId;
@@ -227,7 +221,6 @@ export interface SiteConfig {
   siteMeta: SiteMetaConfig;
   music: MusicConfig;
   umami: UmamiConfig;
-  wakapi: WakapiConfig;
   comments: CommentsConfig;
   header: HeaderConfig;
   footer: FooterConfig;

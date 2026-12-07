@@ -5,7 +5,6 @@ import type {
   MusicConfig,
   SiteMetaConfig,
   UmamiConfig,
-  WakapiConfig,
 } from "~/types/site";
 
 export const siteMeta = {
@@ -33,12 +32,6 @@ export const umami = {
   websiteId: "ddcd51c3-ccc7-45e4-81e6-11567027f69b",
   apiBase: "https://api.umami.is",
 } satisfies UmamiConfig;
-
-export const wakapi = {
-  enable: false,
-  apiUrl: "https://wakapi.rhen.cloud/api/v1",
-  username: "RhenCloud",
-} satisfies WakapiConfig;
 
 /**
  * 评论（giscus，基于 GitHub Discussions）。留言页与每篇文章底部共用；mapping=pathname 即一个路径一条讨论。
