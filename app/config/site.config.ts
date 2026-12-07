@@ -72,7 +72,8 @@ export const footer = {
   copyright: {
     year: 2025,
     owner: "RhenCloud",
-    url: "https://rhen.cloud",
+    // 指回首页：站内链接用相对路径，否则 link checker 会报 absolute-site-urls
+    url: "/",
   },
   hitokoto: {
     enable: true,
