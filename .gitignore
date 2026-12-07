@@ -47,3 +47,6 @@ test*
 design/
 
 plan/
+
+# wrangler 本地预览缓存
+.wrangler/

@@ -40,6 +40,10 @@ export default defineNuxtConfig({
 
   // 博客文章存放在 content/posts，路径与旧博客保持一致（/posts/<slug>）
   content: {
+    // 构建 / 预渲染用的本地库改用 Node 内置的 node:sqlite。
+    // 默认的 better-sqlite3 是原生模块，会被打进 Cloudflare Worker（模块顶层调用 require），
+    // 部署时报「require is not defined」；线上实际查询走 D1（cloudflare 预设自动切换）。
+    experimental: { sqliteConnector: "native" },
     build: {
       markdown: {
         toc: { depth: 3 },
