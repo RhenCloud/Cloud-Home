@@ -96,6 +96,11 @@ const template = [
 
 const info = [
   {
+    key: "title",
+    label: "站名",
+    value: siteConfig.siteMeta.title,
+  },
+  {
     key: "name",
     label: "名称",
     value: `${siteConfig.profile.nameZh} / ${siteConfig.profile.name}`,
