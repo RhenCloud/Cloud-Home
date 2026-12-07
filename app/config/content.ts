@@ -105,4 +105,10 @@ export const friends = [
     url: "https://iris-dream.top/",
     avatar: "https://iris-dream.top/img/avatar.png",
   },
+  {
+    name: "柠凉的小站",
+    desc: "柠凉的个人简介与记录生活",
+    url: "https://8526.nl",
+    avatar: "https://8526.nl/avatar.png",
+  },
 ] satisfies FriendEntry[];
