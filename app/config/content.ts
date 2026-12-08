@@ -7,7 +7,7 @@ import type { FriendApplyConfig, FriendEntry, ProjectEntry, SiteEntry } from "~/
  * - email：禁用表单，显示站长邮箱（防采集写法），由申请者自行发邮件
  */
 export const friendApply = {
-  mode: "form",
+  mode: "discord",
 } satisfies FriendApplyConfig;
 
 export const sites = [
