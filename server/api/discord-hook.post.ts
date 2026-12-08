@@ -1,5 +1,6 @@
 import { defineEventHandler, createError, readBody, getRequestIP } from "h3";
 import { useRuntimeConfig } from "#imports";
+import { isDiscordWebhookUrl, postDiscordWebhook } from "~~/server/utils/discord";
 
 /**
  * 友链申请 → Discord webhook 代理（friendApply.mode = "discord" 时使用）。
@@ -26,15 +27,6 @@ const isHttpUrl = (raw?: string): raw is string => {
   try {
     const { protocol } = new URL(raw);
     return protocol === "https:" || protocol === "http:";
-  } catch {
-    return false;
-  }
-};
-
-const isHttpsUrl = (raw?: string): boolean => {
-  if (!raw) return false;
-  try {
-    return new URL(raw).protocol === "https:";
   } catch {
     return false;
   }
@@ -74,8 +66,13 @@ export default defineEventHandler(async (event) => {
   const payload = (await readBody<DiscordHookPayload>(event)) || {};
   const { name, url, desc, email, avatar, message, website } = payload;
 
-  // 蜜罐命中：返回与成功一致的响应体，不给机器人可辨识的信号
+  // 蜜罐命中：返回与成功一致的响应体，不给机器人可辨识的信号；
+  // 命中原因记进服务端日志，真人被浏览器/密码管理器自动填充误伤时可据此排查
   if (ensureValue(website, "") !== "未填写") {
+    console.error(
+      "discord-hook honeypot hit:",
+      JSON.stringify({ ip: getRequestIP(event, { xForwardedFor: true }), name, url })
+    );
     return { message: "Application sent" };
   }
 
@@ -97,9 +94,18 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // runtimeConfig 的 nitro 类型生成偶尔会缺新键，运行时注入以 nuxt.config 为准
-  const webhookUrl = String(useRuntimeConfig().discordWebhookUrl ?? "");
-  if (!isHttpsUrl(webhookUrl)) {
+  // 必须传 event：useRuntimeConfig() 无参版本返回模块初始化时的冻结快照，
+  // 而 CF Workers 的环境变量绑定（process.env）只在请求时才可用；
+  // 传 event 后 nitro 会按请求重新应用 NUXT_* 覆盖，CF 后台改 NUXT_DISCORD_WEBHOOK_URL 无需重新部署。
+  // 构建时烘焙值来自 DISCORD_WEBHOOK_URL（nuxt.config.ts），运行时可用 NUXT_DISCORD_WEBHOOK_URL 覆盖。
+  const webhookUrl = String(useRuntimeConfig(event).discordWebhookUrl ?? "").trim();
+  if (!isDiscordWebhookUrl(webhookUrl)) {
+    // 不输出 URL 本体，只输出可辨识的元信息，避免把 webhook 密钥写进日志
+    console.error(
+      "discord-hook misconfigured: present=%s length=%d",
+      webhookUrl.length > 0,
+      webhookUrl.length
+    );
     throw createError({ statusCode: 500, statusMessage: "Discord webhook is not configured" });
   }
 
@@ -133,14 +139,15 @@ export default defineEventHandler(async (event) => {
   };
 
   try {
-    const resp = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    // URL 已经过 server/utils/discord.ts 的域名白名单校验，改用统一出口
+    const resp = await postDiscordWebhook(webhookUrl, body);
     if (!resp.ok) {
       console.error("discord-hook webhook failure:", resp.status, await resp.text());
       throw createError({ statusCode: 500, statusMessage: "Failed to send application" });
+    }
+    // Discord 正常返回 204；其他 2xx 状态记进日志便于排查（如 webhook 被转为 follow 等边缘行为）
+    if (resp.status !== 204) {
+      console.error("discord-hook unexpected webhook status:", resp.status);
     }
     return { message: "Application sent" };
   } catch (error) {

@@ -72,8 +72,13 @@ export default defineEventHandler(async (event) => {
   const payload = (await readBody<SendMailPayload>(event)) || {};
   const { name, url, desc, email, avatar, message, website } = payload;
 
-  // 蜜罐命中：返回与成功一致的响应体，不给机器人可辨识的信号
+  // 蜜罐命中：返回与成功一致的响应体，不给机器人可辨识的信号；
+  // 命中原因记进服务端日志，真人被浏览器/密码管理器自动填充误伤时可据此排查
   if (ensureValue(website, "") !== "未填写") {
+    console.error(
+      "send-mail honeypot hit:",
+      JSON.stringify({ ip: getRequestIP(event, { xForwardedFor: true }), name, url })
+    );
     return { message: "Mail sent" };
   }
 
