@@ -85,7 +85,7 @@ export const friends = [
     name: "香草的日记",
     desc: "与你的日常，便是奇迹！分享技术与日常。",
     url: "https://www.xcnahida.cn",
-    avatar: "https://www.xcnahida.cn/favicon.ico",
+    avatar: "https://q1.qlogo.cn/g?b=qq&nk=3051979160&s=640",
   },
   {
     name: "Nekro’s SEKAI",
