@@ -133,4 +133,10 @@ export const friends = [
     desc: "一个可爱的女孩子，18 岁中国准大学生，宅，亚二次元，MtF 和兴趣使然的开发者",
     avatar: "https://r2.kuriyona.com/img/avatar/Avatar_256.png",
   },
+  {
+    name: "Kananosa Paper",
+    url: "https://kananosa.com/",
+    desc: "Kananosa Paper",
+    avatar: "https://avatars.githubusercontent.com/u/195466120?v=4",
+  },
 ] satisfies FriendEntry[];
