@@ -326,14 +326,6 @@
     margin-right: auto;
   }
 
-  .honeypot {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
   @media (max-width: 599px) {
     .dialog-panel {
       padding: var(--sp-4);

@@ -11,8 +11,6 @@ type FriendForm = {
   desc: string;
   avatar: string;
   message: string;
-  /** 蜜罐：对真人隐藏，机器人填充会被服务端静默拒绝 */
-  website: string;
 };
 
 const empty = (): FriendForm => ({
@@ -22,7 +20,6 @@ const empty = (): FriendForm => ({
   desc: "",
   avatar: "",
   message: "",
-  website: "",
 });
 
 /**
@@ -182,26 +179,6 @@ defineExpose({ open });
             <label for="fa-msg">想说的话 <span class="faint">可选，50 字内</span></label>
             <textarea id="fa-msg" v-model="form.message" class="input" maxlength="50" />
           </div>
-
-          <!-- 蜜罐：移出屏幕而非 display:none，机器人仍会填写。
-               字段名不能是 website/url/homepage 等标准名：浏览器与密码管理器
-               （Bitwarden/1Password/LastPass，多无视 autocomplete=off）会把真人
-               的资料自动填进去造成误伤，服务端会静默丢弃真人申请。
-               autocomplete=new-password 是规范允许的“不要自动填充”信号，
-               data-* 属性覆盖主流密码管理器的忽略标记。 -->
-          <input
-            v-model="form.website"
-            class="honeypot"
-            type="text"
-            name="hp_check_field"
-            tabindex="-1"
-            autocomplete="new-password"
-            data-lpignore="true"
-            data-1p-ignore="true"
-            data-bwignore="true"
-            data-form-type="other"
-            aria-hidden="true"
-          />
 
           <div class="dialog-actions span-2">
             <p class="help" :class="{ 'is-error': phase === 'fail' }" role="status">

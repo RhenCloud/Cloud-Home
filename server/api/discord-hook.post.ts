@@ -5,7 +5,7 @@ import { isDiscordWebhookUrl, postDiscordWebhook } from "~~/server/utils/discord
 /**
  * 友链申请 → Discord webhook 代理（friendApply.mode = "discord" 时使用）。
  * webhook URL 只在服务端 runtimeConfig 读取，不下发到浏览器，避免被第三方滥用。
- * 校验、蜜罐与限流策略与 send-mail 一致。
+ * 校验与限流策略与 send-mail 一致。
  */
 
 type DiscordHookPayload = {
@@ -15,8 +15,6 @@ type DiscordHookPayload = {
   email?: string;
   avatar?: string;
   message?: string;
-  /** 蜜罐字段：对真人隐藏，机器人填充即视为垃圾提交 */
-  website?: string;
 };
 
 const ensureValue = (value?: string, fallback = "未填写") =>
@@ -64,17 +62,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const payload = (await readBody<DiscordHookPayload>(event)) || {};
-  const { name, url, desc, email, avatar, message, website } = payload;
-
-  // 蜜罐命中：返回与成功一致的响应体，不给机器人可辨识的信号；
-  // 命中原因记进服务端日志，真人被浏览器/密码管理器自动填充误伤时可据此排查
-  if (ensureValue(website, "") !== "未填写") {
-    console.error(
-      "discord-hook honeypot hit:",
-      JSON.stringify({ ip: getRequestIP(event, { xForwardedFor: true }), name, url })
-    );
-    return { message: "Application sent" };
-  }
+  const { name, url, desc, email, avatar, message } = payload;
 
   if (!name?.trim() || !url?.trim() || !email?.trim()) {
     throw createError({
