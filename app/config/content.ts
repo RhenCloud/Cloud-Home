@@ -139,4 +139,11 @@ export const friends = [
     desc: "Kananosa Paper",
     avatar: "https://avatars.githubusercontent.com/u/195466120?v=4",
   },
+  {
+    name: "advan10‘s Home",
+    url: "https://advan10.com",
+    desc: "Be a Fish.",
+    avatar:
+      "https://gravatar.com/avatar/3d34dc7afd39c991fc3404f149c95544e8081175bf61747af1017a40e9929c93?s=512",
+  },
 ] satisfies FriendEntry[];
