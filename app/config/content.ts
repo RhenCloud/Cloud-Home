@@ -58,9 +58,9 @@ export const projects = [
 
 export const friends = [
   {
-    name: "XFJの主页✨",
+    name: "夜桜侵雪の主页✨",
     desc: "我永远喜欢哈次捏米库！！！",
-    url: "https://minecraftxfj.top",
+    url: "https://sakurasnow.cn",
     avatar: "https://cdn.jsdelivr.net/gh/XFJ-YYQF/Picture@main/img/home192.webp",
   },
   {
