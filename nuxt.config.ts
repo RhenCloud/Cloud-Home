@@ -290,5 +290,7 @@ export default defineNuxtConfig({
     senderEmail: process.env.SENDER_EMAIL ?? "",
     adminEmail: process.env.ADMIN_EMAIL ?? "",
     smtpSecure: process.env.SMTP_SECURE ?? "",
+    // 友链申请 discord 模式的服务端代理目标（不落仓库明文）
+    discordWebhookUrl: process.env.DISCORD_WEBHOOK_URL ?? "",
   },
 });

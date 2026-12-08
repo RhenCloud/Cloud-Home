@@ -1,4 +1,14 @@
-import type { FriendEntry, ProjectEntry, SiteEntry } from "~/types/site";
+import type { FriendApplyConfig, FriendEntry, ProjectEntry, SiteEntry } from "~/types/site";
+
+/**
+ * 友链申请方式（friends 页「申请友链」按钮）。
+ * - form：弹窗表单，服务端 SMTP 发信（需 SMTP_* 环境变量）
+ * - discord：弹窗表单，经服务端代理 POST 到 Discord webhook（需 DISCORD_WEBHOOK_URL 环境变量）
+ * - email：禁用表单，显示站长邮箱（防采集写法），由申请者自行发邮件
+ */
+export const friendApply = {
+  mode: "form",
+} satisfies FriendApplyConfig;
 
 export const sites = [
   {

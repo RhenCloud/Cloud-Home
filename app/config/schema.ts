@@ -67,6 +67,9 @@ export const siteConfigSchema = z.object({
     playlistId: z.string().regex(/^\d+$/, "music.playlistId 须为纯数字"),
     apiUrls: z.array(z.string().url()).min(1),
   }),
+  friendApply: z.object({
+    mode: z.enum(["form", "discord", "email"]),
+  }),
 });
 
 /** 校验失败直接抛错，构建/启动即失败。 */

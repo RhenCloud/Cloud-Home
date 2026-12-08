@@ -205,6 +205,16 @@ export interface FriendEntry {
   avatar: string;
 }
 
+/**
+ * 友链申请方式（friends 页「申请友链」按钮）：
+ * - form：弹窗表单，服务端 SMTP 发信（server/api/send-mail）
+ * - discord：同一弹窗表单，经服务端代理 POST 到 Discord webhook（URL 走 DISCORD_WEBHOOK_URL 环境变量，不落仓库）
+ * - email：禁用表单，显示站长邮箱（防采集写法），由申请者自行发邮件
+ */
+export type FriendApplyConfig = {
+  mode: "form" | "discord" | "email";
+};
+
 /** 导航链接：站内 `to` 与站外 `href` 二选一（DESIGN §7.1）。 */
 export type NavLink = {
   label: string;
@@ -244,6 +254,7 @@ export interface SiteConfig {
   sites: SiteEntry[];
   projects: ProjectEntry[];
   friends: FriendEntry[];
+  friendApply: FriendApplyConfig;
   status: StatusConfig;
   sponsor: SponsorConfig;
   gallery: GalleryConfig;

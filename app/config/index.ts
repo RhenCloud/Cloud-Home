@@ -1,6 +1,6 @@
 import type { SiteConfig } from "~/types/site";
 import { about, github, locale, minecraft, profile, skills, socialLinks, thanks } from "./profile";
-import { friends, projects, sites } from "./content";
+import { friendApply, friends, projects, sites } from "./content";
 import { nav } from "./nav";
 import { gallery } from "./gallery";
 import { sponsor } from "./sponsor";
@@ -26,6 +26,7 @@ export const siteConfig = {
   sites,
   projects,
   friends,
+  friendApply,
   status,
   sponsor,
   gallery,
@@ -34,7 +35,7 @@ export const siteConfig = {
 // 结构校验（zod）在 nuxt.config 里做：只在构建 / dev 启动时跑一次，不把 zod 打进客户端包
 
 export { about, github, locale, minecraft, profile, skills, socialLinks, thanks } from "./profile";
-export { friends, projects, sites } from "./content";
+export { friendApply, friends, projects, sites } from "./content";
 export { nav } from "./nav";
 export { gallery } from "./gallery";
 export { sponsor } from "./sponsor";

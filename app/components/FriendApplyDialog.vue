@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { reactive, ref, useTemplateRef } from "vue";
+import { computed, reactive, ref, useTemplateRef } from "vue";
+import { siteConfig } from "~/config";
+import type { FriendApplyConfig } from "~/types/site";
+import { emailDisplay, safeHref } from "~/utils/email";
 
 type FriendForm = {
   name: string;
@@ -22,9 +25,40 @@ const empty = (): FriendForm => ({
   website: "",
 });
 
+/**
+ * 友链申请三种方式（app/config/content.ts 的 friendApply.mode）：
+ * - form：表单 → /api/send-mail（SMTP 发信给站长）
+ * - discord：同一表单 → /api/discord-hook（服务端代理到 Discord webhook）
+ * - email：禁用表单，显示站长邮箱（防采集写法），由申请者自行发邮件
+ */
+// 显式放宽到配置类型：satisfies 保留 "form" 字面量，直接赋给 const 会被控制流收窄成死代码
+const mode = siteConfig.friendApply.mode as FriendApplyConfig["mode"];
+
 const dialog = useTemplateRef<HTMLDialogElement>("dialog");
 const form = reactive<FriendForm>(empty());
 const phase = ref<"edit" | "sending" | "done" | "fail">("edit");
+
+/** 表单提交的服务端端点：form 发信、discord 走 webhook 代理 */
+const endpoint = mode === "discord" ? "/api/discord-hook" : "/api/send-mail";
+
+/** email 模式：申请者手动发信的模板（与 friends 页评论模板一致，附联系邮箱字段） */
+const mailTemplate = [
+  "【友链申请】",
+  "名称：",
+  "链接：https://",
+  "邮箱：",
+  "描述：",
+  "头像：https://",
+  "想说的话：",
+].join("\n");
+
+/** mailto 链接带预填主题与正文；safeHref 会换成站内防采集跳转 */
+const mailHref = computed(() =>
+  safeHref(
+    `mailto:${siteConfig.profile.email}?subject=${encodeURIComponent("友链申请")}&body=${encodeURIComponent(mailTemplate)}`
+  )
+);
+const displayEmail = computed(() => emailDisplay(siteConfig.profile.email));
 
 function open(): void {
   if (phase.value === "done") phase.value = "edit";
@@ -38,7 +72,7 @@ function close(): void {
 async function submit(): Promise<void> {
   phase.value = "sending";
   try {
-    await $fetch("/api/send-mail", { method: "POST", body: { ...form } });
+    await $fetch(endpoint, { method: "POST", body: { ...form } });
     Object.assign(form, empty());
     phase.value = "done";
   } catch (e) {
@@ -61,9 +95,38 @@ defineExpose({ open });
           </button>
         </header>
 
-        <div v-if="phase === 'done'" class="empty">
+        <!-- email 模式：不发请求，展示站长邮箱，申请者自行发信 -->
+        <div v-if="mode === 'email'" class="mail-panel">
+          <p class="muted">
+            本站暂未开放在线申请表单，请按下面的格式直接发邮件给站长。复制模板、填好信息后发送即可。
+          </p>
+          <div class="mail-addr">
+            <Icon name="lucide:mail" />
+            <span class="mail-text">{{ displayEmail }}</span>
+            <CopyButton :text="siteConfig.profile.email" label="站长邮箱" />
+          </div>
+          <div class="mail-template">
+            <pre><code>{{ mailTemplate }}</code></pre>
+            <CopyButton :text="mailTemplate" label="申请模板" />
+          </div>
+          <div class="dialog-actions">
+            <p class="help" />
+            <button type="button" class="btn btn--ghost" @click="close">取消</button>
+            <a class="btn btn--primary" :href="mailHref" rel="nofollow">
+              <Icon name="lucide:send" />发邮件
+            </a>
+          </div>
+        </div>
+
+        <div v-else-if="phase === 'done'" class="empty">
           <Icon name="lucide:mail-check" class="icon" />
-          <p>申请已发出。审核通过后会邮件通知你。</p>
+          <p>
+            {{
+              mode === "discord"
+                ? "申请已发出。审核通过后会添加你的站点。"
+                : "申请已发出。审核通过后会邮件通知你。"
+            }}
+          </p>
           <button type="button" class="btn btn--secondary" @click="close">好的</button>
         </div>
 
@@ -133,7 +196,7 @@ defineExpose({ open });
 
           <div class="dialog-actions span-2">
             <p class="help" :class="{ 'is-error': phase === 'fail' }" role="status">
-              {{ phase === "fail" ? "发送失败，稍后再试或直接发邮件给我。" : "" }}
+              {{ phase === "fail" ? "发送失败，稍后再试，或在下方评论区按格式留言。" : "" }}
             </p>
             <button type="button" class="btn btn--ghost" @click="close">取消</button>
             <button type="submit" class="btn btn--primary" :disabled="phase === 'sending'">
@@ -145,3 +208,60 @@ defineExpose({ open });
     </dialog>
   </Teleport>
 </template>
+
+<style scoped>
+.mail-panel {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.mail-panel > .muted {
+  font-size: var(--fs-sm);
+}
+
+.mail-addr {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.mail-addr .iconify {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.mail-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  user-select: all;
+}
+
+.mail-template {
+  position: relative;
+}
+
+.mail-template pre {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.mail-template .btn {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  height: 30px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-xs);
+}
+</style>
