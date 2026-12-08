@@ -11,7 +11,9 @@ description: 关于 RhenCloud / 泠云
 
 高中生，开源软件爱好者，现居中国天津。
 
-[Elysola](https://elysola.org) 联合创始人。
+[Elysola](https://elysola.org) 联合创始人，[TransHelper](https://transhelper.org) 联合创始人。
+
+[SiiWay](https://siiway.org) 成员，[TransCircle](https://transcircle.org) 成员，[XiaoYuan Networks](https://www.xiaoyuan.co.uk/) 成员。
 
 偏向后端开发 ~~（勉勉强强能算是全栈）~~ ~~（CSS 好难写啊）~~，最近很着迷于 Nuxt.js 框架。
 
