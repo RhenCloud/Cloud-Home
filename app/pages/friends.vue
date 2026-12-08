@@ -3,7 +3,7 @@
     <header class="page-head">
       <div>
         <h1>友链</h1>
-        <p>散落在互联网各处的朋友们。按添加顺序排列。</p>
+        <p>散落在互联网各处的朋友们。随机排列，不分先后。</p>
       </div>
       <div class="end">
         <button type="button" class="btn btn--primary" @click="apply?.open()">
@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { useTemplateRef } from "vue";
+import { onMounted, ref, useTemplateRef } from "vue";
 import { definePageMeta } from "#imports";
 import { usePageSeo } from "~/composables/use-page-seo";
 import CommentSection from "~/components/CommentSection.vue";
@@ -79,7 +79,22 @@ usePageSeo({
 });
 
 const apply = useTemplateRef<InstanceType<typeof FriendApplyDialog>>("apply");
-const friends = siteConfig.friends;
+
+// SSR/预渲染输出原顺序，客户端挂载后随机洗牌：直接打乱 SSR 顺序会造成 hydration 不匹配
+const friends = ref([...siteConfig.friends]);
+
+/** Fisher–Yates 洗牌，原地随机重排 */
+function shuffle<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j] as T, arr[i] as T];
+  }
+  return arr;
+}
+
+onMounted(() => {
+  shuffle(friends.value);
+});
 
 const absolute = (path: string): string =>
   /^(https?:)?\/\//.test(path) ? path : new URL(path, siteConfig.siteMeta.url).href;
